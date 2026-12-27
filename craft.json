@@ -1,0 +1,850 @@
+{
+  "version": 7,
+  "name": "fmhy.net",
+  "request": "A github repo for an app like IPTV Pro that can be installed on to my TV. It should use links from https://fmhy.net/video that work without a VPN in India. Make it have a Netflix like UI and UX. IPTV has limitations like it can't create profiles and doesn't have a continue watching section. It's also clunky in that you have to select from a list of files you want to play for each episode/movie instead of getting the best stream available. The stream experience is also mixed - sometimes you get the option for subtitles, sometimes you don't. IPTV also makes you enter the servers you want to use but that's really annoying on TV. I would prefer having a profile and finding media like on Netflix and then getting website (from fhmy.net/video) options and servers within them - these should be regularly updated based on updates made to fhmy.net/video and also i shouldn't need to select them site and server; it should be as automatic as possible but give me the option as a backup. So yeah basically make the UI/UX like Netflix (no login obviously but with the option to create local profiles) but with the implementation of IPTV Pro for Windows, MacOS and TV install - optimised for each)",
+  "target": {
+    "kind": "website",
+    "url": "https://fmhy.net/video"
+  },
+  "stack": "React + TypeScript (Vite)",
+  "status": "ready",
+  "note": "Ready: you called it done. Everything so far is kept; a new message carries on from here.",
+  "created_ms": 1798351775734,
+  "updated_ms": 1798355668788,
+  "checks": [
+    {
+      "round": 1,
+      "check": "web-visual",
+      "passed": true,
+      "similarity": 34.82795811703526,
+      "note": "start page: 4% (1440 px: 4% alike (layout 0%, detail 7%; page height 12000 vs 900 px); 768 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); 390 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); text 1% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"Movies / TV / Anime\", \"Streaming Sites ​\", \"Stream Aggregators ​\", \"P-Stream Forks ​\", \"Dedicated-Server ​\"; missing words: tv, movies, 4k, sub, subs, audio, or, free, dual, dub, external, redirect; structure 23% alike; missing parts: 25 lists, 17 subheadings, 11 buttons, 4 sections, 3 navigation bars, a main area; colours the original uses that the build doesn't: #5d99da (background), #0f172a (background), #8e96aa24 (background), #d8f8e4 (background), #e5e5ea (background), #334155 (background), #5d99da (text), #0f172a (text), #334155 (text), #2d6a58 (text), #1c1c1e (text), #324054 (text); text sizes the original uses that the build doesn't: 16px, 20px, 11.2px, 12px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px, 20px, 6px, 14px; at 1440 px: top heading 42 px, the original's 32 px; the header: padding 28 40 28 40 vs the original's 0 0 0 0; at 768 px: the header: padding 28 40 28 40 vs the original's 0 0 0 0, no content column (the original's is 1376 px); at 390 px: the header: padding 20 20 20 20 vs the original's 0 0 0 0, no content column (the original's is 1376 px)) | /beginners-guide: 4% (1440 px: 4% alike (layout 0%, detail 7%; page height 5875 vs 900 px); 768 px: 4% alike (layout 0%, detail 7%; page height 5923 vs 900 px); 390 px: 4% alike (layout 0%, detail 7%; page height 8059 vs 900 px); text 2% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"Beginners Guide\", \"Adblocking ​\", \"Antivirus ​\", \"Browsers ​\", \"Base64 ​\"; missing words: to, you, can, for, the, guide, tools, download, it, if, or, we; structure 28% alike; missing parts: 18 subheadings, 13 lists, 5 buttons, 4 navigation bars, 4 sections, a main area; colours the original uses that the build doesn't: #334155 (background), #e1eff9 (background), #f8fafc (background), #eef2f5 (background), #64748b (background), #8e96aa24 (background), #5d99da (text), #0f172a (text), #334155 (text), #355697 (text), #324054 (text), #2d3a4e (text); text sizes the original uses that the build doesn't: 16px, 20px, 12px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px, 20px; at 1440 px: top heading 42 px, the original's 32 px; the header: padding 28 40 28 40 vs the original's 0 0 0 0; at 768 px: the header: padding 28 40 28 40 vs the original's 0 0 0 0, no content column (the original's is 1376 px); at 390 px: the header: padding 20 20 20 20 vs the original's 0 0 0 0, no content column (the original's is 1376 px)) | /posts/changelog-sites: 79% (1440 px: 83% alike (layout 87%, detail 79%; page height 907 vs 900 px); 768 px: 84% alike (layout 87%, detail 81%; page height 955 vs 900 px); 390 px: 70% alike (layout 75%, detail 65%; page height 1023 vs 900 px); text 0% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"Changelog Sites\"; missing words: tools, fmhy, https, the, changelog, page, removed, rss, sites, that, this, added; structure 0% alike; missing parts: 12 buttons, 4 sections, 3 subheadings, 2 navigation bars, 2 images, a header; colours the original uses that the build doesn't: #334155 (background), #f8fafc (background), #eef2f5 (background), #64748b (background), #0f172a (background), #8e96aa24 (background), #334155 (text), #0f172a (text), #5d99da (text); text sizes the original uses that the build doesn't: 14px, 16px, 13px, 12px, 32px; spacing the original uses that the build doesn't: 8px, 4px, 16px, 12px, 32px, 10px, 2px, 20px; the build logs 1 error(s) the original doesn't: \"Manifest fetch from http://127.0.0.1:53650/posts/manifest.webmanifest failed, code 404\"; 5 request(s) fail in the build: /posts/assets/index-BPnohyP4.js (404), /posts/assets/index-D0v8N32O.css (404), /posts/manifest.webmanifest (404), /posts/manifest.webmanifest (404), /posts/icon.svg (404)) | /posts/search: 82% (1440 px: 82% alike (layout 86%, detail 77%; page height 1526 vs 900 px); 768 px: 86% alike (layout 90%, detail 83%; page height 1574 vs 900 px); 390 px: 79% alike (layout 83%, detail 75%; page height 1582 vs 900 px); text 0% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"How-to Search FMHY\", \"Streamlit Search ​\", \"Website Search ​\", \"GitHub Search ​\", \"Bookmark Extension / Bookmark HTML ​\"; missing words: search, tools, fmhy, page, bookmark, markdown, dupe, github, goggles, on, python, script; structure 0% alike; missing parts: 12 subheadings, 12 buttons, 4 sections, 3 navigation bars, 2 images, a header; colours the original uses that the build doesn't: #334155 (background), #f8fafc (background), #eef2f5 (background), #5d99da (background), #64748b (background), #8e96aa24 (background), #334155 (text), #0f172a (text), #5d99da (text), #2b384c (text); text sizes the original uses that the build doesn't: 14px, 16px, 20px, 13px, 12px, 32px; spacing the original uses that the build doesn't: 8px, 4px, 16px, 32px, 12px, 10px, 2px, 20px; the build logs 1 error(s) the original doesn't: \"Manifest fetch from http://127.0.0.1:53650/posts/manifest.webmanifest failed, code 404\"; 5 request(s) fail in the build: /posts/assets/index-D0v8N32O.css (404), /posts/assets/index-BPnohyP4.js (404), /posts/manifest.webmanifest (404), /posts/manifest.webmanifest (404), /posts/icon.svg (404)) | /startpage: 5% (1440 px: 5% alike (layout 0%, detail 10%; page height 900 vs 900 px); 768 px: 5% alike (layout 0%, detail 10%; page height 900 vs 900 px); 390 px: 5% alike (layout 0%, detail 11%; page height 900 vs 900 px); text 0% alike; missing headings: \"SearXNG\", \"ChatGPT\", \"Claude\", \"Perplexity\", \"Bookmarks\"; missing words: alt, search, to, 11, bookmark, by, hacker, news, press, searxng, 41, add; structure 59% alike; missing parts: 5 subheadings, 5 buttons, a form; colours the original uses that the build doesn't: #f8fafc (background), #eef2f5 (background), #ffffffcc (background), #0f172a (background), #334155 (background), #334155 (text), #0f172a (text); main font: ui-sans-serif in the original, Inter in the build; text sizes the original uses that the build doesn't: 13.3333px, 10.5px, 16px, 12px, 60px, 20px; spacing the original uses that the build doesn't: 4px, 2.1px, 4.2px, 32px) | opened menus and pop-ups at 1440 px: the \"🛠️ Tools\" menu doesn't open in the build, the \"➕ More\" menu doesn't open in the build, the \"Warning: YTS / Yify Warning\" dialog doesn't open in the build | opened menus and pop-ups at 390 px: the \"mobile navigation\" menu doesn't open in the build, the \"Menu\" menu doesn't open in the build, the \"Warning: YTS / Yify Warning\" dialog doesn't open in the build | 14 of 35 claims don't hold yet: The start page has the original's landmarks (missing: complementary, contentinfo, main, navigation); /beginners-guide has the original's landmarks (missing: complementary, contentinfo, main, navigation); /posts/changelog-sites logs no errors the original doesn't (Manifest fetch from http://127.0.0.1:53650/posts/manifest.webmanifest failed, code 404); /posts/changelog-sites loads every file it asks for (/posts/assets/index-BPnohyP4.js (404), /posts/assets/index-D0v8N32O.css (404), /posts/manifest.webmanifest (404), /posts/manifest.webmanifest (404), /posts/icon.svg (404)); /posts/changelog-sites has the original's landmarks (missing: banner, complementary, contentinfo, main, navigation); /posts/search logs no errors the original doesn't (Manifest fetch from http://127.0.0.1:53650/posts/manifest.webmanifest failed, code 404); /posts/search loads every file it asks for (/posts/assets/index-D0v8N32O.css (404), /posts/assets/index-BPnohyP4.js (404), /posts/manifest.webmanifest (404), /posts/manifest.webmanifest (404), /posts/icon.svg (404)); /posts/search has the original's landmarks (missing: banner, complementary, contentinfo, main, navigation); the \"🛠️ Tools\" menu opens in the build at 1440 px (no such control opens); the \"➕ More\" menu opens in the build at 1440 px (no such control opens); the \"Warning: YTS / Yify Warning\" dialog opens in the build at 1440 px (no such control opens); the \"mobile navigation\" menu opens in the build at 390 px (no such control opens); the \"Menu\" menu opens in the build at 390 px (no such control opens); the \"Warning: YTS / Yify Warning\" dialog opens in the build at 390 px (no such control opens)",
+      "artifacts": [
+        "checks/round-1/screenshot-1440.png",
+        "checks/round-1/screenshot-768.png",
+        "checks/round-1/screenshot-390.png",
+        "checks/round-1/routes/beginners-guide/screenshot-1440.png",
+        "checks/round-1/routes/beginners-guide/screenshot-768.png",
+        "checks/round-1/routes/beginners-guide/screenshot-390.png",
+        "checks/round-1/routes/posts-changelog-sites/screenshot-1440.png",
+        "checks/round-1/routes/posts-changelog-sites/screenshot-768.png",
+        "checks/round-1/routes/posts-changelog-sites/screenshot-390.png",
+        "checks/round-1/routes/posts-search/screenshot-1440.png",
+        "checks/round-1/routes/posts-search/screenshot-768.png",
+        "checks/round-1/routes/posts-search/screenshot-390.png",
+        "checks/round-1/routes/startpage/screenshot-1440.png",
+        "checks/round-1/routes/startpage/screenshot-768.png",
+        "checks/round-1/routes/startpage/screenshot-390.png"
+      ],
+      "at_ms": 1798354798092,
+      "pages": [
+        {
+          "name": "start page",
+          "dir": "",
+          "similarity": 3.968291195061608
+        },
+        {
+          "name": "/beginners-guide",
+          "dir": "routes/beginners-guide",
+          "similarity": 3.61481017884768
+        },
+        {
+          "name": "/posts/changelog-sites",
+          "dir": "routes/posts-changelog-sites",
+          "similarity": 78.98252407456599
+        },
+        {
+          "name": "/posts/search",
+          "dir": "routes/posts-search",
+          "similarity": 82.41074620794525
+        },
+        {
+          "name": "/startpage",
+          "dir": "routes/startpage",
+          "similarity": 5.163418928755747
+        }
+      ],
+      "claims": [
+        {
+          "title": "The start page doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "The start page doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "The start page doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "The start page logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "The start page loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "The start page has the original's landmarks",
+          "passed": false,
+          "detail": "missing: complementary, contentinfo, main, navigation"
+        },
+        {
+          "title": "/beginners-guide doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide has the original's landmarks",
+          "passed": false,
+          "detail": "missing: complementary, contentinfo, main, navigation"
+        },
+        {
+          "title": "/posts/changelog-sites doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites logs no errors the original doesn't",
+          "passed": false,
+          "detail": "Manifest fetch from http://127.0.0.1:53650/posts/manifest.webmanifest failed, code 404"
+        },
+        {
+          "title": "/posts/changelog-sites loads every file it asks for",
+          "passed": false,
+          "detail": "/posts/assets/index-BPnohyP4.js (404), /posts/assets/index-D0v8N32O.css (404), /posts/manifest.webmanifest (404), /posts/manifest.webmanifest (404), /posts/icon.svg (404)"
+        },
+        {
+          "title": "/posts/changelog-sites has the original's landmarks",
+          "passed": false,
+          "detail": "missing: banner, complementary, contentinfo, main, navigation"
+        },
+        {
+          "title": "/posts/search doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/search doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/search doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/search logs no errors the original doesn't",
+          "passed": false,
+          "detail": "Manifest fetch from http://127.0.0.1:53650/posts/manifest.webmanifest failed, code 404"
+        },
+        {
+          "title": "/posts/search loads every file it asks for",
+          "passed": false,
+          "detail": "/posts/assets/index-D0v8N32O.css (404), /posts/assets/index-BPnohyP4.js (404), /posts/manifest.webmanifest (404), /posts/manifest.webmanifest (404), /posts/icon.svg (404)"
+        },
+        {
+          "title": "/posts/search has the original's landmarks",
+          "passed": false,
+          "detail": "missing: banner, complementary, contentinfo, main, navigation"
+        },
+        {
+          "title": "/startpage doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/startpage doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/startpage doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/startpage logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "/startpage loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "the \"🛠️ Tools\" menu opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"➕ More\" menu opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Warning: YTS / Yify Warning\" dialog opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"mobile navigation\" menu opens in the build at 390 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Menu\" menu opens in the build at 390 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Warning: YTS / Yify Warning\" dialog opens in the build at 390 px",
+          "passed": false,
+          "detail": "no such control opens"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "check": "web-visual",
+      "passed": true,
+      "similarity": 4.314114845574933,
+      "note": "start page: 4% (1440 px: 4% alike (layout 0%, detail 7%; page height 12000 vs 900 px); 768 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); 390 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); text 1% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"Movies / TV / Anime\", \"Streaming Sites ​\", \"Stream Aggregators ​\", \"P-Stream Forks ​\", \"Dedicated-Server ​\"; missing words: tv, movies, 4k, sub, subs, audio, or, free, dual, dub, external, redirect; structure 25% alike; missing parts: 25 lists, 17 subheadings, 11 buttons, 4 sections, 3 navigation bars, a sidebar; colours the original uses that the build doesn't: #5d99da (background), #0f172a (background), #8e96aa24 (background), #d8f8e4 (background), #e5e5ea (background), #334155 (background), #5d99da (text), #0f172a (text), #334155 (text), #2d6a58 (text), #1c1c1e (text), #324054 (text); text sizes the original uses that the build doesn't: 16px, 20px, 11.2px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px, 6px, 14px; at 1440 px: top heading 42 px, the original's 32 px; the header: padding 28 40 28 40 vs the original's 0 0 0 0; the \"Movies / TV / Anime\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0, 1 per row vs 2; at 768 px: the header: padding 28 40 28 40 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the footer: padding 20 24 28 24 vs the original's 0 0 0 0, 1 per row vs 2; at 390 px: the header: padding 20 20 20 20 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the \"Movies / TV / Anime\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0) | /beginners-guide: 4% (1440 px: 3% alike (layout 0%, detail 7%; page height 5875 vs 900 px); 768 px: 4% alike (layout 0%, detail 7%; page height 5923 vs 900 px); 390 px: 3% alike (layout 0%, detail 7%; page height 8059 vs 900 px); text 4% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"Beginners Guide\", \"Adblocking ​\", \"Antivirus ​\", \"Browsers ​\", \"Base64 ​\"; missing words: to, you, can, for, the, guide, tools, download, it, if, or, we; structure 30% alike; missing parts: 18 subheadings, 13 lists, 5 buttons, 4 navigation bars, 4 sections, a sidebar; colours the original uses that the build doesn't: #334155 (background), #e1eff9 (background), #f8fafc (background), #eef2f5 (background), #64748b (background), #8e96aa24 (background), #5d99da (text), #0f172a (text), #334155 (text), #355697 (text), #324054 (text), #2d3a4e (text); text sizes the original uses that the build doesn't: 16px, 20px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px; at 1440 px: top heading 42 px, the original's 32 px; the header: padding 28 40 28 40 vs the original's 0 0 0 0; the \"Beginners Guide\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0, 1 per row vs 2; at 768 px: the header: padding 28 40 28 40 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the footer: padding 20 24 28 24 vs the original's 0 0 0 0, 1 per row vs 2; at 390 px: the header: padding 20 20 20 20 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the \"Beginners Guide\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0) | /posts/changelog-sites: 4% (1440 px: 4% alike (layout 0%, detail 9%; page height 907 vs 900 px); 768 px: 5% alike (layout 0%, detail 10%; page height 955 vs 900 px); 390 px: 4% alike (layout 0%, detail 8%; page height 1023 vs 900 px); text 10% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"Changelog Sites\"; missing words: tools, https, the, changelog, page, removed, rss, that, added, also, beginners, by; structure 51% alike; missing parts: 4 sections, 3 subheadings, 3 buttons, 2 navigation bars, 2 images, a sidebar; colours the original uses that the build doesn't: #334155 (background), #f8fafc (background), #eef2f5 (background), #64748b (background), #0f172a (background), #8e96aa24 (background), #334155 (text), #0f172a (text), #5d99da (text); text sizes the original uses that the build doesn't: 16px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px; at 1440 px: top heading 42 px, the original's 32 px; the header: padding 28 40 28 40 vs the original's 0 0 0 0; the footer: padding 20 24 28 24 vs the original's 0 0 0 0; at 768 px: the header: padding 28 40 28 40 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the \"Changelog Sites\" main: 2 per row vs 1; the footer: padding 20 24 28 24 vs the original's 0 0 0 0; at 390 px: the header: padding 20 20 20 20 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the footer: padding 20 24 28 24 vs the original's 0 0 0 0) | /posts/search: 5% (1440 px: 4% alike (layout 0%, detail 9%; page height 1526 vs 900 px); 768 px: 5% alike (layout 0%, detail 10%; page height 1574 vs 900 px); 390 px: 5% alike (layout 0%, detail 10%; page height 1582 vs 900 px); text 7% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"How-to Search FMHY\", \"Streamlit Search ​\", \"Website Search ​\", \"GitHub Search ​\", \"Bookmark Extension / Bookmark HTML ​\"; missing words: search, tools, page, bookmark, markdown, dupe, github, goggles, python, script, streamlit, to; structure 41% alike; missing parts: 12 subheadings, 4 sections, 3 navigation bars, 3 buttons, 2 images, a sidebar; colours the original uses that the build doesn't: #334155 (background), #f8fafc (background), #eef2f5 (background), #5d99da (background), #64748b (background), #8e96aa24 (background), #334155 (text), #0f172a (text), #5d99da (text), #2b384c (text); text sizes the original uses that the build doesn't: 16px, 20px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px; at 1440 px: top heading 42 px, the original's 32 px; the header: padding 28 40 28 40 vs the original's 0 0 0 0; the \"How-to Search FMHY\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0; at 768 px: the header: padding 28 40 28 40 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the footer: padding 20 24 28 24 vs the original's 0 0 0 0; at 390 px: the header: padding 20 20 20 20 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the \"How-to Search FMHY\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0) | /startpage: 5% (1440 px: 5% alike (layout 0%, detail 10%; page height 900 vs 900 px); 768 px: 5% alike (layout 0%, detail 10%; page height 900 vs 900 px); 390 px: 5% alike (layout 0%, detail 10%; page height 900 vs 900 px); text 0% alike; missing headings: \"SearXNG\", \"ChatGPT\", \"Claude\", \"Perplexity\", \"Bookmarks\"; missing words: alt, search, to, 11, bookmark, by, hacker, news, press, searxng, 41, add; structure 56% alike; missing parts: 5 subheadings, 5 buttons, a form; colours the original uses that the build doesn't: #f8fafc (background), #eef2f5 (background), #ffffffcc (background), #0f172a (background), #334155 (background), #334155 (text), #0f172a (text); main font: ui-sans-serif in the original, Inter in the build; text sizes the original uses that the build doesn't: 13.3333px, 10.5px, 16px, 60px, 20px; spacing the original uses that the build doesn't: 4px, 2.1px, 4.2px, 32px) | opened menus and pop-ups at 1440 px: the \"🛠️ Tools\" menu doesn't open in the build, the \"➕ More\" menu doesn't open in the build, the \"Warning: YTS / Yify Warning\" dialog doesn't open in the build | opened menus and pop-ups at 390 px: the \"mobile navigation\" menu doesn't open in the build, the \"Menu\" menu doesn't open in the build, the \"Warning: YTS / Yify Warning\" dialog doesn't open in the build | 10 of 35 claims don't hold yet: The start page has the original's landmarks (missing: complementary, navigation); /beginners-guide has the original's landmarks (missing: complementary, navigation); /posts/changelog-sites has the original's landmarks (missing: complementary, navigation); /posts/search has the original's landmarks (missing: complementary, navigation); the \"🛠️ Tools\" menu opens in the build at 1440 px (no such control opens); the \"➕ More\" menu opens in the build at 1440 px (no such control opens); the \"Warning: YTS / Yify Warning\" dialog opens in the build at 1440 px (no such control opens); the \"mobile navigation\" menu opens in the build at 390 px (no such control opens); the \"Menu\" menu opens in the build at 390 px (no such control opens); the \"Warning: YTS / Yify Warning\" dialog opens in the build at 390 px (no such control opens)",
+      "artifacts": [
+        "checks/round-0/screenshot-1440.png",
+        "checks/round-0/screenshot-768.png",
+        "checks/round-0/screenshot-390.png",
+        "checks/round-0/routes/beginners-guide/screenshot-1440.png",
+        "checks/round-0/routes/beginners-guide/screenshot-768.png",
+        "checks/round-0/routes/beginners-guide/screenshot-390.png",
+        "checks/round-0/routes/posts-changelog-sites/screenshot-1440.png",
+        "checks/round-0/routes/posts-changelog-sites/screenshot-768.png",
+        "checks/round-0/routes/posts-changelog-sites/screenshot-390.png",
+        "checks/round-0/routes/posts-search/screenshot-1440.png",
+        "checks/round-0/routes/posts-search/screenshot-768.png",
+        "checks/round-0/routes/posts-search/screenshot-390.png",
+        "checks/round-0/routes/startpage/screenshot-1440.png",
+        "checks/round-0/routes/startpage/screenshot-768.png",
+        "checks/round-0/routes/startpage/screenshot-390.png"
+      ],
+      "at_ms": 1798354991287,
+      "pages": [
+        {
+          "name": "start page",
+          "dir": "",
+          "similarity": 3.9058656193882135
+        },
+        {
+          "name": "/beginners-guide",
+          "dir": "routes/beginners-guide",
+          "similarity": 3.585972538132129
+        },
+        {
+          "name": "/posts/changelog-sites",
+          "dir": "routes/posts-changelog-sites",
+          "similarity": 4.38660660980772
+        },
+        {
+          "name": "/posts/search",
+          "dir": "routes/posts-search",
+          "similarity": 4.707790808207201
+        },
+        {
+          "name": "/startpage",
+          "dir": "routes/startpage",
+          "similarity": 4.984338652339402
+        }
+      ],
+      "claims": [
+        {
+          "title": "The start page doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "The start page doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "The start page doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "The start page logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "The start page loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "The start page has the original's landmarks",
+          "passed": false,
+          "detail": "missing: complementary, navigation"
+        },
+        {
+          "title": "/beginners-guide doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide has the original's landmarks",
+          "passed": false,
+          "detail": "missing: complementary, navigation"
+        },
+        {
+          "title": "/posts/changelog-sites doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites has the original's landmarks",
+          "passed": false,
+          "detail": "missing: complementary, navigation"
+        },
+        {
+          "title": "/posts/search doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/search doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/search doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/search logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "/posts/search loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "/posts/search has the original's landmarks",
+          "passed": false,
+          "detail": "missing: complementary, navigation"
+        },
+        {
+          "title": "/startpage doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/startpage doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/startpage doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/startpage logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "/startpage loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "the \"🛠️ Tools\" menu opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"➕ More\" menu opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Warning: YTS / Yify Warning\" dialog opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"mobile navigation\" menu opens in the build at 390 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Menu\" menu opens in the build at 390 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Warning: YTS / Yify Warning\" dialog opens in the build at 390 px",
+          "passed": false,
+          "detail": "no such control opens"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "check": "web-visual",
+      "passed": true,
+      "similarity": 4.314114845574933,
+      "note": "start page: 4% (1440 px: 4% alike (layout 0%, detail 7%; page height 12000 vs 900 px); 768 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); 390 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); text 1% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"Movies / TV / Anime\", \"Streaming Sites ​\", \"Stream Aggregators ​\", \"P-Stream Forks ​\", \"Dedicated-Server ​\"; missing words: tv, movies, 4k, sub, subs, audio, or, free, dual, dub, external, redirect; structure 25% alike; missing parts: 25 lists, 17 subheadings, 11 buttons, 4 sections, 3 navigation bars, a sidebar; colours the original uses that the build doesn't: #5d99da (background), #0f172a (background), #8e96aa24 (background), #d8f8e4 (background), #e5e5ea (background), #334155 (background), #5d99da (text), #0f172a (text), #334155 (text), #2d6a58 (text), #1c1c1e (text), #324054 (text); text sizes the original uses that the build doesn't: 16px, 20px, 11.2px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px, 6px, 14px; at 1440 px: top heading 42 px, the original's 32 px; the header: padding 28 40 28 40 vs the original's 0 0 0 0; the \"Movies / TV / Anime\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0, 1 per row vs 2; at 768 px: the header: padding 28 40 28 40 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the footer: padding 20 24 28 24 vs the original's 0 0 0 0, 1 per row vs 2; at 390 px: the header: padding 20 20 20 20 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the \"Movies / TV / Anime\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0) | /beginners-guide: 4% (1440 px: 3% alike (layout 0%, detail 7%; page height 5875 vs 900 px); 768 px: 4% alike (layout 0%, detail 7%; page height 5923 vs 900 px); 390 px: 3% alike (layout 0%, detail 7%; page height 8059 vs 900 px); text 4% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"Beginners Guide\", \"Adblocking ​\", \"Antivirus ​\", \"Browsers ​\", \"Base64 ​\"; missing words: to, you, can, for, the, guide, tools, download, it, if, or, we; structure 30% alike; missing parts: 18 subheadings, 13 lists, 5 buttons, 4 navigation bars, 4 sections, a sidebar; colours the original uses that the build doesn't: #334155 (background), #e1eff9 (background), #f8fafc (background), #eef2f5 (background), #64748b (background), #8e96aa24 (background), #5d99da (text), #0f172a (text), #334155 (text), #355697 (text), #324054 (text), #2d3a4e (text); text sizes the original uses that the build doesn't: 16px, 20px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px; at 1440 px: top heading 42 px, the original's 32 px; the header: padding 28 40 28 40 vs the original's 0 0 0 0; the \"Beginners Guide\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0, 1 per row vs 2; at 768 px: the header: padding 28 40 28 40 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the footer: padding 20 24 28 24 vs the original's 0 0 0 0, 1 per row vs 2; at 390 px: the header: padding 20 20 20 20 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the \"Beginners Guide\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0) | /posts/changelog-sites: 4% (1440 px: 4% alike (layout 0%, detail 9%; page height 907 vs 900 px); 768 px: 5% alike (layout 0%, detail 10%; page height 955 vs 900 px); 390 px: 4% alike (layout 0%, detail 8%; page height 1023 vs 900 px); text 10% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"Changelog Sites\"; missing words: tools, https, the, changelog, page, removed, rss, that, added, also, beginners, by; structure 51% alike; missing parts: 4 sections, 3 subheadings, 3 buttons, 2 navigation bars, 2 images, a sidebar; colours the original uses that the build doesn't: #334155 (background), #f8fafc (background), #eef2f5 (background), #64748b (background), #0f172a (background), #8e96aa24 (background), #334155 (text), #0f172a (text), #5d99da (text); text sizes the original uses that the build doesn't: 16px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px; at 1440 px: top heading 42 px, the original's 32 px; the header: padding 28 40 28 40 vs the original's 0 0 0 0; the footer: padding 20 24 28 24 vs the original's 0 0 0 0; at 768 px: the header: padding 28 40 28 40 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the \"Changelog Sites\" main: 2 per row vs 1; the footer: padding 20 24 28 24 vs the original's 0 0 0 0; at 390 px: the header: padding 20 20 20 20 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the footer: padding 20 24 28 24 vs the original's 0 0 0 0) | /posts/search: 5% (1440 px: 4% alike (layout 0%, detail 9%; page height 1526 vs 900 px); 768 px: 5% alike (layout 0%, detail 10%; page height 1574 vs 900 px); 390 px: 5% alike (layout 0%, detail 10%; page height 1582 vs 900 px); text 7% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"How-to Search FMHY\", \"Streamlit Search ​\", \"Website Search ​\", \"GitHub Search ​\", \"Bookmark Extension / Bookmark HTML ​\"; missing words: search, tools, page, bookmark, markdown, dupe, github, goggles, python, script, streamlit, to; structure 41% alike; missing parts: 12 subheadings, 4 sections, 3 navigation bars, 3 buttons, 2 images, a sidebar; colours the original uses that the build doesn't: #334155 (background), #f8fafc (background), #eef2f5 (background), #5d99da (background), #64748b (background), #8e96aa24 (background), #334155 (text), #0f172a (text), #5d99da (text), #2b384c (text); text sizes the original uses that the build doesn't: 16px, 20px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px; at 1440 px: top heading 42 px, the original's 32 px; the header: padding 28 40 28 40 vs the original's 0 0 0 0; the \"How-to Search FMHY\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0; at 768 px: the header: padding 28 40 28 40 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the footer: padding 20 24 28 24 vs the original's 0 0 0 0; at 390 px: the header: padding 20 20 20 20 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the \"How-to Search FMHY\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0) | /startpage: 5% (1440 px: 5% alike (layout 0%, detail 10%; page height 900 vs 900 px); 768 px: 5% alike (layout 0%, detail 10%; page height 900 vs 900 px); 390 px: 5% alike (layout 0%, detail 10%; page height 900 vs 900 px); text 0% alike; missing headings: \"SearXNG\", \"ChatGPT\", \"Claude\", \"Perplexity\", \"Bookmarks\"; missing words: alt, search, to, 11, bookmark, by, hacker, news, press, searxng, 41, add; structure 56% alike; missing parts: 5 subheadings, 5 buttons, a form; colours the original uses that the build doesn't: #f8fafc (background), #eef2f5 (background), #ffffffcc (background), #0f172a (background), #334155 (background), #334155 (text), #0f172a (text); main font: ui-sans-serif in the original, Inter in the build; text sizes the original uses that the build doesn't: 13.3333px, 10.5px, 16px, 60px, 20px; spacing the original uses that the build doesn't: 4px, 2.1px, 4.2px, 32px) | opened menus and pop-ups at 1440 px: the \"🛠️ Tools\" menu doesn't open in the build, the \"➕ More\" menu doesn't open in the build, the \"Warning: YTS / Yify Warning\" dialog doesn't open in the build | opened menus and pop-ups at 390 px: the \"mobile navigation\" menu doesn't open in the build, the \"Menu\" menu doesn't open in the build, the \"Warning: YTS / Yify Warning\" dialog doesn't open in the build | 10 of 35 claims don't hold yet: The start page has the original's landmarks (missing: complementary, navigation); /beginners-guide has the original's landmarks (missing: complementary, navigation); /posts/changelog-sites has the original's landmarks (missing: complementary, navigation); /posts/search has the original's landmarks (missing: complementary, navigation); the \"🛠️ Tools\" menu opens in the build at 1440 px (no such control opens); the \"➕ More\" menu opens in the build at 1440 px (no such control opens); the \"Warning: YTS / Yify Warning\" dialog opens in the build at 1440 px (no such control opens); the \"mobile navigation\" menu opens in the build at 390 px (no such control opens); the \"Menu\" menu opens in the build at 390 px (no such control opens); the \"Warning: YTS / Yify Warning\" dialog opens in the build at 390 px (no such control opens)",
+      "artifacts": [
+        "checks/round-0/screenshot-1440.png",
+        "checks/round-0/screenshot-768.png",
+        "checks/round-0/screenshot-390.png",
+        "checks/round-0/routes/beginners-guide/screenshot-1440.png",
+        "checks/round-0/routes/beginners-guide/screenshot-768.png",
+        "checks/round-0/routes/beginners-guide/screenshot-390.png",
+        "checks/round-0/routes/posts-changelog-sites/screenshot-1440.png",
+        "checks/round-0/routes/posts-changelog-sites/screenshot-768.png",
+        "checks/round-0/routes/posts-changelog-sites/screenshot-390.png",
+        "checks/round-0/routes/posts-search/screenshot-1440.png",
+        "checks/round-0/routes/posts-search/screenshot-768.png",
+        "checks/round-0/routes/posts-search/screenshot-390.png",
+        "checks/round-0/routes/startpage/screenshot-1440.png",
+        "checks/round-0/routes/startpage/screenshot-768.png",
+        "checks/round-0/routes/startpage/screenshot-390.png"
+      ],
+      "at_ms": 1798354991287,
+      "pages": [
+        {
+          "name": "start page",
+          "dir": "",
+          "similarity": 3.9058656193882135
+        },
+        {
+          "name": "/beginners-guide",
+          "dir": "routes/beginners-guide",
+          "similarity": 3.585972538132129
+        },
+        {
+          "name": "/posts/changelog-sites",
+          "dir": "routes/posts-changelog-sites",
+          "similarity": 4.38660660980772
+        },
+        {
+          "name": "/posts/search",
+          "dir": "routes/posts-search",
+          "similarity": 4.707790808207201
+        },
+        {
+          "name": "/startpage",
+          "dir": "routes/startpage",
+          "similarity": 4.984338652339402
+        }
+      ],
+      "claims": [
+        {
+          "title": "The start page doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "The start page doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "The start page doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "The start page logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "The start page loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "The start page has the original's landmarks",
+          "passed": false,
+          "detail": "missing: complementary, navigation"
+        },
+        {
+          "title": "/beginners-guide doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide has the original's landmarks",
+          "passed": false,
+          "detail": "missing: complementary, navigation"
+        },
+        {
+          "title": "/posts/changelog-sites doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites has the original's landmarks",
+          "passed": false,
+          "detail": "missing: complementary, navigation"
+        },
+        {
+          "title": "/posts/search doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/search doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/search doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/search logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "/posts/search loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "/posts/search has the original's landmarks",
+          "passed": false,
+          "detail": "missing: complementary, navigation"
+        },
+        {
+          "title": "/startpage doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/startpage doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/startpage doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/startpage logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "/startpage loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "the \"🛠️ Tools\" menu opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"➕ More\" menu opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Warning: YTS / Yify Warning\" dialog opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"mobile navigation\" menu opens in the build at 390 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Menu\" menu opens in the build at 390 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Warning: YTS / Yify Warning\" dialog opens in the build at 390 px",
+          "passed": false,
+          "detail": "no such control opens"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "check": "web-visual",
+      "passed": true,
+      "similarity": 4.314114845574933,
+      "note": "start page: 4% (1440 px: 4% alike (layout 0%, detail 7%; page height 12000 vs 900 px); 768 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); 390 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); text 1% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"Movies / TV / Anime\", \"Streaming Sites ​\", \"Stream Aggregators ​\", \"P-Stream Forks ​\", \"Dedicated-Server ​\"; missing words: tv, movies, 4k, sub, subs, audio, or, free, dual, dub, external, redirect; structure 25% alike; missing parts: 25 lists, 17 subheadings, 11 buttons, 4 sections, 3 navigation bars, a sidebar; colours the original uses that the build doesn't: #5d99da (background), #0f172a (background), #8e96aa24 (background), #d8f8e4 (background), #e5e5ea (background), #334155 (background), #5d99da (text), #0f172a (text), #334155 (text), #2d6a58 (text), #1c1c1e (text), #324054 (text); text sizes the original uses that the build doesn't: 16px, 20px, 11.2px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px, 6px, 14px; at 1440 px: top heading 42 px, the original's 32 px; the header: padding 28 40 28 40 vs the original's 0 0 0 0; the \"Movies / TV / Anime\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0, 1 per row vs 2; at 768 px: the header: padding 28 40 28 40 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the footer: padding 20 24 28 24 vs the original's 0 0 0 0, 1 per row vs 2; at 390 px: the header: padding 20 20 20 20 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the \"Movies / TV / Anime\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0) | /beginners-guide: 4% (1440 px: 3% alike (layout 0%, detail 7%; page height 5875 vs 900 px); 768 px: 4% alike (layout 0%, detail 7%; page height 5923 vs 900 px); 390 px: 3% alike (layout 0%, detail 7%; page height 8059 vs 900 px); text 4% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"Beginners Guide\", \"Adblocking ​\", \"Antivirus ​\", \"Browsers ​\", \"Base64 ​\"; missing words: to, you, can, for, the, guide, tools, download, it, if, or, we; structure 30% alike; missing parts: 18 subheadings, 13 lists, 5 buttons, 4 navigation bars, 4 sections, a sidebar; colours the original uses that the build doesn't: #334155 (background), #e1eff9 (background), #f8fafc (background), #eef2f5 (background), #64748b (background), #8e96aa24 (background), #5d99da (text), #0f172a (text), #334155 (text), #355697 (text), #324054 (text), #2d3a4e (text); text sizes the original uses that the build doesn't: 16px, 20px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px; at 1440 px: top heading 42 px, the original's 32 px; the header: padding 28 40 28 40 vs the original's 0 0 0 0; the \"Beginners Guide\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0, 1 per row vs 2; at 768 px: the header: padding 28 40 28 40 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the footer: padding 20 24 28 24 vs the original's 0 0 0 0, 1 per row vs 2; at 390 px: the header: padding 20 20 20 20 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the \"Beginners Guide\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0) | /posts/changelog-sites: 4% (1440 px: 4% alike (layout 0%, detail 9%; page height 907 vs 900 px); 768 px: 5% alike (layout 0%, detail 10%; page height 955 vs 900 px); 390 px: 4% alike (layout 0%, detail 8%; page height 1023 vs 900 px); text 10% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"Changelog Sites\"; missing words: tools, https, the, changelog, page, removed, rss, that, added, also, beginners, by; structure 51% alike; missing parts: 4 sections, 3 subheadings, 3 buttons, 2 navigation bars, 2 images, a sidebar; colours the original uses that the build doesn't: #334155 (background), #f8fafc (background), #eef2f5 (background), #64748b (background), #0f172a (background), #8e96aa24 (background), #334155 (text), #0f172a (text), #5d99da (text); text sizes the original uses that the build doesn't: 16px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px; at 1440 px: top heading 42 px, the original's 32 px; the header: padding 28 40 28 40 vs the original's 0 0 0 0; the footer: padding 20 24 28 24 vs the original's 0 0 0 0; at 768 px: the header: padding 28 40 28 40 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the \"Changelog Sites\" main: 2 per row vs 1; the footer: padding 20 24 28 24 vs the original's 0 0 0 0; at 390 px: the header: padding 20 20 20 20 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the footer: padding 20 24 28 24 vs the original's 0 0 0 0) | /posts/search: 5% (1440 px: 4% alike (layout 0%, detail 9%; page height 1526 vs 900 px); 768 px: 5% alike (layout 0%, detail 10%; page height 1574 vs 900 px); 390 px: 5% alike (layout 0%, detail 10%; page height 1582 vs 900 px); text 7% alike; missing headings: \"Wiki\", \"Tools\", \"More\", \"How-to Search FMHY\", \"Streamlit Search ​\", \"Website Search ​\", \"GitHub Search ​\", \"Bookmark Extension / Bookmark HTML ​\"; missing words: search, tools, page, bookmark, markdown, dupe, github, goggles, python, script, streamlit, to; structure 41% alike; missing parts: 12 subheadings, 4 sections, 3 navigation bars, 3 buttons, 2 images, a sidebar; colours the original uses that the build doesn't: #334155 (background), #f8fafc (background), #eef2f5 (background), #5d99da (background), #64748b (background), #8e96aa24 (background), #334155 (text), #0f172a (text), #5d99da (text), #2b384c (text); text sizes the original uses that the build doesn't: 16px, 20px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px; at 1440 px: top heading 42 px, the original's 32 px; the header: padding 28 40 28 40 vs the original's 0 0 0 0; the \"How-to Search FMHY\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0; at 768 px: the header: padding 28 40 28 40 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the footer: padding 20 24 28 24 vs the original's 0 0 0 0; at 390 px: the header: padding 20 20 20 20 vs the original's 0 0 0 0, no content column (the original's is 1376 px); the \"How-to Search FMHY\" main: 1 per row vs 2; the footer: padding 20 24 28 24 vs the original's 0 0 0 0) | /startpage: 5% (1440 px: 5% alike (layout 0%, detail 10%; page height 900 vs 900 px); 768 px: 5% alike (layout 0%, detail 10%; page height 900 vs 900 px); 390 px: 5% alike (layout 0%, detail 10%; page height 900 vs 900 px); text 0% alike; missing headings: \"SearXNG\", \"ChatGPT\", \"Claude\", \"Perplexity\", \"Bookmarks\"; missing words: alt, search, to, 11, bookmark, by, hacker, news, press, searxng, 41, add; structure 56% alike; missing parts: 5 subheadings, 5 buttons, a form; colours the original uses that the build doesn't: #f8fafc (background), #eef2f5 (background), #ffffffcc (background), #0f172a (background), #334155 (background), #334155 (text), #0f172a (text); main font: ui-sans-serif in the original, Inter in the build; text sizes the original uses that the build doesn't: 13.3333px, 10.5px, 16px, 60px, 20px; spacing the original uses that the build doesn't: 4px, 2.1px, 4.2px, 32px) | opened menus and pop-ups at 1440 px: the \"🛠️ Tools\" menu doesn't open in the build, the \"➕ More\" menu doesn't open in the build, the \"Warning: YTS / Yify Warning\" dialog doesn't open in the build | opened menus and pop-ups at 390 px: the \"mobile navigation\" menu doesn't open in the build, the \"Menu\" menu doesn't open in the build, the \"Warning: YTS / Yify Warning\" dialog doesn't open in the build | 10 of 35 claims don't hold yet: The start page has the original's landmarks (missing: complementary, navigation); /beginners-guide has the original's landmarks (missing: complementary, navigation); /posts/changelog-sites has the original's landmarks (missing: complementary, navigation); /posts/search has the original's landmarks (missing: complementary, navigation); the \"🛠️ Tools\" menu opens in the build at 1440 px (no such control opens); the \"➕ More\" menu opens in the build at 1440 px (no such control opens); the \"Warning: YTS / Yify Warning\" dialog opens in the build at 1440 px (no such control opens); the \"mobile navigation\" menu opens in the build at 390 px (no such control opens); the \"Menu\" menu opens in the build at 390 px (no such control opens); the \"Warning: YTS / Yify Warning\" dialog opens in the build at 390 px (no such control opens)",
+      "artifacts": [
+        "checks/round-0/screenshot-1440.png",
+        "checks/round-0/screenshot-768.png",
+        "checks/round-0/screenshot-390.png",
+        "checks/round-0/routes/beginners-guide/screenshot-1440.png",
+        "checks/round-0/routes/beginners-guide/screenshot-768.png",
+        "checks/round-0/routes/beginners-guide/screenshot-390.png",
+        "checks/round-0/routes/posts-changelog-sites/screenshot-1440.png",
+        "checks/round-0/routes/posts-changelog-sites/screenshot-768.png",
+        "checks/round-0/routes/posts-changelog-sites/screenshot-390.png",
+        "checks/round-0/routes/posts-search/screenshot-1440.png",
+        "checks/round-0/routes/posts-search/screenshot-768.png",
+        "checks/round-0/routes/posts-search/screenshot-390.png",
+        "checks/round-0/routes/startpage/screenshot-1440.png",
+        "checks/round-0/routes/startpage/screenshot-768.png",
+        "checks/round-0/routes/startpage/screenshot-390.png"
+      ],
+      "at_ms": 1798354991287,
+      "pages": [
+        {
+          "name": "start page",
+          "dir": "",
+          "similarity": 3.9058656193882135
+        },
+        {
+          "name": "/beginners-guide",
+          "dir": "routes/beginners-guide",
+          "similarity": 3.585972538132129
+        },
+        {
+          "name": "/posts/changelog-sites",
+          "dir": "routes/posts-changelog-sites",
+          "similarity": 4.38660660980772
+        },
+        {
+          "name": "/posts/search",
+          "dir": "routes/posts-search",
+          "similarity": 4.707790808207201
+        },
+        {
+          "name": "/startpage",
+          "dir": "routes/startpage",
+          "similarity": 4.984338652339402
+        }
+      ],
+      "claims": [
+        {
+          "title": "The start page doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "The start page doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "The start page doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "The start page logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "The start page loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "The start page has the original's landmarks",
+          "passed": false,
+          "detail": "missing: complementary, navigation"
+        },
+        {
+          "title": "/beginners-guide doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "/beginners-guide has the original's landmarks",
+          "passed": false,
+          "detail": "missing: complementary, navigation"
+        },
+        {
+          "title": "/posts/changelog-sites doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "/posts/changelog-sites has the original's landmarks",
+          "passed": false,
+          "detail": "missing: complementary, navigation"
+        },
+        {
+          "title": "/posts/search doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/search doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/search doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/posts/search logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "/posts/search loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "/posts/search has the original's landmarks",
+          "passed": false,
+          "detail": "missing: complementary, navigation"
+        },
+        {
+          "title": "/startpage doesn't scroll sideways at 1440 px",
+          "passed": true
+        },
+        {
+          "title": "/startpage doesn't scroll sideways at 768 px",
+          "passed": true
+        },
+        {
+          "title": "/startpage doesn't scroll sideways at 390 px",
+          "passed": true
+        },
+        {
+          "title": "/startpage logs no errors the original doesn't",
+          "passed": true
+        },
+        {
+          "title": "/startpage loads every file it asks for",
+          "passed": true
+        },
+        {
+          "title": "the \"🛠️ Tools\" menu opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"➕ More\" menu opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Warning: YTS / Yify Warning\" dialog opens in the build at 1440 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"mobile navigation\" menu opens in the build at 390 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Menu\" menu opens in the build at 390 px",
+          "passed": false,
+          "detail": "no such control opens"
+        },
+        {
+          "title": "the \"Warning: YTS / Yify Warning\" dialog opens in the build at 390 px",
+          "passed": false,
+          "detail": "no such control opens"
+        }
+      ]
+    }
+  ],
+  "agent_session": "bb9bdf67-a734-42c1-9c5d-545feecc0323",
+  "agent_session_by": "claude-code",
+  "agent_session_deep": true,
+  "capture_deep": true,
+  "allowed_actions": [
+    "tool:web_site_open"
+  ],
+  "last_reply": "I didn't change anything this time, and I didn't run the check again either. Nothing has changed since my last check, and this report is identical to it. Everything still listed belongs to fmhy.net's own website: its wiki headings and guide text, its colours, its Tools/More menus, the YTS warning, and its sidebar. Film Club intentionally doesn't copy any of that.\n\nThese automatic rounds will keep coming back the same, because they compare Film Club against fmhy.net. To stop them, you can end the build rounds in Craft Anything, or tell me to and I'll do it. Film Club's real open items are unchanged:\n- Only Jio has been tested.\n- Opening a title directly on an FMHY site is still a guess, for only about three sites.\n- The installers haven't been built or tried on a real TV yet.",
+  "asset_budget_usd": 5.0,
+  "generate_assets": false,
+  "questions": "decide",
+  "approvals": {
+    "delete_outside": "allow"
+  }
+}

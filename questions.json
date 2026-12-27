@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "question": "wanna name the app: Film Club",
+      "answer": "\"Film Club\" is a good name. It's short, easy to read on a TV screen, and fits the Netflix-style feel.\n\nI can't rename anything from here. The app's folder (`/Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app`) is still empty from what I can see, so the build is at an early stage. That makes now the easiest time to set the name.\n\nSend it as a change request, something like: **\"Name the app Film Club.\"** The builder should then use that name everywhere it shows up:\n- the app's title and the logo or wordmark at the top of the screen\n- the name under the icon on Windows, macOS and the TV home screen\n- the installer files, e.g. \"Film Club Setup.exe\" or \"Film Club.dmg\"\n- the GitHub repo name and readme, e.g. `film-club`\n\nIf you have a logo idea or colours in mind, put them in the same request so the icon matches.",
+      "from_session": false,
+      "backend": "Claude Code",
+      "cost_usd": 0.1099172,
+      "after": 20,
+      "at_ms": 1798352131856,
+      "deep": true,
+      "told": true
+    },
+    {
+      "question": "Check which FMHY sites and embed servers load without a VPN on Indian ISPs - automate this as a quick run on the backend. Make this as lightweight a process as possible so as to not slow down the app.\n\nNone of them open to a site from IMDB - they just show the current ratings of any movie/show on IMDB, Rotten Tomatoes, etc.",
+      "answer": "Most of this is already in the app.\n\n**How it checks today**\n\n1. **When you press Play.** The app tests only the top 8 sites or servers for that title, all at once, and skips any that don't answer within 6 seconds. Blocked ones are dropped and the next working one plays. Each device remembers the results for 6 hours, so it doesn't re-test every time. Browsing, rows and search never wait on this. The code is in `/Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/lib/sources.js`.\n2. **A starting list that ships with the app.** A separate script tests every known site (about 370) and saves which ones answered. It lives at `/Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/scripts/check-reachability.mjs`. The list it writes is `/Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/public/reachability.json`, labelled \"India · Jio, 27 Dec 2026\". About two-thirds answered. Blocked ones included vidsrc, embed.su, einthusan and lookmovie2.\n\n**Limits**\n\n- The full-list script only runs when someone starts it by hand. Nothing runs it on a schedule yet.\n- It has to run on an Indian home connection like Jio, Airtel or ACT to mean anything. A cloud server elsewhere wouldn't see Indian blocks, so a GitHub scheduled job wouldn't help.\n- It only checks that a site answers. It doesn't check that a video actually plays.\n\n**What I'd change (ask if you want it):** have the app re-test the whole list quietly about once a day while it's sitting idle. It would test a few sites at a time so it never slows anything down. Your own TV or computer would then keep the list current on your own internet, and the hand-run script wouldn't be needed.\n\n**Ratings:** the IMDb badge already only shows the score and doesn't open IMDb (`/Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/Badges.jsx`). Rotten Tomatoes isn't shown yet, because the free title service the app uses only provides IMDb scores. Adding Rotten Tomatoes means connecting a second ratings service, which usually needs a free sign-up key. You can ask for that as a change too.",
+      "from_session": false,
+      "backend": "Claude Code",
+      "cost_usd": 0.2286282,
+      "after": 28,
+      "at_ms": 1798352733681,
+      "deep": true,
+      "told": true
+    },
+    {
+      "question": "have the app re-test the whole list quietly about once a day while it's sitting idle. It would test a few sites at a time so it never slows anything down. Your own TV or computer would then keep the list current on your own internet, and the hand-run script wouldn't be needed. do this.",
+      "answer": "I can't make this change from here. I can only answer questions, not edit the app. To get it built, send it as a change request and the builder will pick it up.\n\nYour idea fits well with what's already there. The app can already check whether a single site loads on your connection. You can see this as the ⟳ \"Check now\" button in the player's source list and the \"test all\" option in Settings. What's missing is having it happen on its own.\n\nHere's what the change would add:\n\n- **A once-a-day timer.** The app would note when it last checked. If more than about a day has passed, it starts a new check.\n- **Only when idle.** It would wait until you're not watching anything and haven't pressed a button for a minute or two. It would pause as soon as you start playing something.\n- **A few sites at a time.** It would test maybe 3 or 4 sites, wait briefly, then do the next few, so your internet and the TV never feel slow.\n- **Saved on your device.** Results would be stored on each TV or computer separately and used to choose the best site automatically. Each device would end up with a list that matches its own internet.\n- **A line in Settings** like \"Last checked: today, 3:10 am, 42 of 58 sites working\", with a button to run the check right away.\n\nAfter that, the hand-run checking script becomes optional. It would only provide a starting list for a brand-new install before the first daily check runs.",
+      "from_session": false,
+      "backend": "Claude Code",
+      "cost_usd": 0.1056444,
+      "after": 31,
+      "at_ms": 1798352987763,
+      "deep": true,
+      "told": true
+    },
+    {
+      "question": "is it built? is there anything left to do?",
+      "answer": "**Yes, the app is built.** It runs in a browser, and I tested the home screen, the title pop-up, the TV layout, profiles and Continue Watching. Everything is saved as a Git repository on your Mac, in the `app` folder.\n\n**It isn't on your TV yet.** Here's what's left, mostly steps only you can do:\n\n1. **Put it on GitHub.** I haven't uploaded it because that needs your GitHub account. Create an empty repository on github.com and upload the `app` folder, or give me the go-ahead and the repository address and I'll push it for you.\n2. **Build the installers.** On the repository's **Actions** tab, run **Build apps**. GitHub then makes the Windows, Mac and Android TV / Fire TV installers. I haven't run this yet, so the first run may hit a problem I'd need to fix.\n3. **Install it on the TV.** Install the free **Downloader** app on your TV, enter the link to the `Film-Club-TV.apk` file, and allow installing from unknown sources when asked. The README in the folder walks through this for each device.\n4. **Free some disk space on your Mac.** It was down to a few hundred MB, which nearly stopped work earlier.\n\n**What hasn't been proven yet:**\n- **Sources were only tested on Jio.** On Airtel or ACT, the app's own daily check will work out which sources work there.\n- **Few FMHY sites open a title directly.** The built-in players (VidLink, VidFast and others) play straight away. Only about three FMHY websites are set up to open on the exact movie or episode, and even those are my best guess. The rest open on their home page as a backup.\n- **A failed source can take up to 30 seconds to skip.** The player usually notices a broken source and moves on by itself, but sometimes you may need to press \"Not working? Try another\".\n- **Your computer will warn you about the installers.** They aren't signed, so Windows and Mac will show a warning the first time. The README explains how to get past it.\n\n**Why the status says \"Needs you\":** Craft Anything keeps scoring the app against the fmhy.net website itself, so the score stays at about 4%. Film Club isn't meant to look like that site, so you can ignore the score and stop those check rounds.",
+      "from_session": true,
+      "backend": "Claude Code",
+      "cost_usd": 1.4422479999999975,
+      "after": 154,
+      "at_ms": 1798355516566,
+      "deep": true
+    }
+  ]
+}

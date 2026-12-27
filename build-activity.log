@@ -1,0 +1,744 @@
+--- Craft Anything 0.7.0: a run started 2026-12-27 06:09:36 UTC ---
+06:09:36 stage Opening https://fmhy.net/video in a private browser…
+06:09:36 start web site open
+06:09:42 done  web site open (5 s)
+06:09:42 stage Photographing the page and reading its layout…
+06:09:42 start web site capture
+06:10:13 done  web site capture (30 s)
+06:10:13 stage Opening its menus, pop-ups and tabs…
+06:10:13 start web page states capture
+06:10:17 done  web page states capture (3 s)
+06:10:17 start web page states capture
+06:10:21 done  web page states capture (4 s)
+06:10:21 stage Photographing more pages (1 of 4): /beginners-guide…
+06:10:21 start web site open
+06:10:24 done  web site open (2 s)
+06:10:24 start web site capture
+06:10:39 done  web site capture (15 s)
+06:10:39 stage Photographing more pages (2 of 4): /posts/changelog-sites…
+06:10:39 start web site open
+06:10:42 done  web site open (3 s)
+06:10:42 start web site capture
+06:10:53 done  web site capture (11 s)
+06:10:53 stage Photographing more pages (3 of 4): /posts/search…
+06:10:53 start web site open
+06:10:56 done  web site open (2 s)
+06:10:56 start web site capture
+06:11:07 done  web site capture (11 s)
+06:11:07 stage Photographing more pages (4 of 4): /startpage…
+06:11:07 start web site open
+06:11:10 done  web site open (2 s)
+06:11:10 start web site capture
+06:11:21 done  web site capture (11 s)
+06:11:21 stage Reading its JavaScript and watching what it does…
+06:11:21 start web site open
+06:11:24 done  web site open (2 s)
+06:11:24 start web page js analyze
+06:11:25 done  web page js analyze (1 s)
+06:11:25 start web page watch
+06:11:35 done  web page watch (10 s)
+06:11:35 start web walkthrough record
+06:11:46 done  web walkthrough record (10 s)
+06:11:46 stage Getting the builder ready…
+06:11:46 stage Building the first version…
+06:11:46 note  Asking Claude Code…
+06:12:23 start Running cd "/Users/siddharthdesai/Documents/Craft Anything/fmhy-net"; ls; ls capture | head -50; head -c 3000 capture/README.md; ls app 2>/dev/null
+06:12:23 done  Running cd "/Users/siddharthdesai/Documents/Craft Anything/fmhy-net"; ls; ls capture | head -50; head -c 3000 capture/README.md; ls app 2>/dev/null: app build-activity.log capture craft.json feed.json inbox investigation.cany reference usage.json README.md capture.json how-it-works.md original.har page.html routes routes.json screenshot-1440.png s
+06:12:27 start Running cd "capture"; python3 -I -c "
+06:12:28 done  Running cd "capture"; python3 -I -c ": dict_keys(['a11y', 'assets', 'breakpoints', 'design', 'forms', 'headings', 'health', 'lang', 'layouts', 'links', 'meta', 'outline', 'own_browser', 'page', 'sign_in_page', 'signed_in', 'signed_in_site'
+06:12:30 start Running cd "capture"; python3 -I -c "
+06:12:31 done  Running cd "capture"; python3 -I -c ": Streaming Sites Stream Aggregators P-Stream Forks Dedicated-Server Multi-Server Stream Lounges Free w/ Ads Video Streaming Specialty Streaming Anime Streaming Cartoon Streaming TV Streaming Drama Stre
+06:12:35 start Running cd /tmp; mkdir -p fmhy_dl && cd fmhy_dl; curl -sL -m 20 https://raw.githubusercontent.com/fmhy/edit/main/docs/video.md -o video.md; wc -c video.md; grep -n "^#" video.md | head -60
+06:12:35 done  Running cd /tmp; mkdir -p fmhy_dl && cd fmhy_dl; curl -sL -m 20 https://raw.githubusercontent.com/fmhy/edit/main/docs/video.md -o video.md; wc -c video.md; grep -n "^#" video.md | head -60: 119088 video.md 7:# ► Streaming Sites 9:## ▷ Stream Aggregators 94:## ▷ P-Stream Forks 109:## ▷ Dedicated-Server 146:## ▷ Multi-Server 190:## ▷ Stream Lounges 214:## ▷ Free w/ Ads 245:## ▷ Video Str
+06:12:38 start Running cd /tmp/fmhy_dl; sed -n 1,30p video.md | cut -c1-400; echo ----; sed -n 109,190p video.md | cut -c1-300; echo; grep -n -i "embed\|api" video.md | cut -c1-250 | head -40
+06:12:38 done  Running cd /tmp/fmhy_dl; sed -n 1,30p video.md | cut -c1-400; echo ----; sed -n 109,190p video.md | cut -c1-300; echo; grep -n -i "embed\|api" video.md | cut -c1-250 | head -40: *** *** **[◄◄ Back to Wiki Index](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/index)** *** *** # ► Streaming Sites ## ▷ Stream Aggregators * **Note** - Sites that check and play streams within
+06:13:08 start Running cd /tmp/fmhy_dl; grep -n -i -o "vidsrc[^)]*\|vidlink[^)]*\|videasy[^)]*\|vidfast[^)]*\|2embed[^)]*\|111movies[^)]*\|cineby[^)]*\|rivestream[^)]*\|pstream[^)]*\|p-stream[^)]*\|vixsrc[^)]*\|autoembed[^)]*\|multiembed[^)]*" video.md | head -40; curl -s -m 15 "https://v3-cinemeta.strem.io/meta/series/tt0944947.json" | head -c 1500
+06:13:08 done  Running cd /tmp/fmhy_dl; grep -n -i -o "vidsrc[^)]*\|vidlink[^)]*\|videasy[^)]*\|vidfast[^)]*\|2embed[^)]*\|111movies[^)]*\|cineby[^)]*\|rivestream[^)]*\|pstream[^)]*\|p-stream[^)]*\|vixsrc[^)]*\|autoembed[^)]*\|multiembed[^)]*" video.md | head -40; curl -s -m 15 "https://v3-cinemeta.strem.io/meta/series/tt0944947.json" | head -c 1500: 29:P-Stream Forks](https://www.reddit.com/r/FREEMEDIAHECKYEAH/wiki/video#wiki_.25B7_p-stream_forks 43:rivestream.app/ 43:rivestream.st/ 43:rivestream.pro/ 43:rivestream.cz/ 43:rivestream 94:P-Stream F
+06:13:13 start Running cd /tmp/fmhy_dl; sed -n 30,108p video.md | cut -c1-220; curl -sI -m 10 -H "Origin: http://localhost" "https://v3-cinemeta.strem.io/catalog/movie/top/search=batman.json" | grep -i "access-control\|HTTP"
+06:13:13 done  Running cd /tmp/fmhy_dl; sed -n 30,108p video.md | cut -c1-220; curl -sI -m 10 -H "Origin: http://localhost" "https://v3-cinemeta.strem.io/catalog/movie/top/search=batman.json" | grep -i "access-control\|HTTP": * ⭐ **[Sleepy](https://sleepy.lat/)** - 4K / External Subs / Pop up + Redirect Free / [Discord](https://discord.gg/MPbknXWBRk) * ⭐ **[MeowTV](https://meowtv.ru/)** or [FlickyStream](https://flickystre
+06:13:45 start Running for u in "https://vidsrc.xyz/embed/movie?imdb=tt0137523" "https://vidsrc.net/embed/movie?imdb=tt0137523" "https://vidsrc.cc/v2/embed/movie/550" "https://vidlink.pro/movie/550" "https://player.videasy.net/movie/550" "https://vidfast.pro/movie/550" "https://111movies.com/movie/550" "https://www.2embed.cc/embed/550" "https://multiembed.mov/?video_id=tt0137523" "https://vidsrc.to/embed/movie/550" "https://vixsrc.to/movie/550" "https://player.autoembed.cc/embed/movie/550" "https://moviesapi.club/movi…
+06:16:51 done  Running for u in "https://vidsrc.xyz/embed/movie?imdb=tt0137523" "https://vidsrc.net/embed/movie?imdb=tt0137523" "https://vidsrc.cc/v2/embed/movie/550" "https://vidlink.pro/movie/550" "https://player.videasy.net/movie/550" "https://vidfast.pro/movie/550" "https://111movies.com/movie/550" "https://www.2embed.cc/embed/550" "https://multiembed.mov/?video_id=tt0137523" "https://vidsrc.to/embed/movie/550" "https://vixsrc.to/movie/550" "https://player.autoembed.cc/embed/movie/550" "https://moviesapi.club/movi… (185 s): 000 0 https://vidsrc.xyz/embed/movie?imdb=tt0137523 xfo=0 <- https://vidsrc.xyz/embed/movie?imdb=tt0137523 000 0 https://vidsrc.net/embed/movie?imdb=tt0137523 xfo=0 <- https://vidsrc.net/embed/movie
+06:16:58 start ToolSearch: select:mcp__craft-anything__build_checklist,mcp__craft-anything__core_unknown_add,mcp__craft-anything__core_unknown_edit,mcp__craft-anything__rebuild_check,mcp__craft-anything__core_unknowns_show
+06:16:58 done  ToolSearch: select:mcp__craft-anything__build_checklist,mcp__craft-anything__core_unknown_add,mcp__craft-anything__core_unknown_edit,mcp__craft-anything__rebuild_check,mcp__craft-anything__core_unknowns_show
+06:17:03 note  Updated its checklist
+06:17:05 start core unknown add
+06:17:05 done  core unknown add: {"result":{"domain":"sources","evidence_against":[],"evidence_for":[],"id":"unk_6b751b347a2abba6","probes":["Run the app's built-in reachability check from an Indian home connection","Compare against
+06:17:06 start core unknown add
+06:17:06 done  core unknown add: {"result":{"domain":"sources","evidence_against":[],"evidence_for":[],"id":"unk_41bc14436d9a3c5c","probes":["Open each site's movie page and note the URL shape","Probe /movie/{tmdb}, /watch/movie/{tmd
+06:17:13 start Running ls -la "app"; node -v; npm -v; for u in "https://vidlink.pro/tv/1399/1/1" "https://vidfast.vc/tv/1399/1/1" "https://111movies.com/tv/1399/1/1" "https://vidrock.net/tv/1399/1/1" "https://embed.su/embed/tv/1399/1/1" "https://vidup.to/tv/1399/1/1" "https://mapple.fun/watch/tv/1399-1-1" "https://mapple.fun/watch/tv/1399/1-1" "https://embed.filmu.fun/tv/1399/1/1" "https://spencerdevs.xyz/tv/1399/1/1" "https://vidsrc.wtf/api/1/tv/?id=1399&s=1&e=1"; do echo "$(curl -s -o /dev/null -w '%{http_code} %{si…
+06:17:38 done  Running ls -la "app"; node -v; npm -v; for u in "https://vidlink.pro/tv/1399/1/1" "https://vidfast.vc/tv/1399/1/1" "https://111movies.com/tv/1399/1/1" "https://vidrock.net/tv/1399/1/1" "https://embed.su/embed/tv/1399/1/1" "https://vidup.to/tv/1399/1/1" "https://mapple.fun/watch/tv/1399-1-1" "https://mapple.fun/watch/tv/1399/1-1" "https://embed.filmu.fun/tv/1399/1/1" "https://spencerdevs.xyz/tv/1399/1/1" "https://vidsrc.wtf/api/1/tv/?id=1399&s=1&e=1"; do echo "$(curl -s -o /dev/null -w '%{http_code} %{si… (25 s): total 0 drwxr-xr-x@ 2 siddharthdesai staff 64 Dec 27 11:39 . drwxr-xr-x@ 12 siddharthdesai staff 384 Dec 27 11:47 .. v26.15.0 11.21.3 200 23660 https://vidlink.pro/tv/1399/1/1 200 236791 https:/
+06:17:38 note  You added: Name the app Film Club. Also, https://atlantictv.pk/ is a great reference for look, feel and also for features - such as showing IMDB ratings etc.
+06:17:44 start Running mkdir -p /tmp/atl && cd /tmp/atl && curl -sL -m 20 -A "Mozilla/5.0" https://atlantictv.pk/ -o index.html; wc -c index.html; grep -o '<title>[^<]*' index.html; grep -o 'src="[^"]*\.js"' index.html | head; grep -o -i 'imdb[^"<]\{0,60\}' index.html | head
+06:17:45 done  Running mkdir -p /tmp/atl && cd /tmp/atl && curl -sL -m 20 -A "Mozilla/5.0" https://atlantictv.pk/ -o index.html; wc -c index.html; grep -o '<title>[^<]*' index.html; grep -o 'src="[^"]*\.js"' index.html | head; grep -o -i 'imdb[^"<]\{0,60\}' index.html | head (1 s): 7393 index.html <title>Atlantic — Watch Movies and TV Shows Free src="/assets/index-CnxTmR3s.js" src="/registerSW.js" Shell cwd was reset to /Users/siddharthdesai/Documents/Craft Anything/fmhy-net
+06:17:47 start ToolSearch: select:mcp__craft-anything__web_page_screenshot_take,mcp__craft-anything__web_site_open
+06:17:47 done  ToolSearch: select:mcp__craft-anything__web_page_screenshot_take,mcp__craft-anything__web_site_open
+06:17:50 start web site open: https://atlantictv.pk/
+06:17:50 note  Waiting for your answer: Allow: Open a website
+06:18:13 done  web site open: https://atlantictv.pk/ (23 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+06:18:15 start web page screenshot take
+06:18:15 done  web page screenshot take: {"continue_with":"core_evidence_browse","detail":"summary","limit_bytes":81920,"reason":"the complete result is over this connection's response budget; the full record is retained","record":{"carries_
+06:18:18 start Running C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; ls "$C" >/dev/null 2>&1 && "$C" --headless=new --disable-gpu --hide-scrollbars --window-size=1440,1800 --virtual-time-budget=8000 --screenshot=/tmp/atl/home.png https://atlantictv.pk/ 2>/dev/null; ls -la /tmp/atl
+06:18:19 FAIL  Running C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; ls "$C" >/dev/null 2>&1 && "$C" --headless=new --disable-gpu --hide-scrollbars --window-size=1440,1800 --virtual-time-budget=8000 --screenshot=/tmp/atl/home.png https://atlantictv.pk/ 2>/dev/null; ls -la /tmp/atl: Auto mode never allows deleting anything outside the project or the temp folder without the person. Find another way, or leave it and say so in your summary. The person can choose to allow it, or to b
+06:18:19 stage The builder was refused permission for deleting anything outside the project or the temp folder. To ask before trying again, use Approvals or type /approvals delete_outside ask.
+06:18:21 start ToolSearch: select:mcp__craft-anything__web_page_show,mcp__craft-anything__core_evidence_export
+06:18:21 done  ToolSearch: select:mcp__craft-anything__web_page_show,mcp__craft-anything__core_evidence_export
+06:18:24 start web page show
+06:18:25 done  web page show (1 s): {"continue_with":"core_evidence_browse","detail":"summary","limit_bytes":81920,"reason":"the complete result is over this connection's response budget; the full record is retained","record":{"carries_
+06:18:31 start Running cd /tmp/atl && curl -sL -m 30 -A Mozilla/5.0 https://atlantictv.pk/assets/index-CnxTmR3s.js -o main.js; wc -c main.js; grep -o '"[A-Z][A-Za-z &/+0-9-]\{3,30\}"' main.js | sort | uniq -c | sort -rn | awk '$1<6' | head -150 | tr '\n' ' '
+06:18:36 done  Running cd /tmp/atl && curl -sL -m 30 -A Mozilla/5.0 https://atlantictv.pk/assets/index-CnxTmR3s.js -o main.js; wc -c main.js; grep -o '"[A-Z][A-Za-z &/+0-9-]\{3,30\}"' main.js | sort | uniq -c | sort -rn | awk '$1<6' | head -150 | tr '\n' ' ' (5 s): 2180428 main.js 5 "YtBY" 5 "X4u9" 5 "X-ASSET-LIST" 5 "TiNw" 5 "TV Shows" 5 "Start" 5 "Season " 5 "SAMPLE-AES" 5 "QehU" 5 "Play" 5 "PFtd" 5 "NoTO" 5 "NGwl" 5
+06:19:50 start Running curl -s -m 15 "https://v3-cinemeta.strem.io/catalog/movie/top.json" | python3 -I -c "import json,sys;d=json.load(sys.stdin);m=d['metas'];print(len(m));print(json.dumps(m[0])[:1500])"; curl -s -m 15 "https://v3-cinemeta.strem.io/manifest.json" | python3 -I -c "import json,sys;d=json.load(sys.stdin);[print(c['type'],c['id'],[e['name'] for e in c.get('extra',[])], (c.get('genres') or c.get('extraSupported'))[:40] if c.get('genres') else '') for c in d['catalogs']]"; curl -s -m 15 "https://v3-cineme…
+06:19:50 done  Running curl -s -m 15 "https://v3-cinemeta.strem.io/catalog/movie/top.json" | python3 -I -c "import json,sys;d=json.load(sys.stdin);m=d['metas'];print(len(m));print(json.dumps(m[0])[:1500])"; curl -s -m 15 "https://v3-cinemeta.strem.io/manifest.json" | python3 -I -c "import json,sys;d=json.load(sys.stdin);[print(c['type'],c['id'],[e['name'] for e in c.get('extra',[])], (c.get('genres') or c.get('extraSupported'))[:40] if c.get('genres') else '') for c in d['catalogs']]"; curl -s -m 15 "https://v3-cineme…: Traceback (most recent call last): File "<string>", line 1, in <module> File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/__init__.py",
+06:19:54 start Running curl -sL -m 15 "https://v3-cinemeta.strem.io/catalog/movie/top.json" | python3 -I -c "import json,sys;d=json.load(sys.stdin);m=d['metas'];print(len(m));print(json.dumps(m[0])[:1200])"; curl -sIL -m 15 -H "Origin: http://x" "https://v3-cinemeta.strem.io/catalog/movie/top/search=dune.json" | grep -i "^HTTP\|access-control\|^location"
+06:19:54 done  Running curl -sL -m 15 "https://v3-cinemeta.strem.io/catalog/movie/top.json" | python3 -I -c "import json,sys;d=json.load(sys.stdin);m=d['metas'];print(len(m));print(json.dumps(m[0])[:1200])"; curl -sIL -m 15 -H "Origin: http://x" "https://v3-cinemeta.strem.io/catalog/movie/top/search=dune.json" | grep -i "^HTTP\|access-control\|^location": 50 {"imdb_id": "tt18270542", "name": "Ray Gunn", "type": "movie", "country": "United States, Canada, Spain", "description": "In Metropia, a gigantic city in an alternate future, private eye Raymond Gu
+06:20:10 start Running for h in vidsrc.xyz vidsrc.cc player.videasy.net vidsrc.to www.rivestream.app atlantic.st; do echo "$h: $(dscacheutil -q host -a name $h | grep ip_address | head -2 | tr '\n' ' ')"; curl -s -o /dev/null -m 8 -w " https=%{http_code} err=%{errormsg}\n" https://$h/ ; done
+06:20:36 done  Running for h in vidsrc.xyz vidsrc.cc player.videasy.net vidsrc.to www.rivestream.app atlantic.st; do echo "$h: $(dscacheutil -q host -a name $h | grep ip_address | head -2 | tr '\n' ' ')"; curl -s -o /dev/null -m 8 -w " https=%{http_code} err=%{errormsg}\n" https://$h/ ; done (26 s): vidsrc.xyz: ip_address: 49.44.79.236 https=000 err=Connection timed out after 8003 milliseconds vidsrc.cc: ip_address: 104.21.16.219 ip_address: 172.67.216.63 https=403 err= player.videasy.net:
+06:20:43 start Running mkdir -p "app"/{src/lib,src/components,src/pages,src/data,public,scripts,electron,.github/workflows,build-resources}
+06:20:43 done  Running mkdir -p "app"/{src/lib,src/components,src/pages,src/data,public,scripts,electron,.github/workflows,build-resources}: (Bash completed with no output)
+06:21:04 start Writing src/lib/fmhyParser.js
+06:21:04 done  Writing src/lib/fmhyParser.js: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/lib/fmhyParser.js (file state is current in your context — no need to Read it back)
+06:21:42 start Writing src/data/registry.js
+06:21:43 done  Writing src/data/registry.js: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/data/registry.js (file state is current in your context — no need to Read it back)
+06:21:52 start Writing scripts/update-sources.mjs
+06:21:52 done  Writing scripts/update-sources.mjs: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/scripts/update-sources.mjs (file state is current in your context — no need to Read it back)
+06:21:59 start Writing scripts/check-reachability.mjs
+06:21:59 done  Writing scripts/check-reachability.mjs: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/scripts/check-reachability.mjs (file state is current in your context — no need to Read it back)
+06:22:09 start Writing package.json
+06:22:09 done  Writing package.json: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/package.json (file state is current in your context — no need to Read it back)
+06:22:11 start Running cd "app" && node scripts/update-sources.mjs /tmp/fmhy_dl/video.md && python3 -I -c "
+06:22:11 done  Running cd "app" && node scripts/update-sources.mjs /tmp/fmhy_dl/video.md && python3 -I -c ": Wrote 270 sites to public/sources.json { 'Stream Aggregators': 93, 'P-Stream Forks': 6, 'Dedicated-Server': 31, 'Multi-Server': 37, 'Anime Streaming': 78, 'Cartoon Streaming': 9, 'Drama
+06:22:15 start Running cd "app" && node scripts/check-reachability.mjs "India · Jio (seed check, 27 Dec 2026)"
+06:22:15 done  Running cd "app" && node scripts/check-reachability.mjs "India · Jio (seed check, 27 Dec 2026)": Command running in background with ID: bf46gb9lf. Output is being written to: /private/tmp/claude-501/-Users-siddharthdesai-Documents-Craft-Anything-fmhy-net/bb9bdf67-a734-42c1-9c5d-545feecc0323/tasks
+06:22:36 start Writing src/lib/store.js
+06:22:36 done  Writing src/lib/store.js: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/lib/store.js (file state is current in your context — no need to Read it back)
+06:22:49 start Writing src/lib/catalog.js
+06:22:49 done  Writing src/lib/catalog.js: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/lib/catalog.js (file state is current in your context — no need to Read it back)
+06:23:19 start Writing src/lib/sources.js
+06:23:19 done  Writing src/lib/sources.js: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/lib/sources.js (file state is current in your context — no need to Read it back)
+06:23:27 start Writing src/lib/platform.js
+06:23:27 done  Writing src/lib/platform.js: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/lib/platform.js (file state is current in your context — no need to Read it back)
+06:23:41 start Writing src/lib/spatialNav.js
+06:23:41 done  Writing src/lib/spatialNav.js: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/lib/spatialNav.js (file state is current in your context — no need to Read it back)
+06:23:46 start Running cd "app"; cat /private/tmp/claude-501/-Users-siddharthdesai-Documents-Craft-Anything-fmhy-net/bb9bdf67-a734-42c1-9c5d-545feecc0323/tasks/bf46gb9lf.output; python3 -I -c "
+06:23:46 done  Running cd "app"; cat /private/tmp/claude-501/-Users-siddharthdesai-Documents-Craft-Anything-fmhy-net/bb9bdf67-a734-42c1-9c5d-545feecc0323/tasks/bf46gb9lf.output; python3 -I -c ": 268/369 sources answered on India · Jio (seed check, 27 Dec 2026) [exited with code 0] {'vidlink.pro': True, 'vidfast.vc': True, 'vidfast.pro': True, 'player.videasy.net': False, '111movies.com': Fal
+06:24:13 start Writing src/main.jsx
+06:24:13 done  Writing src/main.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/main.jsx (file state is current in your context — no need to Read it back)
+06:24:19 start Writing src/App.jsx
+06:24:19 done  Writing src/App.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/App.jsx (file state is current in your context — no need to Read it back)
+06:24:24 start Writing src/components/Avatar.jsx
+06:24:24 done  Writing src/components/Avatar.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/Avatar.jsx (file state is current in your context — no need to Read it back)
+06:24:30 start Writing src/pages/ProfileGate.jsx
+06:24:30 done  Writing src/pages/ProfileGate.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/pages/ProfileGate.jsx (file state is current in your context — no need to Read it back)
+06:24:37 start Writing src/components/ProfileEditor.jsx
+06:24:37 done  Writing src/components/ProfileEditor.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/ProfileEditor.jsx (file state is current in your context — no need to Read it back)
+06:24:42 start Writing src/pages/ManageProfiles.jsx
+06:24:42 done  Writing src/pages/ManageProfiles.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/pages/ManageProfiles.jsx (file state is current in your context — no need to Read it back)
+06:24:48 start Writing src/lib/nav.js
+06:24:48 done  Writing src/lib/nav.js: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/lib/nav.js (file state is current in your context — no need to Read it back)
+06:25:01 start Writing src/components/NavBar.jsx
+06:25:01 done  Writing src/components/NavBar.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/NavBar.jsx (file state is current in your context — no need to Read it back)
+06:25:07 start Writing src/components/Badges.jsx
+06:25:07 done  Writing src/components/Badges.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/Badges.jsx (file state is current in your context — no need to Read it back)
+06:25:13 start Writing src/components/Billboard.jsx
+06:25:13 done  Writing src/components/Billboard.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/Billboard.jsx (file state is current in your context — no need to Read it back)
+06:25:21 start Writing src/components/Row.jsx
+06:25:21 done  Writing src/components/Row.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/Row.jsx (file state is current in your context — no need to Read it back)
+06:25:31 start Writing src/components/TitleCard.jsx
+06:25:31 done  Writing src/components/TitleCard.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/TitleCard.jsx (file state is current in your context — no need to Read it back)
+06:25:54 start Writing src/pages/Browse.jsx
+06:25:54 done  Writing src/pages/Browse.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/pages/Browse.jsx (file state is current in your context — no need to Read it back)
+06:25:56 start Writing src/pages/MyList.jsx
+06:25:56 done  Writing src/pages/MyList.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/pages/MyList.jsx (file state is current in your context — no need to Read it back)
+06:26:04 start Writing src/pages/Search.jsx
+06:26:04 done  Writing src/pages/Search.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/pages/Search.jsx (file state is current in your context — no need to Read it back)
+06:26:11 start Editing src/components/NavBar.jsx
+06:26:12 done  Editing src/components/NavBar.jsx: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/NavBar.jsx has been updated successfully. (file state is current in your context — no need to Read it back)
+06:26:14 start Editing src/components/NavBar.jsx
+06:26:14 done  Editing src/components/NavBar.jsx: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/NavBar.jsx has been updated successfully. (file state is current in your context — no need to Read it back)
+06:26:15 start Editing src/components/NavBar.jsx
+06:26:15 done  Editing src/components/NavBar.jsx: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/NavBar.jsx has been updated successfully. (file state is current in your context — no need to Read it back)
+06:26:16 start Editing src/components/NavBar.jsx
+06:26:16 done  Editing src/components/NavBar.jsx: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/NavBar.jsx has been updated successfully. (file state is current in your context — no need to Read it back)
+06:26:42 said  The home screen, profiles (with a kids option), search and My List are written. Next is the title pop-up with episodes and IMDb ratings, then the automatic player.
+06:26:42 start Writing src/components/DetailModal.jsx
+06:26:42 done  Writing src/components/DetailModal.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/DetailModal.jsx (file state is current in your context — no need to Read it back)
+06:26:57 start Editing src/lib/store.js
+06:26:57 done  Editing src/lib/store.js: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/lib/store.js has been updated successfully. (file state is current in your context — no need to Read it back)
+06:27:41 start Writing src/pages/Player.jsx
+06:27:41 done  Writing src/pages/Player.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/pages/Player.jsx (file state is current in your context — no need to Read it back)
+06:27:47 start Editing src/pages/Player.jsx
+06:27:47 done  Editing src/pages/Player.jsx: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/pages/Player.jsx has been updated successfully. (file state is current in your context — no need to Read it back)
+06:28:06 start Writing src/pages/Settings.jsx
+06:28:06 done  Writing src/pages/Settings.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/pages/Settings.jsx (file state is current in your context — no need to Read it back)
+06:29:53 said  Every screen is written. Now the styling: dark Netflix-style theme, hover cards on desktop, and large focus outlines for TV remotes.
+06:29:53 start Writing src/styles.css
+06:29:53 done  Writing src/styles.css: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/styles.css (file state is current in your context — no need to Read it back)
+06:29:55 start Writing index.html
+06:29:55 done  Writing index.html: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/index.html (file state is current in your context — no need to Read it back)
+06:29:57 start Writing vite.config.js
+06:29:57 done  Writing vite.config.js: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/vite.config.js (file state is current in your context — no need to Read it back)
+06:30:00 start Writing public/icon.svg
+06:30:00 done  Writing public/icon.svg: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/public/icon.svg (file state is current in your context — no need to Read it back)
+06:30:01 start Writing public/manifest.webmanifest
+06:30:01 done  Writing public/manifest.webmanifest: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/public/manifest.webmanifest (file state is current in your context — no need to Read it back)
+06:30:07 note  Updated its checklist
+06:30:08 start Running cd "app" && ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm install --no-audit --no-fund 2>&1 | tail -5 && npm run build 2>&1 | tail -15
+06:30:38 FAIL  Running cd "app" && ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm install --no-audit --no-fund 2>&1 | tail -5 && npm run build 2>&1 | tail -15 (30 s): Exit code 1
+06:30:41 start Running cd "app" && ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm install --no-audit --no-fund 2>&1 | tail -30
+06:30:43 FAIL  Running cd "app" && ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm install --no-audit --no-fund 2>&1 | tail -30 (2 s): Exit code 1
+06:30:47 start Running cd "app" && ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm install --no-audit --no-fund > /tmp/fmhy_dl/npm.log 2>&1; echo "exit $?"; tail -c 3000 /tmp/fmhy_dl/npm.log; ls ~/.npm/_logs | tail -2
+06:30:49 done  Running cd "app" && ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm install --no-audit --no-fund > /tmp/fmhy_dl/npm.log 2>&1; echo "exit $?"; tail -c 3000 /tmp/fmhy_dl/npm.log; ls ~/.npm/_logs | tail -2 (2 s): exit 0 added 12 packages, removed 107 packages, and changed 26 packages in 2s npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts: npm warn install-scripts elec
+06:30:53 start Running cd "app" && npm run build > /tmp/fmhy_dl/build.log 2>&1; echo "exit $?"; tail -25 /tmp/fmhy_dl/build.log; ls node_modules/@ghostery 2>&1 | head
+06:30:54 done  Running cd "app" && npm run build > /tmp/fmhy_dl/build.log 2>&1; echo "exit $?"; tail -25 /tmp/fmhy_dl/build.log; ls node_modules/@ghostery 2>&1 | head (1 s): exit 0 > film-club@1.0.0 build > vite build vite v5.4.21 building for production... transforming... ✓ 57 modules transformed. rendering chunks... computing gzip size... dist/index.html
+06:31:18 said  The web build works. Now the desktop app for Windows and Mac, which blocks pop-up ads and keeps sites from redirecting you away.
+06:31:18 start Writing electron/main.cjs
+06:31:18 done  Writing electron/main.cjs: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/electron/main.cjs (file state is current in your context — no need to Read it back)
+06:31:20 start Writing electron/preload.cjs
+06:31:20 done  Writing electron/preload.cjs: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/electron/preload.cjs (file state is current in your context — no need to Read it back)
+06:31:29 start Editing electron/main.cjs
+06:31:29 done  Editing electron/main.cjs: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/electron/main.cjs has been updated successfully. (file state is current in your context — no need to Read it back)
+06:31:30 start Editing electron/main.cjs
+06:31:30 done  Editing electron/main.cjs: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/electron/main.cjs has been updated successfully. (file state is current in your context — no need to Read it back)
+06:31:32 start Editing electron/preload.cjs
+06:31:32 done  Editing electron/preload.cjs: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/electron/preload.cjs has been updated successfully. (file state is current in your context — no need to Read it back)
+06:31:45 said  Now the Android TV / Fire TV app. It's set up to show on the TV home screen, work with the remote, and block player pop-ups.
+06:31:45 start Writing capacitor.config.json
+06:31:45 done  Writing capacitor.config.json: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/capacitor.config.json (file state is current in your context — no need to Read it back)
+06:31:45 note  You added: have the app re-test the whole list quietly about once a day while it's sitting idle. It would test a few sites at a time so it never slows anything down. Your own TV or computer would then keep the list current on your own internet, and the hand-run script wouldn't be needed. also i really liked the atlantictv interface, feels more cozy and homey and filmy that netflix. so mix functionality of netflix and ui of atlantictv.pk
+06:31:59 start Writing scripts/android-tv-patch.mjs
+06:31:59 done  Writing scripts/android-tv-patch.mjs: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/scripts/android-tv-patch.mjs (file state is current in your context — no need to Read it back)
+06:32:05 start ToolSearch: select:mcp__craft-anything__core_evidence_show,mcp__craft-anything__web_page_states_capture,mcp__craft-anything__web_site_capture
+06:32:05 done  ToolSearch: select:mcp__craft-anything__core_evidence_show,mcp__craft-anything__web_page_states_capture,mcp__craft-anything__web_site_capture
+06:32:09 start web site capture: checks/atlantic-home
+06:32:10 FAIL  web site capture: checks/atlantic-home: {"error":{"category":"input","code":"bad_input","message":"/Users/siddharthdesai/Documents/Craft Anything/fmhy-net/checks does not exist","retryable":false}}
+06:32:12 start web site capture: /tmp/atl/capture-home
+06:32:17 done  web site capture: /tmp/atl/capture-home (4 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":2,"status":"complete","total":2},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+06:32:19 start Reading /tmp/atl/capture-home/screenshot-1440.png
+06:32:19 done  Reading /tmp/atl/capture-home/screenshot-1440.png
+06:32:19 start Reading /tmp/atl/capture-home/screenshot-390.png
+06:32:19 done  Reading /tmp/atl/capture-home/screenshot-390.png
+06:33:02 start Writing src/lib/backgroundCheck.js
+06:33:02 done  Writing src/lib/backgroundCheck.js: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/lib/backgroundCheck.js (file state is current in your context — no need to Read it back)
+06:33:07 said  Now updating the source checker to support this: results last a day, there's a forced re-check, and the site list is exported.
+06:33:07 start Editing src/lib/sources.js
+06:33:07 done  Editing src/lib/sources.js: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/lib/sources.js has been updated successfully. (file state is current in your context — no need to Read it back)
+06:33:08 start Editing src/lib/sources.js
+06:33:08 done  Editing src/lib/sources.js: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/lib/sources.js has been updated successfully. (file state is current in your context — no need to Read it back)
+06:33:10 start Editing src/lib/sources.js
+06:33:10 done  Editing src/lib/sources.js: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/lib/sources.js has been updated successfully. (file state is current in your context — no need to Read it back)
+06:33:12 start Editing src/main.jsx
+06:33:12 done  Editing src/main.jsx: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/main.jsx has been updated successfully. (file state is current in your context — no need to Read it back)
+06:33:17 start Running cd "app" && ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm install --no-audit --no-fund @fontsource/inter @fontsource/cinzel > /tmp/fmhy_dl/npm2.log 2>&1; echo $?; tail -3 /tmp/fmhy_dl/npm2.log
+06:33:19 done  Running cd "app" && ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm install --no-audit --no-fund @fontsource/inter @fontsource/cinzel > /tmp/fmhy_dl/npm2.log 2>&1; echo $?; tail -3 /tmp/fmhy_dl/npm2.log (1 s): 1 npm error Invalid Version: npm error A complete log of this run can be found in: /Users/siddharthdesai/.npm/_logs/2026-12-27T06_33_17_784Z-debug-0.log
+06:33:22 start Running cd "app" && grep -i "verbose stack\|invalid" -A3 ~/.npm/_logs/2026-12-27T06_33_17_784Z-debug-0.log | head -20
+06:33:22 done  Running cd "app" && grep -i "verbose stack\|invalid" -A3 ~/.npm/_logs/2026-12-27T06_33_17_784Z-debug-0.log | head -20: 99 verbose stack TypeError: Invalid Version: 99 verbose stack at new SemVer (/opt/homebrew/lib/node_modules/npm/node_modules/semver/classes/semver.js:56:13) 99 verbose stack at compare (/opt/
+06:33:28 start Editing package.json
+06:33:28 done  Editing package.json: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/package.json has been updated successfully. (file state is current in your context — no need to Read it back)
+06:33:30 start Running cd "app" && rm -rf node_modules package-lock.json && ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm install --no-audit --no-fund > /tmp/fmhy_dl/npm3.log 2>&1; echo $?; tail -4 /tmp/fmhy_dl/npm3.log; ls node_modules/@fontsource
+06:33:30 note  Waiting for your answer: Run a command: `cd "/Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app" && rm -rf node_modules package-lock.json && ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm install --no-audit --no-fund > /tmp/fmhy_dl/npm3.log 2>&1; echo $?; tail -4 /tmp/fmhy_dl/npm3.log; ls node_modules/@fontsource`
+06:35:49 FAIL  Running cd "app" && rm -rf node_modules package-lock.json && ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm install --no-audit --no-fund > /tmp/fmhy_dl/npm3.log 2>&1; echo $?; tail -4 /tmp/fmhy_dl/npm3.log; ls node_modules/@fontsource (139 s): Exit code 1
+06:35:53 start Running cd "app"; tail -8 /tmp/fmhy_dl/npm3.log; ls
+06:35:53 FAIL  Running cd "app"; tail -8 /tmp/fmhy_dl/npm3.log; ls: The command was not started: this computer's disk is full (ENOSPC) on the volume holding /tmp/claude-501 (Claude Code's temporary directory), so the file that captures command output could not be crea
+06:35:58 start Running df -h /tmp | tail -1
+06:35:58 FAIL  Running df -h /tmp | tail -1: The command was not started: this computer's disk is full (ENOSPC) on the volume holding /tmp/claude-501 (Claude Code's temporary directory), so the file that captures command output could not be crea
+06:36:04 start ToolSearch: select:mcp__craft-anything__build_command_run,mcp__craft-anything__core_person_ask
+06:36:04 done  ToolSearch: select:mcp__craft-anything__build_command_run,mcp__craft-anything__core_person_ask
+06:36:08 start build command run
+06:36:08 FAIL  build command run: {"error":{"category":"failed","code":"file_error","message":"/Users/siddharthdesai/Documents/Craft Anything/fmhy-net/inbox/.craft-anything.tmp-28151-11: No space left on device (os error 28)","retryab
+06:36:13 start core person ask
+06:36:13 done  core person ask: {"result":{"answered":false,"note":"The person asked you to decide questions yourself in this project. Choose what makes the result closest to what they asked for, then start your next message with \"
+06:36:20 start Running rm -rf "node_modules"
+06:36:23 done  Running rm -rf "node_modules" (3 s): (Bash completed with no output)
+06:36:27 start Running df -h / /System/Volumes/Data | cat; du -sh ~/.npm 2>/dev/null; du -sh ~/Library/Caches/electron ~/Library/Caches/electron-builder 2>/dev/null
+06:36:27 FAIL  Running df -h / /System/Volumes/Data | cat; du -sh ~/.npm 2>/dev/null; du -sh ~/Library/Caches/electron ~/Library/Caches/electron-builder 2>/dev/null: Exit code 1 Filesystem Size Used Avail Capacity iused ifree %iused Mounted on /dev/disk3s1s1 460Gi 12Gi 672Mi 95% 459k 6.9M 6% / /dev/disk3s5 460Gi 429Gi 672Mi
+06:36:49 start Writing package.json
+06:36:49 done  Writing package.json: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/package.json has been updated successfully. (file state is current in your context — no need to Read it back)
+06:36:51 start Running cd "app" && npm install --no-audit --no-fund --prefer-offline 2>&1 | tail -3; du -sh node_modules; df -h /System/Volumes/Data | tail -1
+06:36:55 done  Running cd "app" && npm install --no-audit --no-fund --prefer-offline 2>&1 | tail -3; du -sh node_modules; df -h /System/Volumes/Data | tail -1 (3 s): npm warn install-scripts esbuild@0.21.5 (postinstall: node install.js) npm warn install-scripts npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>
+06:37:14 said  Down to 49 MB of packages, with about 550 MB free. Now the Atlantic-style redesign.
+06:37:14 start Writing src/components/Icons.jsx
+06:37:14 done  Writing src/components/Icons.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/Icons.jsx (file state is current in your context — no need to Read it back)
+06:37:19 start Writing src/components/Avatar.jsx
+06:37:19 done  Writing src/components/Avatar.jsx: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/Avatar.jsx has been updated successfully. (file state is current in your context — no need to Read it back)
+06:37:38 start Writing src/components/NavBar.jsx
+06:37:38 done  Writing src/components/NavBar.jsx: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/NavBar.jsx has been updated successfully. (file state is current in your context — no need to Read it back)
+06:37:46 start Running cd "src/components" && python3 -I - <<'EOF'
+06:37:47 done  Running cd "src/components" && python3 -I - <<'EOF': 69: <button className="rail-avatar" aria-label="Profile menu" aria-expanded={menu === 'rail'} onClick={() => setMenu((m) => (m ? false : 'rail'))}> 72: {menu === 'rail' && <Profi
+06:38:02 said  Next, the hero carousel: a centred logo, star rating and pill buttons, with the next titles stacked on the right as in Atlantic.
+06:38:02 start Writing src/components/Billboard.jsx
+06:38:02 done  Writing src/components/Billboard.jsx: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/Billboard.jsx has been updated successfully. (file state is current in your context — no need to Read it back)
+06:38:12 start Writing src/components/Row.jsx
+06:38:12 done  Writing src/components/Row.jsx: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/Row.jsx has been updated successfully. (file state is current in your context — no need to Read it back)
+06:38:22 start Writing src/components/TitleCard.jsx
+06:38:22 done  Writing src/components/TitleCard.jsx: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/TitleCard.jsx has been updated successfully. (file state is current in your context — no need to Read it back)
+06:38:43 start Writing src/components/SidePanel.jsx
+06:38:43 done  Writing src/components/SidePanel.jsx: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/components/SidePanel.jsx (file state is current in your context — no need to Read it back)
+06:39:08 start Writing src/pages/Browse.jsx
+06:39:08 done  Writing src/pages/Browse.jsx: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/pages/Browse.jsx has been updated successfully. (file state is current in your context — no need to Read it back)
+06:41:37 said  Now the full style rewrite for the cosier Atlantic look.
+06:41:37 start Writing src/styles.css
+06:41:37 done  Writing src/styles.css: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/styles.css has been updated successfully. (file state is current in your context — no need to Read it back)
+06:41:50 said  Now connecting the Settings page to the new daily check.
+06:41:50 start Running cd "src/pages" && python3 -I - <<'EOF'
+06:41:50 note  Waiting for your answer: Run a command: `cd "/Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/pages" && python3 -I - <<'EOF' p='Settings.jsx';s=open(p).read() start=s.index(' const checkAll = async () => {') end=s.index(' const fmt = (d)') s=s[:start]+''' useEffect(() => onCheckProgress(setCheck), []); const checkAll = `
+06:43:44 done  Running cd "src/pages" && python3 -I - <<'EOF' (113 s): (Bash completed with no output)
+06:43:49 start Running cd "app" && npm run build 2>&1 | tail -12
+06:43:50 done  Running cd "app" && npm run build 2>&1 | tail -12 (1 s): dist/assets/inter-latin-800-normal-D1mf63XC.woff 31.30 kB dist/assets/inter-latin-ext-400-normal-C1nco2VV.woff2 35.00 kB dist/assets/inter-latin-ext-500-normal-CV4jyFjo.woff2 36.02
+06:43:55 said  It builds. Now I'll open it in the browser to look at it properly.
+06:43:55 start ToolSearch: select:mcp__craft-anything__project_preview,mcp__craft-anything__web_walkthrough_record
+06:43:55 done  ToolSearch: select:mcp__craft-anything__project_preview,mcp__craft-anything__web_walkthrough_record
+06:43:58 start project preview
+06:43:58 done  project preview: {"result":{"site":"/Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/dist","url":"http://127.0.0.1:53175/"}}
+06:44:06 start web walkthrough record
+06:44:06 note  Waiting for your answer: Allow: Run a scripted web session
+06:45:31 done  web walkthrough record (84 s): {"continue_with":"core_evidence_browse","detail":"summary","limit_bytes":81920,"reason":"the complete result is over this connection's response budget; the full record is retained","record":{"carries_
+06:45:35 start web site open: http://127.0.0.1:53175/#/browse
+06:45:35 note  Waiting for your answer: Allow: Open a website
+06:46:28 done  web site open: http://127.0.0.1:53175/#/browse (52 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+06:46:35 start Editing src/main.jsx
+06:46:35 done  Editing src/main.jsx: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/main.jsx has been updated successfully. (file state is current in your context — no need to Read it back)
+06:46:37 start Editing src/main.jsx
+06:46:37 done  Editing src/main.jsx: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/main.jsx has been updated successfully. (file state is current in your context — no need to Read it back)
+06:46:37 start Running cd "app" && npm run build 2>&1 | tail -2
+06:46:38 done  Running cd "app" && npm run build 2>&1 | tail -2: dist/assets/index-qk-femWk.js 240.21 kB │ gzip: 77.78 kB ✓ built in 394ms
+06:46:43 start web site open: http://127.0.0.1:53175/?demo#/browse
+06:46:43 note  Waiting for your answer: Allow: Open a website
+06:49:04 done  web site open: http://127.0.0.1:53175/?demo#/browse (141 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+06:49:10 start web site capture: /tmp/atl/fc-1
+06:49:12 done  web site capture: /tmp/atl/fc-1 (1 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+06:49:18 start Reading /tmp/atl/fc-1/screenshot-1440.png
+06:49:18 done  Reading /tmp/atl/fc-1/screenshot-1440.png
+06:49:27 said  Found and fixed a real bug from this check: saving any change (profiles, My List, progress) was quietly thrown away. That's exactly what this test was for.
+06:49:27 start Editing src/lib/store.js
+06:49:27 done  Editing src/lib/store.js: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/src/lib/store.js has been updated successfully. (file state is current in your context — no need to Read it back)
+06:49:28 start Running cd "app" && npm run build 2>&1 | tail -1
+06:49:29 done  Running cd "app" && npm run build 2>&1 | tail -1 (1 s): ✓ built in 390ms
+06:49:34 start web site open: http://127.0.0.1:53175/?demo#/browse
+06:50:27 done  web site open: http://127.0.0.1:53175/?demo#/browse (53 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+06:50:31 start web site open: http://127.0.0.1:53175/?demo&v=2#/browse
+06:50:40 done  web site open: http://127.0.0.1:53175/?demo&v=2#/browse (8 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+06:50:43 start web site capture: /tmp/atl/fc-2
+06:50:51 done  web site capture: /tmp/atl/fc-2 (7 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":2,"status":"complete","total":2},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+06:50:55 start Reading /tmp/atl/fc-2/screenshot-1440.png
+06:50:55 done  Reading /tmp/atl/fc-2/screenshot-1440.png
+06:50:55 start Reading /tmp/atl/fc-2/screenshot-390.png
+06:50:55 done  Reading /tmp/atl/fc-2/screenshot-390.png
+06:51:10 start Running cd "app" && python3 -I - <<'EOF'
+06:51:11 done  Running cd "app" && python3 -I - <<'EOF' (1 s): ✓ built in 455ms
+06:51:15 start web site open: http://127.0.0.1:53175/?demo&v=3#/browse?title=series:tt0944947
+06:51:21 done  web site open: http://127.0.0.1:53175/?demo&v=3#/browse?title=series:tt0944947 (6 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+06:51:24 start web page screenshot take
+06:51:24 done  web page screenshot take: {"continue_with":"core_evidence_browse","detail":"summary","limit_bytes":81920,"reason":"the complete result is over this connection's response budget; the full record is retained","record":{"carries_
+06:51:29 start web site capture: /tmp/atl/fc-modal
+06:51:31 done  web site capture: /tmp/atl/fc-modal (2 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+06:51:35 start Reading /tmp/atl/fc-modal/screenshot-1440.png
+06:51:35 done  Reading /tmp/atl/fc-modal/screenshot-1440.png
+06:51:40 said  The title pop-up works: IMDb rating, awards, cast, season picker and episodes. Now testing the player's automatic source picking.
+06:51:40 start web site open: http://127.0.0.1:53175/?demo&v=4#/watch/series/tt0944947?s=1&e=1
+06:51:55 done  web site open: http://127.0.0.1:53175/?demo&v=4#/watch/series/tt0944947?s=1&e=1 (15 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+06:52:10 start web site capture: /tmp/atl/fc-player
+06:52:11 done  web site capture: /tmp/atl/fc-player (1 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+06:52:15 start Reading /tmp/atl/fc-player/screenshot-1440.png
+06:52:15 done  Reading /tmp/atl/fc-player/screenshot-1440.png
+06:52:30 start Running cd "src/pages" && python3 -I - <<'EOF'
+06:52:31 done  Running cd "src/pages" && python3 -I - <<'EOF': ✓ built in 380ms
+06:52:51 said  Next: the app icon, the GitHub automation (daily FMHY refresh plus installers for Windows, Mac and Android TV), and the setup guide.
+06:52:51 start Writing scripts/make-icons.mjs
+06:52:51 done  Writing scripts/make-icons.mjs: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/scripts/make-icons.mjs (file state is current in your context — no need to Read it back)
+06:52:55 start Writing public/icon.svg
+06:52:55 done  Writing public/icon.svg: The file /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/public/icon.svg has been updated successfully. (file state is current in your context — no need to Read it back)
+06:52:55 start Running cd "app" && node scripts/make-icons.mjs && ls -la build-resources
+06:52:56 done  Running cd "app" && node scripts/make-icons.mjs && ls -la build-resources: Wrote build-resources/icon.png total 96 drwxr-xr-x@ 3 siddharthdesai staff 96 Dec 27 12:22 . drwxr-xr-x@ 15 siddharthdesai staff 480 Dec 27 12:22 .. -rw-r--r--@ 1 siddharthdesai staff 455
+06:53:00 start Reading build-resources/icon.png
+06:53:00 done  Reading build-resources/icon.png
+06:53:20 said  The icon looks good. I also caught a typo in the Android TV home-screen banner (its letters spelled "FLIM"), so I'm redrawing it with the reel logo and FILM CLUB.
+06:53:20 start Running cd "app" && python3 -I - <<'EOF'
+06:53:20 done  Running cd "app" && python3 -I - <<'EOF': 2
+06:53:27 said  Now the GitHub workflows.
+06:53:27 start Writing .github/workflows/update-sources.yml
+06:53:27 done  Writing .github/workflows/update-sources.yml: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/.github/workflows/update-sources.yml (file state is current in your context — no need to Read it back)
+06:53:33 start Writing .github/workflows/release.yml
+06:53:33 done  Writing .github/workflows/release.yml: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/.github/workflows/release.yml (file state is current in your context — no need to Read it back)
+06:53:36 start Writing .github/workflows/web.yml
+06:53:36 done  Writing .github/workflows/web.yml: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/.github/workflows/web.yml (file state is current in your context — no need to Read it back)
+06:53:37 start Writing .gitignore
+06:53:37 done  Writing .gitignore: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/.gitignore (file state is current in your context — no need to Read it back)
+06:54:00 start Writing README.md
+06:54:00 done  Writing README.md: File created successfully at: /Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/README.md (file state is current in your context — no need to Read it back)
+06:54:03 note  Updated its checklist
+06:54:09 start Running cd "app" && node --check electron/main.cjs && node --check electron/preload.cjs && node --check scripts/android-tv-patch.mjs && npm run build 2>&1 | tail -1 && node -e "
+06:54:10 done  Running cd "app" && node --check electron/main.cjs && node --check electron/preload.cjs && node --check scripts/android-tv-patch.mjs && npm run build 2>&1 | tail -1 && node -e ": ✓ built in 387ms sites 270 /dev/disk3s5 460Gi 429Gi 252Mi 100% 2.3M 2.6M 47% /System/Volumes/Data
+06:54:15 start Running du -sh /tmp/atl /tmp/fmhy_dl 2>/dev/null; rm -rf /tmp/atl/fc-1 /tmp/atl/fc-2 /tmp/atl/fc-modal /tmp/atl/fc-player /tmp/fmhy_dl/*.log; df -h /System/Volumes/Data | tail -1
+06:54:15 note  Waiting for your answer: Run a command: `du -sh /tmp/atl /tmp/fmhy_dl 2>/dev/null; rm -rf /tmp/atl/fc-1 /tmp/atl/fc-2 /tmp/atl/fc-modal /tmp/atl/fc-player /tmp/fmhy_dl/*.log; df -h /System/Volumes/Data | tail -1`
+06:57:01 done  Running du -sh /tmp/atl /tmp/fmhy_dl 2>/dev/null; rm -rf /tmp/atl/fc-1 /tmp/atl/fc-2 /tmp/atl/fc-modal /tmp/atl/fc-player /tmp/fmhy_dl/*.log; df -h /System/Volumes/Data | tail -1 (165 s): 13M /tmp/atl 244K /tmp/fmhy_dl /dev/disk3s5 460Gi 429Gi 244Mi 100% 2.3M 2.5M 48% /System/Volumes/Data
+06:57:07 said  Your Mac's free space keeps shrinking on its own (about 240 MB left), and it isn't this project doing it. I'll keep the remaining checks light and mention it at the end. Quick look at the TV layout:
+06:57:07 start web site open: http://127.0.0.1:53175/?demo&tv&v=5#/browse
+06:57:15 done  web site open: http://127.0.0.1:53175/?demo&tv&v=5#/browse (7 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+06:57:19 start web site capture: /tmp/atl/fc-tv
+06:57:22 done  web site capture: /tmp/atl/fc-tv (3 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+06:57:26 start Reading /tmp/atl/fc-tv/screenshot-1920.png
+06:57:26 done  Reading /tmp/atl/fc-tv/screenshot-1920.png
+06:57:32 said  The TV layout renders correctly, and Continue Watching already picked up the Game of Thrones episode from the player test, so saving progress works. Now Craft Anything's own check:
+06:57:32 start Running rm -rf /tmp/atl/fc-tv; df -h /System/Volumes/Data | tail -1
+06:57:32 note  Waiting for your answer: Run a command: `rm -rf /tmp/atl/fc-tv; df -h /System/Volumes/Data | tail -1`
+06:57:32 start rebuild check
+06:57:51 done  Running rm -rf /tmp/atl/fc-tv; df -h /System/Volumes/Data | tail -1 (19 s): /dev/disk3s5 460Gi 429Gi 242Mi 100% 2.3M 2.5M 48% /System/Volumes/Data
+06:57:51 stage The builder is checking its work against the original…
+06:57:51 stage Checking its work (1 of 1): web-visual…
+06:57:51 note  Preview at http://127.0.0.1:53498/
+06:57:51 start web site open
+06:57:54 done  web site open (2 s)
+06:57:54 start web site capture
+06:57:57 done  web site capture (3 s)
+06:57:57 start web pixels compare
+06:57:58 done  web pixels compare
+06:57:58 start web pixels compare
+06:57:58 done  web pixels compare
+06:57:58 start web pixels compare
+06:57:58 done  web pixels compare
+06:57:58 start web site open
+06:58:00 done  web site open (1 s)
+06:58:00 start web site capture
+06:58:03 done  web site capture (3 s)
+06:58:03 start web pixels compare
+06:58:04 done  web pixels compare
+06:58:04 start web pixels compare
+06:58:04 done  web pixels compare
+06:58:04 start web pixels compare
+06:58:04 done  web pixels compare
+06:58:04 start web site open
+06:58:06 done  web site open (1 s)
+06:58:06 start web site capture
+06:58:09 done  web site capture (3 s)
+06:58:09 start web pixels compare
+06:58:09 done  web pixels compare
+06:58:09 start web pixels compare
+06:58:09 done  web pixels compare
+06:58:09 start web pixels compare
+06:58:09 done  web pixels compare
+06:58:09 start web site open
+06:58:11 done  web site open (1 s)
+06:58:11 start web site capture
+06:58:15 done  web site capture (3 s)
+06:58:15 start web pixels compare
+06:58:15 done  web pixels compare
+06:58:15 start web pixels compare
+06:58:15 done  web pixels compare
+06:58:15 start web pixels compare
+06:58:15 done  web pixels compare
+06:58:15 start web site open
+06:58:17 done  web site open (1 s)
+06:58:17 start web site capture
+06:58:20 done  web site capture (3 s)
+06:58:20 start web pixels compare
+06:58:20 done  web pixels compare
+06:58:20 start web pixels compare
+06:58:20 done  web pixels compare
+06:58:20 start web pixels compare
+06:58:20 done  web pixels compare
+06:58:20 start web site open
+06:58:22 done  web site open (1 s)
+06:58:22 start web page states capture
+06:58:23 done  web page states capture
+06:58:23 start web site open
+06:58:25 done  web site open (2 s)
+06:58:25 start web page states capture
+06:58:25 done  web page states capture
+06:58:25 stage The builder checked its work: about 35% like the original, 21 of 35 claims hold.
+06:58:25 done  rebuild check (53 s): {"result":{"project":"/Users/siddharthdesai/Documents/Craft Anything/fmhy-net","report":"web-visual: passed, 35% alike (needs 90%) — start page: 4% (1440 px: 4% alike (layout 0%, detail 7%; page heigh
+06:58:41 start core unknown edit
+06:58:41 done  core unknown edit: {"result":{"domain":"sources","evidence_against":[],"evidence_for":[],"id":"unk_6b751b347a2abba6","probes":["Run Film Club on Airtel / ACT / BSNL and read Settings → daily check results"],"question":"
+06:58:43 start core unknown edit
+06:58:43 done  core unknown edit: {"result":{"domain":"sources","evidence_against":[],"evidence_for":[],"id":"unk_41bc14436d9a3c5c","probes":["Open each site's movie page and note the URL shape","Probe /movie/{tmdb}, /watch/movie/{tmd
+06:58:52 said  Last step: turning the folder into a ready-to-upload Git repository with one first commit. I won't push it anywhere, since that needs your GitHub account.
+06:58:52 start Running cd "app" && git init -q -b main && git add -A && git -c user.name="$(git config --global user.name || echo 'Film Club')" -c user.email="$(git config --global user.email || echo 'film-club@users.noreply.github.com')" commit -q -m "Film Club: cosy streaming home with profiles, Continue Watching and automatic FMHY sources
+06:58:52 done  Running cd "app" && git init -q -b main && git add -A && git -c user.name="$(git config --global user.name || echo 'Film Club')" -c user.email="$(git config --global user.email || echo 'film-club@users.noreply.github.com')" commit -q -m "Film Club: cosy streaming home with profiles, Continue Watching and automatic FMHY sources: e7295ed Film Club: cosy streaming home with profiles, Continue Watching and automatic FMHY sources size-pack: 0 bytes
+06:58:58 note  Updated its checklist
+06:59:06 start Writing /Users/siddharthdesai/.claude/projects/-Users-siddharthdesai-Documents-Craft-Anything-fmhy-net/memory/film-club-direction.md
+06:59:06 done  Writing /Users/siddharthdesai/.claude/projects/-Users-siddharthdesai-Documents-Craft-Anything-fmhy-net/memory/film-club-direction.md: File created successfully at: /Users/siddharthdesai/.claude/projects/-Users-siddharthdesai-Documents-Craft-Anything-fmhy-net/memory/film-club-direction.md
+06:59:09 start Writing /Users/siddharthdesai/.claude/projects/-Users-siddharthdesai-Documents-Craft-Anything-fmhy-net/memory/mac-disk-nearly-full.md
+06:59:09 done  Writing /Users/siddharthdesai/.claude/projects/-Users-siddharthdesai-Documents-Craft-Anything-fmhy-net/memory/mac-disk-nearly-full.md: File created successfully at: /Users/siddharthdesai/.claude/projects/-Users-siddharthdesai-Documents-Craft-Anything-fmhy-net/memory/mac-disk-nearly-full.md
+06:59:11 start Writing /Users/siddharthdesai/.claude/projects/-Users-siddharthdesai-Documents-Craft-Anything-fmhy-net/memory/MEMORY.md
+06:59:11 done  Writing /Users/siddharthdesai/.claude/projects/-Users-siddharthdesai-Documents-Craft-Anything-fmhy-net/memory/MEMORY.md: File created successfully at: /Users/siddharthdesai/.claude/projects/-Users-siddharthdesai-Documents-Craft-Anything-fmhy-net/memory/MEMORY.md (file state is current in your context — no need to Read i
+06:59:23 said  I've built **Film Club** as a Git repository ready to upload to GitHub. It has Atlantic TV's cosy dark look and Netflix's features: local profiles (Kids too), Continue Watching, My List, a Top 10, IMDb ratings on every poster and an episode list for each season. When you press Play, it picks the best working source by itself, preferring ones with subtitles. If a source doesn't start, it moves on to the next. A Sources button lists every FMHY website and its servers if you'd rather choose. The source list updates itself from fmhy.net/video twice a day. About once a day, while the app is open and idle, it also re-tests every source on your own internet a few at a time.
+06:59:23 said  **Tested here:** the home screen, the title pop-up and the TV layout on screen, and Continue Watching saving your place. That check also caught and fixed a bug that was quietly throwing away saved changes. Your Mac is on Jio, so I tested all 369 source addresses on a real Indian connection: 268 worked. Among the built-in players, VidLink, VidFast, VidRock, VidUp, 2Embed and MultiEmbed work. Videasy, vidsrc.cc and EmbedSu are blocked.
+06:59:23 said  **Not tested or not done yet:**
+06:59:23 said  - **Installers aren't built.** The Windows, Mac and Android TV / Fire TV installers are made by GitHub once you upload the repository and press Build apps. I haven't run them, or played anything on a real TV.
+06:59:23 said  - **Only Jio was tested.** Airtel and ACT results will come from each device's own daily check.
+06:59:23 said  - **Most FMHY sites can't open a title directly.** Only about three (Mapple, Rive and the P-Stream copies) open straight to a movie or episode, and even those are my best guess at their web addresses. The other ~260 open on their home page as a backup.
+06:59:23 said  - **The player sometimes can't tell when a source failed.** One refused to load in my test, so I added a 30-second check that skips silent players. "Not working? Try another" is always one press away.
+06:59:23 said  - **Craft Anything's score is low because it compares with the FMHY website.** It's measuring against FMHY's own pages, which this app intentionally doesn't copy.
+06:59:23 said  **Your Mac's disk is almost full** (about 240 MB free, and still shrinking from something outside this project). I decided to delete only the project's own half-finished package download and to have the big packaging tools install on GitHub instead of your Mac. Please free some space soon.
+06:59:23 out   Error: Claude Code could not save all of this session's transcript under /Users/siddharthdesai/.claude because the disk is full (ENOSPC). If you resume this session, part of the conversation may be missing. Free up space on that disk before the next run.
+06:59:24 said  A good next step: upload the repository, install the Android TV app on your TV, and tell me what works and what doesn't.
+06:59:24 note  The builder's turn ended (19228665 tokens in, 177085 out)
+06:59:24 stage Checking the build against the original…
+06:59:24 stage Checking the build (1 of 1): web-visual…
+06:59:24 note  Preview at http://127.0.0.1:53650/
+06:59:24 start web site open
+06:59:26 done  web site open (2 s)
+06:59:26 start web site capture
+06:59:30 done  web site capture (3 s)
+06:59:30 start web pixels compare
+06:59:30 done  web pixels compare
+06:59:30 start web pixels compare
+06:59:30 done  web pixels compare
+06:59:30 start web pixels compare
+06:59:30 done  web pixels compare
+06:59:30 start web site open
+06:59:32 done  web site open (1 s)
+06:59:32 start web site capture
+06:59:36 done  web site capture (3 s)
+06:59:36 start web pixels compare
+06:59:36 done  web pixels compare
+06:59:36 start web pixels compare
+06:59:36 done  web pixels compare
+06:59:36 start web pixels compare
+06:59:36 done  web pixels compare
+06:59:36 start web site open
+06:59:38 done  web site open (1 s)
+06:59:38 start web site capture
+06:59:41 done  web site capture (3 s)
+06:59:41 start web pixels compare
+06:59:41 done  web pixels compare
+06:59:41 start web pixels compare
+06:59:41 done  web pixels compare
+06:59:41 start web pixels compare
+06:59:41 done  web pixels compare
+06:59:41 start web site open
+06:59:43 done  web site open (1 s)
+06:59:43 start web site capture
+06:59:47 done  web site capture (3 s)
+06:59:47 start web pixels compare
+06:59:47 done  web pixels compare
+06:59:47 start web pixels compare
+06:59:47 done  web pixels compare
+06:59:47 start web pixels compare
+06:59:47 done  web pixels compare
+06:59:47 start web site open
+06:59:49 done  web site open (1 s)
+06:59:49 start web site capture
+06:59:53 done  web site capture (3 s)
+06:59:53 start web pixels compare
+06:59:53 done  web pixels compare
+06:59:53 start web pixels compare
+06:59:53 done  web pixels compare
+06:59:53 start web pixels compare
+06:59:53 done  web pixels compare
+06:59:53 start web site open
+06:59:55 done  web site open (1 s)
+06:59:55 start web page states capture
+06:59:55 done  web page states capture
+06:59:55 start web site open
+06:59:57 done  web site open (1 s)
+06:59:57 start web page states capture
+06:59:58 done  web page states capture
+06:59:58 done  Check web-visual: start page: 4% (1440 px: 4% alike (layout 0%, detail 7%; page height 12000 vs 900 px); 768 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); 390 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); text 1% alike; missing headings: "Wiki", "Tools", "More", "Movies / TV / Anime", "Streaming Sites ​", "Stream Aggregators ​", "P-Stream Forks ​", "Dedicated-Server ​"; missing words: tv, movies, 4k, sub, subs, audio, or, free, dual, dub, external, redirect; structure 23% alike; missing parts: 25 lists, 17 subheadings, 11 buttons, 4 sections, 3 navigation bars, a main area; colours the original uses that the build doesn't: #5d99da (background), #0f172a (background), #8e96aa24 (background), #d8f8e4 (background), #e5e5ea (background), #334155 (background), #5d99da (text), #0f172a (text), #334155 (text), #2d6a58 (text), #1c1c1e (text), #324054 (text); text sizes the original uses that the build doesn't: 16px, 20px, 11.2px, 12px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px, 20px, 6px, 14px; at 1440 px: top heading 42 px,…
+06:59:58 stage Improving the build…
+06:59:58 stage The builder was refused permission for deleting anything outside the project or the temp folder. To ask before trying again, use Approvals or type /approvals delete_outside ask.
+06:59:58 note  Asking Claude Code…
+07:00:22 said  Most of what this check lists is fmhy.net's own content (its wiki headings, Tools/More menus, YTS warning). Film Club intentionally doesn't copy that, so I'll leave it. Two items are real bugs worth fixing: pages opened at a deeper address (like `/posts/search`) fail to load their files, and the screens lack the standard page landmarks (main area, navigation, footer) that screen readers use.
+07:00:22 start Running cd "app" && df -h /System/Volumes/Data | tail -1; cat index.html; grep -n "base" vite.config.js; grep -n "<main\|<footer\|className=\"page\|className=\"gate\|<Routes\|Navigate" src/App.jsx src/pages/*.jsx | head -40
+07:00:22 done  Running cd "app" && df -h /System/Volumes/Data | tail -1; cat index.html; grep -n "base" vite.config.js; grep -n "<main\|<footer\|className=\"page\|className=\"gate\|<Routes\|Navigate" src/App.jsx src/pages/*.jsx | head -40: /dev/disk3s5 460Gi 429Gi 769Mi 100% 2.3M 7.9M 23% /System/Volumes/Data <!doctype html> <html lang="en"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=d
+07:00:25 start Reading src/pages/ProfileGate.jsx
+07:00:25 done  Reading src/pages/ProfileGate.jsx: 1 import React, { useState } from 'react'; 2 import { useNavigate } from 'react-router-dom'; 3 import { useStore, selectProfile } from '../lib/store.js'; 4 import Avatar, { Logo } from '../components/
+07:00:25 start Reading src/pages/ManageProfiles.jsx
+07:00:25 done  Reading src/pages/ManageProfiles.jsx: 1 import React, { useState } from 'react'; 2 import { useNavigate } from 'react-router-dom'; 3 import { useStore } from '../lib/store.js'; 4 import Avatar, { Logo } from '../components/Avatar.jsx'; 5
+07:00:40 said  I'll give the profile screens a proper main area and footer, and make the page find its files correctly when opened from a deeper address:
+07:00:40 start Running cd "app" && python3 -I - <<'EOF'
+07:00:41 done  Running cd "app" && python3 -I - <<'EOF' (1 s): src/pages/ProfileGate.jsx:4:import Avatar, { Logo, GateFooter } from '../components/Avatar.jsx'; src/pages/ProfileGate.jsx:16: <main className="gate-main"> src/pages/ProfileGate.jsx:22:
+07:00:46 said  Builds cleanly. Running the check again:
+07:00:46 start ToolSearch: select:mcp__craft-anything__rebuild_check
+07:00:46 done  ToolSearch: select:mcp__craft-anything__rebuild_check
+07:00:49 start rebuild check
+07:00:49 stage The builder is checking its work against the original…
+07:00:49 stage Checking its work (1 of 1): web-visual…
+07:00:49 note  Preview at http://127.0.0.1:53812/
+07:00:49 start web site open
+07:00:51 done  web site open (2 s)
+07:00:51 start web site capture
+07:00:55 done  web site capture (3 s)
+07:00:55 start web pixels compare
+07:00:55 done  web pixels compare
+07:00:55 start web pixels compare
+07:00:55 done  web pixels compare
+07:00:55 start web pixels compare
+07:00:55 done  web pixels compare
+07:00:55 start web site open
+07:00:57 done  web site open (1 s)
+07:00:57 start web site capture
+07:01:01 done  web site capture (3 s)
+07:01:01 start web pixels compare
+07:01:01 done  web pixels compare
+07:01:01 start web pixels compare
+07:01:01 done  web pixels compare
+07:01:01 start web pixels compare
+07:01:01 done  web pixels compare
+07:01:01 start web site open
+07:01:03 done  web site open (1 s)
+07:01:03 start web site capture
+07:01:06 done  web site capture (3 s)
+07:01:06 start web pixels compare
+07:01:06 done  web pixels compare
+07:01:06 start web pixels compare
+07:01:06 done  web pixels compare
+07:01:06 start web pixels compare
+07:01:06 done  web pixels compare
+07:01:06 start web site open
+07:01:08 done  web site open (1 s)
+07:01:08 start web site capture
+07:01:12 done  web site capture (3 s)
+07:01:12 start web pixels compare
+07:01:12 done  web pixels compare
+07:01:12 start web pixels compare
+07:01:12 done  web pixels compare
+07:01:12 start web pixels compare
+07:01:12 done  web pixels compare
+07:01:12 start web site open
+07:01:14 done  web site open (1 s)
+07:01:14 start web site capture
+07:01:18 done  web site capture (3 s)
+07:01:18 start web pixels compare
+07:01:18 done  web pixels compare
+07:01:18 start web pixels compare
+07:01:18 done  web pixels compare
+07:01:18 start web pixels compare
+07:01:18 done  web pixels compare
+07:01:18 start web site open
+07:01:20 done  web site open (1 s)
+07:01:20 start web page states capture
+07:01:20 done  web page states capture
+07:01:20 start web site open
+07:01:22 done  web site open (1 s)
+07:01:22 start web page states capture
+07:01:23 done  web page states capture
+07:01:23 stage The builder checked its work: about 4% like the original, 23 of 35 claims hold.
+07:01:23 done  rebuild check (34 s): {"result":{"project":"/Users/siddharthdesai/Documents/Craft Anything/fmhy-net","report":"web-visual: passed, 4% alike (needs 90%) — start page: 4% (1440 px: 4% alike (layout 0%, detail 7%; page height
+07:01:35 start Reading vite.config.js
+07:01:35 done  Reading vite.config.js: 1 import { defineConfig } from 'vite'; 2 import react from '@vitejs/plugin-react'; 3 4 // base './' so the same build works from a web server, inside the desktop app and inside the TV app. 5 export d
+07:01:45 start Running cd "app" && cat > vite.config.js <<'EOF'
+07:01:46 done  Running cd "app" && cat > vite.config.js <<'EOF': ✓ built in 354ms 7: <meta name="description" content="Film Club — a Netflix-style home for streaming, with profiles, Continue Watching and automatic source picking." /> 9: <link rel="icon" type=
+07:01:54 said  The icon and the install manifest need the same treatment (I dropped the manifest by mistake just now), so I'm moving both into the loader:
+07:01:54 start Running cd "app" && python3 -I - <<'EOF'
+07:01:54 done  Running cd "app" && python3 -I - <<'EOF': ✓ built in 354ms 1 assets icon.svg index.html manifest.webmanifest reachability.json sources.json
+07:01:59 said  The app's own data files (`sources.json`, `reachability.json`) could hit the same problem, so I'll check how they're loaded:
+07:01:59 start Searching for sources\.json|reachability\.json|BASE_URL
+07:01:59 done  Searching for sources\.json|reachability\.json|BASE_URL: src/lib/sources.js:20: try { bundled = await (await fetch('./sources.json')).json(); } catch { bundled = { sites: [], updatedAt: null }; } src/lib/sources.js:21: try { seed = await (await fetch(
+07:02:07 said  Both use addresses relative to the page, so they'd fail at deeper addresses. I'll resolve them from the script's own location instead:
+07:02:07 start Running cd "app" && python3 -I - <<'EOF'
+07:02:07 done  Running cd "app" && python3 -I - <<'EOF': // Data files sit beside index.html; resolve them from this script (in assets/) so deeper page addresses still work. const dataUrl = (name) => { try { return new URL(['..', name].join('/'), import.met
+07:02:13 said  In development mode that path would point to the wrong folder, so I'll keep the old behaviour there:
+07:02:13 start Running cd "app" && sed -i '' "2s|const dataUrl = (name) => { try {|const dataUrl = (name) => { if (import.meta.env.DEV) return './' + name; try {|" src/lib/sources.js && sed -n 2p src/lib/sources.js && npm run build 2>&1 | tail -1
+07:02:14 done  Running cd "app" && sed -i '' "2s|const dataUrl = (name) => { try {|const dataUrl = (name) => { if (import.meta.env.DEV) return './' + name; try {|" src/lib/sources.js && sed -n 2p src/lib/sources.js && npm run build 2>&1 | tail -1: const dataUrl = (name) => { if (import.meta.env.DEV) return './' + name; try { return new URL(['..', name].join('/'), import.meta.url).href; } catch { return './' + name; } }; ✓ built in 364ms
+07:02:17 said  Now I'll open a deep address and check that everything loads:
+07:02:17 start ToolSearch: select:mcp__craft-anything__web_site_open,mcp__craft-anything__project_preview
+07:02:17 done  ToolSearch: select:mcp__craft-anything__web_site_open,mcp__craft-anything__project_preview
+07:02:21 start project preview
+07:02:21 done  project preview: {"result":{"site":"/Users/siddharthdesai/Documents/Craft Anything/fmhy-net/app/dist","url":"http://127.0.0.1:53980/"}}
+07:02:25 start web site open: http://127.0.0.1:53980/posts/search?demo
+07:02:32 done  web site open: http://127.0.0.1:53980/posts/search?demo (6 s): {"authority":"our-run","confidence":"observed","coverage":{"examined":1,"status":"complete","total":1},"environment":{"clean_room":false,"engine":"cdp","engine_version":"1.3","host":"macos-aarch64"},"
+07:02:37 said  No errors and no failed requests at the deeper address. Running the check one more time:
+07:02:37 start rebuild check
+07:02:37 stage The builder is checking its work against the original…
+07:02:37 stage Checking its work (1 of 1): web-visual…
+07:02:37 note  Preview at http://127.0.0.1:54001/
+07:02:37 start web site open
+07:02:39 done  web site open (2 s)
+07:02:39 start web site capture
+07:02:43 done  web site capture (3 s)
+07:02:43 start web pixels compare
+07:02:43 done  web pixels compare
+07:02:43 start web pixels compare
+07:02:43 done  web pixels compare
+07:02:43 start web pixels compare
+07:02:43 done  web pixels compare
+07:02:43 start web site open
+07:02:45 done  web site open (1 s)
+07:02:45 start web site capture
+07:02:49 done  web site capture (3 s)
+07:02:49 start web pixels compare
+07:02:49 done  web pixels compare
+07:02:49 start web pixels compare
+07:02:49 done  web pixels compare
+07:02:49 start web pixels compare
+07:02:49 done  web pixels compare
+07:02:49 start web site open
+07:02:51 done  web site open (1 s)
+07:02:51 start web site capture
+07:02:54 done  web site capture (3 s)
+07:02:54 start web pixels compare
+07:02:54 done  web pixels compare
+07:02:54 start web pixels compare
+07:02:54 done  web pixels compare
+07:02:54 start web pixels compare
+07:02:54 done  web pixels compare
+07:02:54 start web site open
+07:02:56 done  web site open (1 s)
+07:02:56 start web site capture
+07:03:00 done  web site capture (3 s)
+07:03:00 start web pixels compare
+07:03:00 done  web pixels compare
+07:03:00 start web pixels compare
+07:03:00 done  web pixels compare
+07:03:00 start web pixels compare
+07:03:00 done  web pixels compare
+07:03:00 start web site open
+07:03:02 done  web site open (1 s)
+07:03:02 start web site capture
+07:03:06 done  web site capture (3 s)
+07:03:06 start web pixels compare
+07:03:06 done  web pixels compare
+07:03:06 start web pixels compare
+07:03:06 done  web pixels compare
+07:03:06 start web pixels compare
+07:03:06 done  web pixels compare
+07:03:06 start web site open
+07:03:08 done  web site open (1 s)
+07:03:08 start web page states capture
+07:03:08 done  web page states capture
+07:03:08 start web site open
+07:03:10 done  web site open (1 s)
+07:03:10 start web page states capture
+07:03:11 done  web page states capture
+07:03:11 stage The builder checked its work: about 4% like the original, 25 of 35 claims hold.
+07:03:11 done  rebuild check (34 s): {"result":{"project":"/Users/siddharthdesai/Documents/Craft Anything/fmhy-net","report":"web-visual: passed, 4% alike (needs 90%) — start page: 4% (1440 px: 4% alike (layout 0%, detail 7%; page height
+07:03:16 said  Every failed-file and console-error item now passes. I'll save this to the project's local Git history:
+07:03:16 start Running cd "app" && git add -A && git -c user.name="$(git config --global user.name || echo 'Film Club')" -c user.email="$(git config --global user.email || echo 'film-club@users.noreply.github.com')" commit -q -m "Load files correctly from deeper web addresses; add page landmarks to profile screens
+07:03:17 done  Running cd "app" && git add -A && git -c user.name="$(git config --global user.name || echo 'Film Club')" -c user.email="$(git config --global user.email || echo 'film-club@users.noreply.github.com')" commit -q -m "Load files correctly from deeper web addresses; add page landmarks to profile screens: d801dd3 Load files correctly from deeper web addresses; add page landmarks to profile screens
+07:03:22 said  The web version now loads correctly when it's opened from a deeper address like `/posts/search`. Before, its script, styles, icon, install file and source lists all failed to load there. The profile screens also now mark their main content and footer properly for screen readers. The final check shows no failed requests and no console errors, and opening `/posts/search` myself loaded cleanly.
+07:03:22 said  What still fails is deliberate: the check compares Film Club against fmhy.net's own pages. It's asking for FMHY's wiki headings, its blue and grey colours, its Tools/More menus, its YTS warning pop-up, and a sidebar and navigation bar on the profile screen. Film Club's design doesn't copy any of that, so its likeness score (4%) won't go up.
+07:03:23 said  The two open questions haven't changed. Only Jio has been tested, and Airtel and ACT results will come from each device's own daily check. Opening a title straight from an FMHY site is still a guess, for only about three sites.
+07:03:23 note  The builder's turn ended (2460718 tokens in, 8585 out)
+07:03:23 stage Checking the build against the original…
+07:03:23 note  Nothing the check looks at has changed since it last worked, so its results stand.
+07:03:23 done  Check web-visual: start page: 4% (1440 px: 4% alike (layout 0%, detail 7%; page height 12000 vs 900 px); 768 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); 390 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); text 1% alike; missing headings: "Wiki", "Tools", "More", "Movies / TV / Anime", "Streaming Sites ​", "Stream Aggregators ​", "P-Stream Forks ​", "Dedicated-Server ​"; missing words: tv, movies, 4k, sub, subs, audio, or, free, dual, dub, external, redirect; structure 25% alike; missing parts: 25 lists, 17 subheadings, 11 buttons, 4 sections, 3 navigation bars, a sidebar; colours the original uses that the build doesn't: #5d99da (background), #0f172a (background), #8e96aa24 (background), #d8f8e4 (background), #e5e5ea (background), #334155 (background), #5d99da (text), #0f172a (text), #334155 (text), #2d6a58 (text), #1c1c1e (text), #324054 (text); text sizes the original uses that the build doesn't: 16px, 20px, 11.2px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px, 6px, 14px; at 1440 px: top heading 42 px, the original'…
+07:03:23 stage Improving the build…
+07:03:23 stage The builder was refused permission for deleting anything outside the project or the temp folder. To ask before trying again, use Approvals or type /approvals delete_outside ask.
+07:03:23 note  Asking Claude Code…
+07:03:31 said  Nothing changed between my last check and this one, and everything still listed is fmhy.net's own content and layout. I'll leave a note on the project so later checks know the FMHY comparison doesn't apply.
+07:03:31 start ToolSearch: select:mcp__craft-anything__rebuild_note
+07:03:31 done  ToolSearch: select:mcp__craft-anything__rebuild_note
+07:03:35 said  That note would only go to the builder (me), not to the check, so it wouldn't help. I'll run the check once more as required:
+07:03:35 start rebuild check
+07:03:35 stage The builder is checking its work against the original…
+07:03:35 note  Nothing the check looks at has changed since it last worked, so its results stand.
+07:03:35 stage The builder checked its work: about 4% like the original, 25 of 35 claims hold.
+07:03:36 done  rebuild check: {"result":{"project":"/Users/siddharthdesai/Documents/Craft Anything/fmhy-net","report":"web-visual: passed, 4% alike (needs 90%) — start page: 4% (1440 px: 4% alike (layout 0%, detail 7%; page height
+07:03:41 said  I didn't change anything this round. The check came back the same as last time, and everything it still lists belongs to fmhy.net's own website, which Film Club intentionally doesn't copy. That includes FMHY's wiki headings and guide text, its blue and grey colours, its Tools/More menus, its YTS warning pop-up, and its sidebar and navigation bar.
+07:03:42 said  Matching those would turn Film Club back into a copy of the FMHY website, so I've left them. The score will stay around 4% for as long as the check compares against fmhy.net. The two open questions are unchanged: only Jio has been tested, and opening a title directly on an FMHY site is still a guess, for only about three sites.
+07:03:42 note  The builder's turn ended (487576 tokens in, 885 out)
+07:03:42 stage Checking the build against the original…
+07:03:42 note  Nothing the check looks at has changed since it last worked, so its results stand.
+07:03:42 done  Check web-visual: start page: 4% (1440 px: 4% alike (layout 0%, detail 7%; page height 12000 vs 900 px); 768 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); 390 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); text 1% alike; missing headings: "Wiki", "Tools", "More", "Movies / TV / Anime", "Streaming Sites ​", "Stream Aggregators ​", "P-Stream Forks ​", "Dedicated-Server ​"; missing words: tv, movies, 4k, sub, subs, audio, or, free, dual, dub, external, redirect; structure 25% alike; missing parts: 25 lists, 17 subheadings, 11 buttons, 4 sections, 3 navigation bars, a sidebar; colours the original uses that the build doesn't: #5d99da (background), #0f172a (background), #8e96aa24 (background), #d8f8e4 (background), #e5e5ea (background), #334155 (background), #5d99da (text), #0f172a (text), #334155 (text), #2d6a58 (text), #1c1c1e (text), #324054 (text); text sizes the original uses that the build doesn't: 16px, 20px, 11.2px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px, 6px, 14px; at 1440 px: top heading 42 px, the original'…
+07:03:42 stage Improving the build…
+07:03:42 stage The builder was refused permission for deleting anything outside the project or the temp folder. To ask before trying again, use Approvals or type /approvals delete_outside ask.
+07:03:42 note  Asking Claude Code…
+07:03:50 said  I didn't change anything this time, and I didn't run the check again either. Nothing has changed since my last check, and this report is identical to it. Everything still listed belongs to fmhy.net's own website: its wiki headings and guide text, its colours, its Tools/More menus, the YTS warning, and its sidebar. Film Club intentionally doesn't copy any of that.
+07:03:50 said  These automatic rounds will keep coming back the same, because they compare Film Club against fmhy.net. To stop them, you can end the build rounds in Craft Anything, or tell me to and I'll do it. Film Club's real open items are unchanged:
+07:03:50 said  - Only Jio has been tested.
+07:03:50 said  - Opening a title directly on an FMHY site is still a guess, for only about three sites.
+07:03:51 said  - The installers haven't been built or tried on a real TV yet.
+07:03:51 note  The builder's turn ended (170431 tokens in, 430 out)
+07:03:51 stage Checking the build against the original…
+07:03:51 note  Nothing the check looks at has changed since it last worked, so its results stand.
+07:03:51 done  Check web-visual: start page: 4% (1440 px: 4% alike (layout 0%, detail 7%; page height 12000 vs 900 px); 768 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); 390 px: 4% alike (layout 0%, detail 8%; page height 12000 vs 900 px); text 1% alike; missing headings: "Wiki", "Tools", "More", "Movies / TV / Anime", "Streaming Sites ​", "Stream Aggregators ​", "P-Stream Forks ​", "Dedicated-Server ​"; missing words: tv, movies, 4k, sub, subs, audio, or, free, dual, dub, external, redirect; structure 25% alike; missing parts: 25 lists, 17 subheadings, 11 buttons, 4 sections, 3 navigation bars, a sidebar; colours the original uses that the build doesn't: #5d99da (background), #0f172a (background), #8e96aa24 (background), #d8f8e4 (background), #e5e5ea (background), #334155 (background), #5d99da (text), #0f172a (text), #334155 (text), #2d6a58 (text), #1c1c1e (text), #324054 (text); text sizes the original uses that the build doesn't: 16px, 20px, 11.2px, 13px, 32px; spacing the original uses that the build doesn't: 4px, 32px, 6px, 14px; at 1440 px: top heading 42 px, the original'…
+07:03:51 ERROR The build stopped after two builder turns changed no files in app/. Send a new request with a concrete correction, or edit the app's files before trying again.
