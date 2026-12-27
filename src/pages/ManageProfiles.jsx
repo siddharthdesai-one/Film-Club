@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../lib/store.js';
-import Avatar, { Logo } from '../components/Avatar.jsx';
+import Avatar, { Logo, GateFooter } from '../components/Avatar.jsx';
 import ProfileEditor from '../components/ProfileEditor.jsx';
 
 export default function ManageProfiles() {
@@ -13,14 +13,17 @@ export default function ManageProfiles() {
     return (
       <div className="gate">
         <header className="gate-top"><Logo /></header>
-        <ProfileEditor profile={editing} onDone={() => setEditing(null)} onCancel={() => setEditing(null)} />
+        <main className="gate-main">
+          <ProfileEditor profile={editing} onDone={() => setEditing(null)} onCancel={() => setEditing(null)} />
+        </main>
+        <GateFooter />
       </div>
     );
   }
   return (
     <div className="gate" data-nav-layer>
       <header className="gate-top"><Logo /></header>
-      <div className="gate-center">
+      <main className="gate-center">
         <h1 className="gate-title">Manage Profiles</h1>
         <ul className="profile-grid">
           {profiles.map((p, i) => (
@@ -36,7 +39,8 @@ export default function ManageProfiles() {
           ))}
         </ul>
         <button className="btn-white" onClick={() => nav('/')}>Done</button>
-      </div>
+      </main>
+      <GateFooter />
     </div>
   );
 }

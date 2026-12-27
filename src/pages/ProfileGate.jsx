@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStore, selectProfile } from '../lib/store.js';
-import Avatar, { Logo } from '../components/Avatar.jsx';
+import Avatar, { Logo, GateFooter } from '../components/Avatar.jsx';
 import ProfileEditor from '../components/ProfileEditor.jsx';
 
 export default function ProfileGate() {
@@ -13,11 +13,14 @@ export default function ProfileGate() {
     return (
       <div className="gate">
         <header className="gate-top"><Logo /></header>
-        <ProfileEditor
+        <main className="gate-main">
+          <ProfileEditor
           first={profiles.length === 0}
           onDone={(id) => { setAdding(false); if (id) { selectProfile(id); nav('/browse'); } }}
           onCancel={profiles.length ? () => setAdding(false) : null}
         />
+        </main>
+        <GateFooter />
       </div>
     );
   }
@@ -25,7 +28,7 @@ export default function ProfileGate() {
   return (
     <div className="gate" data-nav-layer>
       <header className="gate-top"><Logo /></header>
-      <div className="gate-center">
+      <main className="gate-center">
         <h1 className="gate-title">Who's watching?</h1>
         <ul className="profile-grid">
           {profiles.map((p, i) => (
@@ -46,7 +49,8 @@ export default function ProfileGate() {
           )}
         </ul>
         <button className="btn-outline" onClick={() => nav('/profiles/manage')}>Manage Profiles</button>
-      </div>
+      </main>
+      <GateFooter />
     </div>
   );
 }

@@ -29,3 +29,12 @@ export function Logo({ small = false, markOnly = false }) {
     </span>
   );
 }
+
+/** Small footer for the profile screens. */
+export function GateFooter() {
+  return (
+    <footer className="gate-foot">
+      Profiles, lists and watch history stay on this device. Film Club hosts no video; titles play from sites listed on fmhy.net/video.
+    </footer>
+  );
+}

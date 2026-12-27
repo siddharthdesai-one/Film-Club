@@ -1,3 +1,5 @@
+// Data files sit beside index.html; resolve them from this script (in assets/) so deeper page addresses still work.
+const dataUrl = (name) => { if (import.meta.env.DEV) return './' + name; try { return new URL(['..', name].join('/'), import.meta.url).href; } catch { return './' + name; } };
 // Turns FMHY's site list + Film Club's direct players into ranked, playable sources for a title,
 // checks which ones answer on this device's network, and keeps the FMHY list up to date.
 import { DIRECT_PLAYERS, siteTemplateFor, fillTemplate } from '../data/registry.js';
@@ -17,8 +19,8 @@ export function onSourcesChange(fn) { listeners.add(fn); return () => listeners.
 export async function loadSources() {
   if (loading) return loading;
   loading = (async () => {
-    try { bundled = await (await fetch('./sources.json')).json(); } catch { bundled = { sites: [], updatedAt: null }; }
-    try { seed = await (await fetch('./reachability.json')).json(); } catch {}
+    try { bundled = await (await fetch(dataUrl('sources.json'))).json(); } catch { bundled = { sites: [], updatedAt: null }; }
+    try { seed = await (await fetch(dataUrl('reachability.json'))).json(); } catch {}
     refreshFromFmhy(false);
     return current();
   })();
