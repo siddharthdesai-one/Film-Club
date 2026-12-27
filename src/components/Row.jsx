@@ -62,7 +62,7 @@ export default function Row({ title, load, items: given, variant, filter, emptyT
       <div className="row-track" ref={track} data-row onScroll={onScroll}>
         {!items && Array.from({ length: 8 }, (_, i) => <div key={i} className="card skeleton" />)}
         {items && list.length === 0 && <p className="row-empty">{emptyText}</p>}
-        {list.map((m, i) => <TitleCard key={m.id + i} m={m} variant={variant} rank={variant === 'top10' ? i + 1 : null} />)}
+        {list.map((m, i) => <TitleCard key={m.id + i} m={m} variant={variant} rank={variant === 'top10' ? i + 1 : null} navKey={title} />)}
       </div>
     </section>
   );

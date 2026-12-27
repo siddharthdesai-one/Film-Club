@@ -150,7 +150,10 @@ function score(c, settings) {
   const stats = getState().device.sourceStats[c.key] || { ok: 0, fail: 0 };
   let s = c.kind === 'direct' ? 100 : c.deep ? 55 + c.star * 10 : 0;
   if (settings.subtitles && c.subtitles) s += 15;
-  if (c.quality === '4K') s += settings.preferQuality === '4K' ? 6 : 2;
+  if (c.quality === '4K' && settings.preferQuality === '4K') s += 6;
+  // what this device measured: fast-starting, smooth players rise; slow or buffering ones sink
+  if (stats.startup != null) s += 12 - Math.min(stats.startup, 30) * 1.2;
+  if (stats.buffering != null) s -= Math.min(stats.buffering, 60) * 1.5;
   if (c.popupFree) s += 5;
   if (c.estimated) s -= 8;
   if (c.kind === 'site' && c.isTv && !c.episodeLevel) s -= 20;

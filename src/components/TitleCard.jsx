@@ -8,7 +8,7 @@ import { IconPlus, IconCheck, IconX } from './Icons.jsx';
  * Poster card (default), wide card (`wide`, `continue`) or numbered Top 10 card.
  * Hover / focus reveals the title, rating and quick actions.
  */
-export default function TitleCard({ m, variant, rank }) {
+export default function TitleCard({ m, variant, rank, navKey = 'grid' }) {
   const open = useOpenTitle();
   const data = useProfileData();
   const [logoOk, setLogoOk] = useState(true);
@@ -26,6 +26,7 @@ export default function TitleCard({ m, variant, rank }) {
       {rank && <span className="rank" aria-hidden="true">{rank}</span>}
       <button
         className="card-btn"
+        data-nav-id={`${navKey}|${m.type}:${m.id}`}
         onClick={() => open(m)}
         aria-label={`${m.name}${rating ? `, IMDb ${rating.toFixed(1)}` : ''}${isContinue ? ', continue watching' : ''}`}
       >

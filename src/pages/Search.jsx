@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { search, catalog, KIDS_GENRES } from '../lib/catalog.js';
 import { useStore, currentProfile } from '../lib/store.js';
 import TitleCard from '../components/TitleCard.jsx';
+import { tvModeEnabled } from '../lib/platform.js';
 
 const SUGGEST = ['Action', 'Comedy', 'Thriller', 'Sci-Fi', 'Horror', 'Romance', 'Animation', 'Crime', 'Documentary'];
 
@@ -32,7 +33,7 @@ export default function Search() {
           placeholder="Search movies and TV shows"
           defaultValue={q}
           key={q === '' ? 'empty' : 'q'}
-          autoFocus={!q}
+          autoFocus={!q && !tvModeEnabled()}
           onChange={(e) => nav(`/search?q=${encodeURIComponent(e.target.value)}`, { replace: true })}
           aria-label="Search"
         />

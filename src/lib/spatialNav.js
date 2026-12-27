@@ -7,7 +7,11 @@
 const SELECTOR = 'a[href]:not([tabindex="-1"]), button:not([disabled]):not([tabindex="-1"]), input:not([tabindex="-1"]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
 let backHandlers = [];
-export function pushBack(fn) { backHandlers.push(fn); return () => { backHandlers = backHandlers.filter((f) => f !== fn); }; }
+// `screen` handlers (a whole screen's Back) always sit underneath pop-ups, whatever order they were added in.
+export function pushBack(fn, screen = false) {
+  if (screen) backHandlers.unshift(fn); else backHandlers.push(fn);
+  return () => { backHandlers = backHandlers.filter((f) => f !== fn); };
+}
 export function goBack() {
   const fn = backHandlers[backHandlers.length - 1];
   if (fn) { fn(); return true; }
@@ -85,45 +89,158 @@ function pickNearest(list, a, dir, active) {
 
 function scroller(el) {
   for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
-    const oy = getComputedStyle(p).overflowY;
+    if (p.hasAttribute('data-row')) continue; // rows scroll sideways only (their overflow-y is 'auto' as a side effect)
+    const st = getComputedStyle(p);
+    const oy = st.overflowY;
+    if (st.overflowX === 'auto' || st.overflowX === 'scroll') { if (st.overflowX === oy && p.scrollHeight - p.clientHeight < 40) continue; }
     if ((oy === 'auto' || oy === 'scroll') && p.scrollHeight > p.clientHeight + 4) return p;
   }
   return null;
 }
 
-/** Bring the newly focused control into view the way a TV app does (instant on TV). */
-function reveal(el) {
-  const behavior = isTv() ? 'auto' : 'smooth';
-  // things pinned to the screen (menu, player controls, pop-up menus) never scroll the page
+function pinned(el) {
   for (let p = el; p && p !== document.body; p = p.parentElement) {
-    if (getComputedStyle(p).position === 'fixed' && !p.classList.contains('modal-backdrop')) return;
+    if (getComputedStyle(p).position === 'fixed' && !p.classList.contains('modal-backdrop')) return true;
   }
-  // inside a row: slide the row so the title is fully visible
+  return false;
+}
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+/** Slide a row so the selected title sits in the row's first slot (Netflix style); the row moves, not the selection. */
+function slideRow(el, behavior) {
   const track = el.closest('[data-row]');
-  if (track) {
-    const card = el.closest('.card') || el;
-    const left = card.offsetLeft - track.offsetLeft;
-    const pad = 12;
-    if (left - pad < track.scrollLeft) track.scrollTo({ left: Math.max(0, left - pad), behavior });
-    else if (left + card.offsetWidth + pad > track.scrollLeft + track.clientWidth) track.scrollTo({ left: left + card.offsetWidth + pad - track.clientWidth, behavior });
-  }
-  const box = scroller(el);
-  if (!box && el.closest('.hero')) { window.scrollTo({ top: 0, behavior }); return; }
-  const row = el.closest('.row');
-  const vh = box ? box.clientHeight : window.innerHeight;
-  const top0 = box ? box.getBoundingClientRect().top : 0;
-  if (row && !box) {
-    // keep the focused row near the top of the screen, like Netflix on TV
-    const target = window.scrollY + row.getBoundingClientRect().top - vh * 0.1;
-    window.scrollTo({ top: Math.max(0, target), behavior });
+  if (!track) return;
+  const card = el.closest('.card') || el;
+  const tr = track.getBoundingClientRect();
+  const cr = card.getBoundingClientRect();
+  const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+  const max = track.scrollWidth - track.clientWidth;
+  if (track.classList.contains('chips')) {
+    // wrapped chips: just keep the chip visible
+    if (cr.left < tr.left || cr.right > tr.right) track.scrollTo({ left: clamp(track.scrollLeft + cr.left - tr.left - pad, 0, max), behavior });
     return;
   }
-  const r = el.getBoundingClientRect();
-  const margin = Math.min(120, vh * 0.18);
-  let delta = 0;
-  if (r.top - top0 < margin) delta = r.top - top0 - margin;
-  else if (r.bottom - top0 > vh - margin) delta = r.bottom - top0 - (vh - margin);
-  if (delta) (box || window).scrollBy({ top: delta, behavior });
+  track.scrollTo({ left: clamp(track.scrollLeft + cr.left - tr.left - pad, 0, max), behavior });
+}
+
+/**
+ * Bring the newly focused control into view.
+ * TV: the content moves and the selection stays at a fixed place on screen, the same on every screen:
+ * the hero shows from the top, a row of titles sits near the top, anything else (settings, episodes,
+ * lists) sits a third of the way down. Computer: just scroll enough to show it.
+ */
+function reveal(el) {
+  const tv = isTv();
+  const behavior = tv ? 'auto' : 'smooth';
+  slideRow(el, behavior);
+  const box = scroller(el);
+  if (!box && pinned(el)) return; // side menu, player controls, pop-up menus
+  const vh = box ? box.clientHeight : window.innerHeight;
+  const top0 = box ? box.getBoundingClientRect().top : 0;
+  const cur = box ? box.scrollTop : window.scrollY;
+  const maxScroll = (box ? box.scrollHeight : document.documentElement.scrollHeight) - vh;
+  const go = (top) => { const t = clamp(top, 0, Math.max(0, maxScroll)); if (Math.abs(t - cur) > 1) (box || window).scrollTo({ top: t, behavior }); };
+
+  if (!tv) {
+    const r = el.getBoundingClientRect();
+    const margin = Math.min(120, vh * 0.18);
+    if (r.top - top0 < margin) go(cur + r.top - top0 - margin);
+    else if (r.bottom - top0 > vh - margin) go(cur + r.bottom - top0 - (vh - margin));
+    return;
+  }
+  if (!box && el.closest('.hero')) { go(0); return; }
+  if (box && el.closest('.modal-hero')) { go(0); return; }
+  const row = el.closest('.row');
+  const grid = el.closest('.grid, .similar-grid');
+  const line = row || (grid && (el.closest('.card') || el)) || el.closest('.setting, .episode, .src-group, li') || el;
+  const r = line.getBoundingClientRect();
+  const anchor = row || grid ? 0.08 : 0.3;
+  let target = cur + (r.top - top0) - vh * anchor;
+  // never let the selected thing hang off the bottom of the screen
+  const er = el.getBoundingClientRect();
+  if (er.bottom - top0 - (target - cur) > vh - 12) target = cur + er.bottom - top0 - vh + 24;
+  go(target);
+}
+
+// ---------- remembering where you were on each screen ----------
+const pageKey = () => (location.hash || '#/').split('?')[0];
+const memory = new Map();
+let restoring = false;
+const navIdOf = (el) => el.getAttribute('data-nav-id') || `${el.tagName}:${(el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60)}`;
+
+document.addEventListener('focusin', (e) => {
+  const t = e.target;
+  if (!(t instanceof Element) || !t.matches(SELECTOR)) return;
+  if (t.closest('[data-nav-layer]') || zoneOf(t) !== 'content' || !t.closest('main')) return;
+  if (restoring || document.querySelector('[data-nav-layer]')) return; // a pop-up is open or we're putting things back
+  memory.set(pageKey(), { id: navIdOf(t), y: window.scrollY });
+});
+
+function findById(id) {
+  for (const el of document.querySelectorAll('main ' + SELECTOR.split(', ').join(', main '))) {
+    if (navIdOf(el) === id && el.getBoundingClientRect().width > 1) return el;
+  }
+  return null;
+}
+
+/** Back on a screen: put the selection where it was. Returns false if there's nothing remembered. */
+export function restoreFocus(key = pageKey()) {
+  const saved = memory.get(key);
+  if (!saved) return false;
+  window.scrollTo(0, saved.y);
+  const started = Date.now();
+  restoring = true;
+  const tick = () => {
+    if (document.querySelector('[data-nav-layer]')) { restoring = false; return; } // a pop-up (e.g. title details) has the selection
+    const el = findById(saved.id);
+    if (el) { restoring = false; el.focus({ preventScroll: true }); reveal(el); return; }
+    if (Date.now() - started < 4000) setTimeout(tick, 120);
+    else { restoring = false; focusContentStart(); }
+  };
+  tick();
+  return true;
+}
+
+/** A new screen: start at the top with the selection on its main button (or first control). */
+export function focusContentStart() {
+  if (!isTv()) return;
+  const started = Date.now();
+  const tick = () => {
+    if (document.querySelector('[data-nav-layer]')) return; // a pop-up took over
+    const main = document.querySelector('main');
+    const auto = main?.querySelector('[data-autofocus]');
+    const el = (auto && auto.getBoundingClientRect().width > 1 ? auto : null)
+      || (main && candidates(main).find((c) => c.r.top >= 0 && c.r.top < window.innerHeight)?.el);
+    if (el) { el.focus({ preventScroll: true }); return; }
+    if (Date.now() - started < 3000) setTimeout(tick, 120);
+  };
+  setTimeout(tick, 60);
+}
+
+/** Leave the app (TV app) or go back a page (browser). */
+export function exitOrBack() {
+  const cap = window.Capacitor;
+  if (cap?.isNativePlatform?.() && cap.Plugins?.App) cap.Plugins.App.exitApp();
+  else history.back();
+}
+
+/** Netflix-style Back on a main screen: first to the top, then to the menu, then Home, then out. */
+export function screenBack(isHome, goHome) {
+  const a = document.activeElement;
+  const inMenu = a && a.isConnected && zoneOf(a) === 'menu';
+  if (inMenu) { if (isHome) exitOrBack(); else goHome(); return; }
+  const first = document.querySelector('main [data-autofocus]') || (document.querySelector('main') && candidates(document.querySelector('main'))[0]?.el);
+  if (window.scrollY > 4 || (first && a !== first)) {
+    window.scrollTo(0, 0);
+    if (first) first.focus({ preventScroll: true });
+    return;
+  }
+  const menu = document.querySelector('[data-nav-zone="menu"]');
+  const items = menu ? candidates(menu).map((c) => c.el) : [];
+  const menuItem = items.find((el) => el.classList.contains('active')) || items[0];
+  if (menuItem) menuItem.focus({ preventScroll: true });
+  else if (isHome) exitOrBack(); else goHome();
 }
 
 function focusEl(el) {
@@ -212,7 +329,7 @@ export function installSpatialNav() {
     if (dir) {
       if (typing && (dir === 'left' || dir === 'right')) return;
       if (t?.tagName === 'SELECT' && !isTv()) return;
-      if (move(dir)) e.preventDefault();
+      if (move(dir) || isTv()) e.preventDefault();
       return;
     }
     // OK presses the selected control the same way on every remote (and toggles switches, which ignore Enter)
@@ -242,6 +359,7 @@ export function installSpatialNav() {
 /** Focus the screen's main button if nothing has focus yet (TV only), without scrolling. */
 export function autofocusIfIdle(el) {
   if (!isTv() || !el) return;
+  if (restoring || document.querySelector('[data-nav-layer]')) return;
   const a = document.activeElement;
   if (!a || a === document.body || !a.isConnected) el.focus({ preventScroll: true });
 }

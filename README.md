@@ -75,10 +75,12 @@ npm run tv:apk         # → android/app/build/outputs/apk/debug/app-debug.apk
 
 1. Film Club builds a list of the video players that can open the title (they play inside Film Club). A player
    with several addresses appears once per address ("Server 1", "Server 2").
-2. It ranks them by subtitles (if your profile prefers them), 4K, "no pop-ups", what worked or failed on
-   this device before, and whether the source answers on your internet.
+2. It ranks them by how each player actually did on this device (how many seconds it took to start and how much
+   it buffered), subtitles (if your profile prefers them), 4K (only if you chose 4K), "no pop-ups", what worked or
+   failed before, and whether the source answers on your internet.
 3. It checks the top few at once and plays the best one that answers. If it doesn't load within 20 seconds, or no
-   video starts, Film Club moves on by itself. **Not working? Try another** and **Players** switch to another player
+   video starts, Film Club moves on by itself. In the apps it also moves on if the video hasn't got going after 15
+   seconds, or buffers for 12 seconds in a row, and the next player carries on from the same moment. **Not working? Try another** and **Players** switch to another player
    right inside the player. Full FMHY websites aren't loaded into the player (they'd show a whole website instead of
    the video); on a computer they open in your browser from the Players list.
 

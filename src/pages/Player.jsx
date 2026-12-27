@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { meta as loadMeta, nextEpisode, seasonsOf } from '../lib/catalog.js';
-import { getState, saveProgress, recordSourceResult, useSettings } from '../lib/store.js';
+import { getState, saveProgress, recordSourceResult, recordPlayback, useSettings } from '../lib/store.js';
 import { sourceGroups, rankedCandidates, pickPlayable, reachState } from '../lib/sources.js';
 import { pushBack, pushKeyHandler } from '../lib/spatialNav.js';
 import { isElectron, isCapacitor, tvModeEnabled } from '../lib/platform.js';
@@ -9,6 +9,8 @@ import { IconPlay, IconPause, IconBack10, IconFwd10, IconSubs, IconLayers, IconN
 
 const LOAD_TIMEOUT = 20000;
 const SILENT_TIMEOUT = 30000; // no video showed up: probably a broken player
+const START_TIMEOUT = 15000; // the video was found but never got going
+const BUFFER_LIMIT = 12; // seconds of buffering in a row before switching to a smoother player
 const SUCCESS_AFTER = 120000;
 const HIDE_AFTER = 4000;
 // The desktop and TV apps place a small bridge script inside the player, so Film Club's own controls work there.
@@ -72,6 +74,12 @@ export default function Player() {
   const touched = useRef(false);
   const autoSubDone = useRef(false);
   const playBtn = useRef(null);
+  const startedAt = useRef(0); // when the video first actually moved
+  const bufSecs = useRef(0); // seconds spent buffering on this player
+  const lastState = useRef(null);
+  const pendingSeek = useRef(null); // resume point carried over when switching players
+  const ownControls = useRef(false);
+  const startTimer = useRef(null);
   const tv = tvModeEnabled();
   const bridge = !!vs;
 
@@ -100,10 +108,23 @@ export default function Player() {
     try { frame.current?.contentWindow?.postMessage({ __fc: 'cmd', a, ...extra }, '*'); } catch {}
   }, []);
 
+  // when leaving a player that did start, remember how smooth it was
+  const curRef = useRef(null);
+  const noteSmoothness = () => {
+    if (curRef.current && startedAt.current) recordPlayback(curRef.current.key, { buffering: bufSecs.current });
+    startedAt.current = 0;
+  };
+
   const play = useCallback((cand, manual = false) => {
+    noteSmoothness();
     clearTimeout(loadTimer.current);
     clearTimeout(silentTimer.current);
+    clearTimeout(startTimer.current);
     heard.current = false;
+    startedAt.current = 0;
+    bufSecs.current = 0;
+    lastState.current = null;
+    ownControls.current = false;
     touched.current = false;
     autoSubDone.current = false;
     successSent.current = false;
@@ -196,6 +217,32 @@ export default function Player() {
         heard.current = true;
         clearTimeout(silentTimer.current);
         setVs(d);
+        const now = Date.now();
+        const prev = lastState.current;
+        lastState.current = { ...d, at: now };
+        // keep the site's own control bar hidden while Film Club's controls are in charge
+        if (!ownControls.current) cmd('ui', { hide: true });
+        // carried-over position from the previous player
+        if (pendingSeek.current != null && d.d > 0) { cmd('seekTo', { t: pendingSeek.current }); pendingSeek.current = null; }
+        if (current) {
+          // first real movement: remember how long this player took to start
+          if (!startedAt.current && !d.paused && prev && d.t > prev.t) {
+            startedAt.current = now;
+            clearTimeout(startTimer.current);
+            recordPlayback(current.key, { startup: (now - watchStart.current) / 1000 });
+          }
+          if (startedAt.current && prev && d.buffering && prev.buffering) bufSecs.current += (now - prev.at) / 1000;
+          // stuck buffering: swap to the next player and carry on from the same moment
+          if (startedAt.current && d.buffering && d.bufferingFor >= BUFFER_LIMIT && !touched.current) {
+            const cand = current;
+            bufSecs.current += 20;
+            recordSourceResult(cand.key, false);
+            pendingSeek.current = d.t > 5 ? d.t - 2 : null;
+            setToast(`${cand.label} keeps buffering. Switching to a smoother player…`);
+            advance(cand);
+            return;
+          }
+        }
         if (d.t > 0) lastReport.current = { time: d.t, duration: d.d || lastReport.current.duration, at: Date.now() };
         if (!successSent.current && current && d.t > 30 && !d.paused) { successSent.current = true; recordSourceResult(current.key, true); }
         if (d.ended && !endedOnce.current) { endedOnce.current = true; persist(); if (settings.autoNext && next) goNext(); }
@@ -212,7 +259,8 @@ export default function Player() {
     window.addEventListener('message', onMsg);
     return () => window.removeEventListener('message', onMsg);
   }, [current, next, settings.autoNext, goNext, persist]);
-  useEffect(() => { endedOnce.current = false; }, [current]);
+  useEffect(() => { endedOnce.current = false; curRef.current = current; }, [current]);
+  useEffect(() => () => noteSmoothness(), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // turn subtitles on by itself if this profile likes them and the player offers a matching track
   useEffect(() => {
@@ -243,6 +291,9 @@ export default function Player() {
     setTimeout(() => (playBtn.current || document.querySelector('.player-bar button, .player-top button'))?.focus({ preventScroll: true }), 0);
   }, []);
 
+  // something is always selected in the player, even while it's still finding a source (so Back and arrows work)
+  useEffect(() => { focusControls(); }, [focusControls]);
+
   // opening the Players or Subtitles list puts the selection on the current choice
   useEffect(() => {
     if (!panel && !subsMenu) return;
@@ -262,10 +313,10 @@ export default function Player() {
   useEffect(() => pushBack(() => {
     if (state.current.subsMenu) { setSubsMenu(false); focusControls(); return; }
     if (state.current.panel) { setPanel(false); focusControls(); return; }
-    if (document.activeElement === frame.current) { poke(); focusControls(); return; }
+    if (document.activeElement === frame.current || ownControls.current) { ownControls.current = false; cmd('ui', { hide: true }); poke(); focusControls(); return; }
     if (!state.current.overlay) { poke(); focusControls(); return; }
     exit();
-  }), [exit, poke, focusControls]);
+  }), [exit, poke, focusControls, cmd]);
 
   // Remote keys while the controls are hidden: OK = play/pause, Left/Right = skip 10 s, Up/Down = show controls.
   useEffect(() => pushKeyHandler((e) => {
@@ -300,7 +351,7 @@ export default function Player() {
   useEffect(() => {
     const onBlur = () => setTimeout(() => { if (document.activeElement === frame.current) touched.current = true; }, 0);
     window.addEventListener('blur', onBlur);
-    return () => { window.removeEventListener('blur', onBlur); clearTimeout(silentTimer.current); clearTimeout(loadTimer.current); };
+    return () => { window.removeEventListener('blur', onBlur); clearTimeout(silentTimer.current); clearTimeout(loadTimer.current); clearTimeout(startTimer.current); };
   }, []);
 
   const onFrameLoad = () => {
@@ -317,6 +368,19 @@ export default function Player() {
         advance(cand);
       }, SILENT_TIMEOUT);
     }
+    // the video showed up but never got going (still loading, not paused by the person): move on
+    if (NATIVE_BRIDGE) {
+      const cand = current;
+      clearTimeout(startTimer.current);
+      startTimer.current = setTimeout(() => {
+        const st = lastState.current;
+        if (startedAt.current || touched.current || !st || (st.paused && !st.buffering)) return;
+        recordPlayback(cand.key, { startup: 30 });
+        recordSourceResult(cand.key, false);
+        setToast(`${cand.label} is too slow to start. Trying the next player…`);
+        advance(cand);
+      }, START_TIMEOUT);
+    }
     poke();
     setPhase('playing');
     setToast(`Playing from ${current.label}`);
@@ -330,6 +394,8 @@ export default function Player() {
 
   const useOwnControls = () => {
     touched.current = true;
+    ownControls.current = true;
+    cmd('ui', { hide: false });
     setOverlay(false);
     frame.current?.focus();
     setToast(tv ? 'You’re using the player’s own controls. Press Back to return to Film Club’s.' : 'Using the player’s own controls');
@@ -474,13 +540,17 @@ export default function Player() {
           <div className="sources-list">
             {orderedPlayers.map((s, i) => {
               const r = reachState(s.host);
+              const h = getState().device.sourceStats[s.key];
+              const health = h?.startup != null
+                ? ` · starts in ~${Math.max(1, Math.round(h.startup))} s${h.buffering != null ? (h.buffering < 3 ? ' · smooth' : h.buffering < 15 ? ' · some buffering' : ' · buffers a lot') : ''}`
+                : '';
               return (
                 <button key={s.key} className={`src-server ${current?.key === s.key ? 'on' : ''}`} data-autofocus={(current ? current.key === s.key : i === 0) || undefined} onClick={() => play(s, true)}>
                   <span className={`dot ${r}`} aria-hidden="true" />
                   <span className="src-server-name">{s.label}{current?.key === s.key ? ' · playing' : ''}</span>
                   <span className="src-server-meta">
                     {r === 'ok' ? 'Works on this network' : r === 'blocked' ? 'Blocked on this network' : r === 'seed-blocked' ? 'Blocked on Jio (India) in our test' : r === 'seed-ok' ? 'Worked in India in our test' : 'Not checked yet'}
-                    {s.quality ? ` · ${s.quality}` : ''}{s.subtitles ? ' · subtitles' : ''}
+                    {health}{s.quality ? ` · ${s.quality}` : ''}{s.subtitles ? ' · subtitles' : ''}
                   </span>
                 </button>
               );

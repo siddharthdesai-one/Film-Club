@@ -7,6 +7,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { iconPng } from './icon-art.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const appDir = join(root, 'android', 'app', 'src', 'main');
@@ -48,6 +49,37 @@ await writeFile(join(appDir, 'res', 'drawable', 'banner.xml'), `<?xml version="1
     <path android:fillColor="#FFE7B8" android:fillType="evenOdd" android:pathData="M130,100h32v10h-22v20h22v10h-32zM168,100h10v30h22v10h-32zM206,100h10v30h14v-30h10v40h-34zM246,100h26l6,6v9l-4,5 4,5v9l-6,6h-26zM256,108h12v8h-12zM256,124h12v8h-12z"/>
 </vector>
 `);
+
+// App icon: the Film Club reel everywhere the TV shows an app icon (Fire TV, Google TV, Settings > Apps),
+// replacing Capacitor's default. Older TVs use the PNGs; Android 8+ uses the adaptive icon (dark tile + reel).
+const densities = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
+for (const [name, k] of Object.entries(densities)) {
+  const dir = join(appDir, 'res', `mipmap-${name}`);
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, 'ic_launcher.png'), iconPng(Math.round(48 * k), 'square'));
+  await writeFile(join(dir, 'ic_launcher_round.png'), iconPng(Math.round(48 * k), 'round'));
+  await writeFile(join(dir, 'ic_launcher_foreground.png'), iconPng(Math.round(108 * k), 'foreground'));
+}
+await mkdir(join(appDir, 'res', 'mipmap-anydpi-v26'), { recursive: true });
+const adaptive = `<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background"/>
+    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+</adaptive-icon>
+`;
+await writeFile(join(appDir, 'res', 'mipmap-anydpi-v26', 'ic_launcher.xml'), adaptive);
+await writeFile(join(appDir, 'res', 'mipmap-anydpi-v26', 'ic_launcher_round.xml'), adaptive);
+await mkdir(join(appDir, 'res', 'values'), { recursive: true });
+await writeFile(join(appDir, 'res', 'values', 'ic_launcher_background.xml'), `<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#120F0B</color>
+</resources>
+`);
+// make sure the manifest points at these icons
+if (!/android:icon=/.test(manifest)) {
+  manifest = manifest.replace(/<application/, '<application\n        android:icon="@mipmap/ic_launcher"\n        android:roundIcon="@mipmap/ic_launcher_round"');
+  await writeFile(manifestPath, manifest);
+}
 
 // The frame bridge lets Film Club's own player controls (play/pause, skip, subtitles) drive the video inside
 // the player frame, so the remote never has to operate the streaming website itself.

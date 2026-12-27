@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { meta as loadMeta, seasonsOf, catalog, bigBackground } from '../lib/catalog.js';
 import { useProfileData, toggleMyList, rate } from '../lib/store.js';
 import { useWatch, useOpenTitle, takeOpener } from '../lib/nav.js';
+import { restoreFocus } from '../lib/spatialNav.js';
 import { pushBack } from '../lib/spatialNav.js';
 import { Imdb, MetaLine } from './Badges.jsx';
 
@@ -31,7 +32,7 @@ export default function DetailModal() {
     p.delete('title');
     nav(`${loc.pathname}${p.toString() ? '?' + p : ''}`, { replace: true });
     const back = takeOpener();
-    setTimeout(() => { if (back?.isConnected) back.focus({ preventScroll: true }); }, 0);
+    setTimeout(() => { if (back?.isConnected) back.focus({ preventScroll: true }); else restoreFocus(); }, 0);
   };
 
   // put the selection on Play as soon as the title loads, at the top of the pop-up

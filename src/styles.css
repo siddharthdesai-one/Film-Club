@@ -615,3 +615,29 @@ html.tv .sources { width: min(460px, 56vw); animation: none; }
 html.tv .src-group-btn:focus, html.tv .src-server:focus { outline: none; background: #fff; color: #050b12; box-shadow: none; }
 html.tv .src-group-btn:focus .pill, html.tv .src-server:focus .src-server-meta { color: #333; }
 html.tv .player-toast { bottom: 26%; }
+
+/* TV menu: opening it (Left from the content) widens it and shows the names, Netflix style */
+html.tv .rail { transition: none; }
+html.tv .rail:focus-within { width: 210px; align-items: stretch; padding-left: 10px; padding-right: 10px; background: linear-gradient(90deg, rgba(5,11,18,.98) 70%, rgba(5,11,18,.85)); box-shadow: 30px 0 60px rgba(0,0,0,.6); }
+html.tv .rail:focus-within .rail-links, html.tv .rail:focus-within .rail-bottom { align-items: stretch; }
+html.tv .rail:focus-within .rail-link { width: auto; justify-content: flex-start; padding: 0 12px; gap: 14px; }
+html.tv .rail:focus-within .rail-tip { position: static; opacity: 1; transform: none; background: none; color: inherit; padding: 0; font-size: 15px; }
+html.tv .rail:focus-within .rail-profile { padding-left: 4px; }
+html.tv .rail:focus-within ~ .page, html.tv .rail:focus-within ~ * main { opacity: .55; }
+
+/* rows: room above, below and to the left so the enlarged selected title is never clipped */
+html.tv .row-track { padding: 18px 16px 22px; margin: -18px -16px -4px; scroll-padding-left: 16px; }
+html.tv .card-btn:focus { transform: scale(1.07); }
+html.tv .grid { padding: 10px 6px; margin: -10px -6px; }
+
+/* title details fill the TV screen instead of floating in a box */
+html.tv .modal-backdrop { padding: 0; background: var(--bg); }
+html.tv .modal { width: 100%; min-height: 100vh; border-radius: 0; box-shadow: none; }
+html.tv .modal-hero { aspect-ratio: auto; height: 74vh; background-position: center 20%; }
+html.tv .modal-hero-shade { background: linear-gradient(90deg, rgba(11,12,14,.92) 0%, rgba(11,12,14,.55) 45%, transparent 75%), linear-gradient(0deg, var(--bg) 0%, transparent 40%); }
+html.tv .modal-hero-info { left: calc(var(--pad) + 8px); right: 40%; bottom: 10%; }
+html.tv .modal-close { display: none; }
+html.tv .modal-body { padding: 0 calc(var(--pad) + 8px) 40px; }
+
+/* TV: room under the last row so every row can slide up to the same spot near the top */
+html.tv main.page { padding-bottom: 46vh; }

@@ -156,6 +156,18 @@ export function recordSourceResult(key, ok) {
   });
 }
 
+/** How a player actually did on this device: seconds until the video started, and seconds spent buffering. */
+export function recordPlayback(key, { startup, buffering }) {
+  update((s) => {
+    const st = s.device.sourceStats[key] || { ok: 0, fail: 0, last: 0 };
+    const ema = (old, v) => (old == null ? v : old * 0.6 + v * 0.4);
+    if (startup != null) st.startup = Math.round(ema(st.startup, startup) * 10) / 10;
+    if (buffering != null) st.buffering = Math.round(ema(st.buffering, buffering) * 10) / 10;
+    st.last = Date.now();
+    s.device.sourceStats[key] = st;
+  });
+}
+
 export function setReach(host, ok) {
   update((s) => { s.device.reach[host] = { ok, at: Date.now() }; });
 }
