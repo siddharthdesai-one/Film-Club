@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { useOpenTitle, useWatch } from '../lib/nav.js';
+import { useOpenTitle } from '../lib/nav.js';
 import { useProfileData, toggleMyList, removeProgress } from '../lib/store.js';
 import { bigPoster } from '../lib/catalog.js';
-import { IconPlay, IconPlus, IconCheck, IconX } from './Icons.jsx';
+import { IconPlus, IconCheck, IconX } from './Icons.jsx';
 
 /**
  * Poster card (default), wide card (`wide`, `continue`) or numbered Top 10 card.
@@ -10,7 +10,6 @@ import { IconPlay, IconPlus, IconCheck, IconX } from './Icons.jsx';
  */
 export default function TitleCard({ m, variant, rank }) {
   const open = useOpenTitle();
-  const watch = useWatch();
   const data = useProfileData();
   const [logoOk, setLogoOk] = useState(true);
   const inList = data?.myList?.some((x) => x.id === m.id);
@@ -27,7 +26,7 @@ export default function TitleCard({ m, variant, rank }) {
       {rank && <span className="rank" aria-hidden="true">{rank}</span>}
       <button
         className="card-btn"
-        onClick={() => (isContinue ? watch(m, ep) : open(m))}
+        onClick={() => open(m)}
         aria-label={`${m.name}${rating ? `, IMDb ${rating.toFixed(1)}` : ''}${isContinue ? ', continue watching' : ''}`}
       >
         <span className="card-img" style={{ backgroundImage: `url(${wide ? m.background || m.poster : bigPoster(m.poster)})` }} />
@@ -47,7 +46,6 @@ export default function TitleCard({ m, variant, rank }) {
         )}
       </button>
       <div className="card-quick">
-        <button tabIndex={-1} className="mini white" title="Play" aria-label={`Play ${m.name}`} onClick={() => watch(m, ep)}><IconPlay size={13} /></button>
         <button tabIndex={-1} className="mini" title={inList ? 'Remove from My List' : 'Add to My List'} aria-label="My List" onClick={() => toggleMyList(m)}>{inList ? <IconCheck size={13} /> : <IconPlus size={13} />}</button>
         {isContinue && <button tabIndex={-1} className="mini" title="Remove from Continue Watching" aria-label="Remove" onClick={() => removeProgress(m.id)}><IconX size={12} /></button>}
       </div>

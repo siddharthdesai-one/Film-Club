@@ -20,7 +20,13 @@ export const IconLeft = (p) => <S {...p} sw={2.2}><path d="m15 5-7 7 7 7" /></S>
 export const IconRight = (p) => <S {...p} sw={2.2}><path d="m9 5 7 7-7 7" /></S>;
 export const IconThumb = (p) => <S {...p}><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2.5 2.3L13 9h5.5a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 17.1 20H7" /></S>;
 export const IconX = (p) => <S {...p} sw={2.2}><path d="M6 6l12 12M18 6 6 18" /></S>;
-export const IconMenu = (p) => <S {...p}><path d="M4 7h16M4 12h16M4 17h16" /></S>;
+export const IconPause = (p) => <S {...p} fill="currentColor" sw={0}><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" /></S>;
+export const IconBack10 = (p) => <S {...p}><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" /><text x="12" y="15.5" fontSize="7" textAnchor="middle" fill="currentColor" stroke="none" fontWeight="700">10</text></S>;
+export const IconFwd10 = (p) => <S {...p}><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4" /><text x="12" y="15.5" fontSize="7" textAnchor="middle" fill="currentColor" stroke="none" fontWeight="700">10</text></S>;
+export const IconSubs = (p) => <S {...p}><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M7 13.5h4M13 13.5h4M7 10h10" /></S>;
+export const IconLayers = (p) => <S {...p}><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5" /></S>;
+export const IconNext = (p) => <S {...p} fill="currentColor" sw={0}><path d="M5 5v14l10-7zM16 5h3v14h-3z" /></S>;
+export const IconMenu =(p) => <S {...p}><path d="M4 7h16M4 12h16M4 17h16" /></S>;
 
 export function Stars({ rating }) {
   const r = Number(rating);

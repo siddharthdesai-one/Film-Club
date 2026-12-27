@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { catalog, meta as loadMeta, nextEpisode } from '../lib/catalog.js';
-import { useOpenTitle, useWatch } from '../lib/nav.js';
+import { useOpenTitle } from '../lib/nav.js';
 import { useProfileData, useStore } from '../lib/store.js';
 import { sourcesInfo } from '../lib/sources.js';
 
@@ -44,7 +44,7 @@ function Top10({ kids }) {
 
 function UpNext() {
   const data = useProfileData();
-  const watch = useWatch();
+  const open = useOpenTitle();
   const [rows, setRows] = useState([]);
   const shows = Object.values(data?.progress || {}).filter((p) => p.meta?.type === 'series').sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 4);
   const key = shows.map((s) => `${s.meta.id}:${s.season}:${s.episode}:${s.finished}`).join('|');
@@ -67,7 +67,7 @@ function UpNext() {
       <ul className="upnext">
         {rows.map(({ m, nx, date, aired }) => (
           <li key={m.id}>
-            <button className="upnext-item" disabled={!aired} onClick={() => watch(m, { season: nx.season, episode: nx.episode })}>
+            <button className="upnext-item" onClick={() => open(m)}>
               <span className="upnext-img" style={{ backgroundImage: `url(${m.poster})` }} />
               <span className="upnext-text">
                 <b>{m.name}</b>

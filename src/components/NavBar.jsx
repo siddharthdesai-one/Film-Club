@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useStore, currentProfile, selectProfile } from '../lib/store.js';
 import Avatar, { Logo } from './Avatar.jsx';
+import { pushBack } from '../lib/spatialNav.js';
 import { IconHome, IconSearch, IconFilm, IconTv, IconSpark, IconBookmark, IconGear, IconMenu } from './Icons.jsx';
 
 const LINKS = [
@@ -13,12 +14,19 @@ const LINKS = [
   ['/my-list', 'My List', IconBookmark],
 ];
 
-function ProfileMenu({ onClose, up = false }) {
+function ProfileMenu({ onClose, up = false, returnFocus }) {
   const profile = useStore((s) => currentProfile(s));
   const profiles = useStore((s) => s.profiles);
   const nav = useNavigate();
+  const box = useRef(null);
+  // Back closes only this menu (and puts the selection back on the profile button)
+  useEffect(() => {
+    const first = box.current?.querySelector('button');
+    first?.focus({ preventScroll: true });
+    return pushBack(() => { onClose(); setTimeout(() => returnFocus?.current?.focus({ preventScroll: true }), 0); });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <div className={`dropdown ${up ? 'dropdown-up' : ''}`} data-nav-layer role="menu">
+    <div className={`dropdown ${up ? 'dropdown-up' : ''}`} data-nav-layer role="menu" ref={box}>
       <div className="dropdown-head"><Avatar index={profile?.avatar} size={36} kids={profile?.kids} /><div><b>{profile?.name}</b><small>Watching now</small></div></div>
       {profiles.filter((p) => p.id !== profile?.id).map((p) => (
         <button key={p.id} role="menuitem" className="dropdown-item" onClick={() => { selectProfile(p.id); onClose(); nav('/browse'); }}>
@@ -39,6 +47,8 @@ export default function NavBar() {
   const profile = useStore((s) => currentProfile(s));
   const loc = useLocation();
   const nav = useNavigate();
+  const railAvatar = useRef(null);
+  const topAvatar = useRef(null);
 
   useEffect(() => {
     const on = () => setSolid(window.scrollY > 20);
@@ -51,7 +61,7 @@ export default function NavBar() {
   return (
     <>
       {/* left icon rail (computer, tablet and TV) */}
-      <aside className="rail" aria-label="Main">
+      <aside className="rail" aria-label="Main" data-nav-zone="menu">
         <NavLink to="/browse" className="rail-logo" aria-label="Film Club home"><Logo markOnly /></NavLink>
         <nav className="rail-links">
           {LINKS.map(([to, label, Icon]) => (
@@ -66,29 +76,29 @@ export default function NavBar() {
             <IconGear size={21} /><span className="rail-tip">Settings</span>
           </NavLink>
           <div className="rail-profile">
-            <button className="rail-avatar" aria-label="Profile menu" aria-expanded={menu === 'rail'} onClick={() => setMenu((m) => (m ? false : 'rail'))}>
+            <button className="rail-avatar" ref={railAvatar} aria-label="Profile menu" aria-expanded={menu === 'rail'} onClick={() => setMenu((m) => (m ? false : 'rail'))}>
               <Avatar index={profile?.avatar} size={34} />
             </button>
-            {menu === 'rail' && <ProfileMenu onClose={() => setMenu(false)} up />}
+            {menu === 'rail' && <ProfileMenu onClose={() => setMenu(false)} returnFocus={railAvatar} up />}
           </div>
         </div>
       </aside>
 
       {/* top bar: wordmark + search pill */}
-      <header className={`topbar ${solid ? 'solid' : ''}`}>
+      <header className={`topbar ${solid ? 'solid' : ''}`} data-nav-zone="top">
         <NavLink to="/browse" className="topbar-logo" aria-label="Film Club home"><Logo small /></NavLink>
         <div className="topbar-right">
           <button className="search-pill" onClick={() => nav('/search')}>
             <IconSearch size={16} /><span>Search movies, shows, people</span>
           </button>
-          <button className="topbar-avatar" aria-label="Profile menu" onClick={() => setMenu((m) => (m ? false : 'top'))}>
+          <button className="topbar-avatar" ref={topAvatar} aria-label="Profile menu" onClick={() => setMenu((m) => (m ? false : 'top'))}>
             <Avatar index={profile?.avatar} size={30} />
           </button>
         </div>
       </header>
 
       {/* bottom tabs (phones) */}
-      <nav className="tabs" aria-label="Main">
+      <nav className="tabs" aria-label="Main" data-nav-zone="tabs">
         {[LINKS[0], LINKS[1], LINKS[2], LINKS[3]].map(([to, label, Icon]) => (
           <NavLink key={to} to={to} end className={({ isActive }) => `tab ${isActive ? 'active' : ''}`}>
             <Icon size={22} /><span>{label === 'TV Shows' ? 'TV' : label}</span>
@@ -108,7 +118,7 @@ export default function NavBar() {
         )}
       </nav>
       {menu && <div className="menu-catcher" onClick={() => setMenu(false)} />}
-      {menu === 'top' && <div className="topbar-menu"><ProfileMenu onClose={() => setMenu(false)} /></div>}
+      {menu === 'top' && <div className="topbar-menu"><ProfileMenu onClose={() => setMenu(false)} returnFocus={topAvatar} /></div>}
     </>
   );
 }

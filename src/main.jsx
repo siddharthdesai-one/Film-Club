@@ -21,6 +21,16 @@ if (/[?&]demo\b/.test(location.search)) {
   if (!s.profiles.length) selectProfile(createProfile({ name: 'Guest', avatar: 2 }));
   else if (!s.current) selectProfile(s.profiles[0].id);
   if (/[?&]tv\b/.test(location.search)) setDevice('tvMode', true);
+  // previews: note what's selected (and how far the page is scrolled) in the address, for automated checks
+  document.addEventListener('focusin', (e) => {
+    const t = e.target;
+    const what = (t.getAttribute?.('aria-label') || t.textContent || t.className || t.tagName || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+    const u = new URL(location.href);
+    const dd = document.querySelector('.dropdown');
+    const r = dd?.getBoundingClientRect();
+    u.searchParams.set('f', `${what} @${Math.round(window.scrollY)}${r ? ` menu:${Math.round(r.left)},${Math.round(r.top)}-${Math.round(r.right)},${Math.round(r.bottom)} of ${innerWidth}x${innerHeight}` : ''}`);
+    history.replaceState(history.state, '', u);
+  });
 }
 
 applyPlatformClasses();

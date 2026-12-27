@@ -1,11 +1,16 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { getState } from './store.js';
 
+// The control that opened the details pop-up, so closing it puts the selection back there.
+let opener = null;
+export function takeOpener() { const o = opener; opener = null; return o; }
+
 /** Opens the details pop-up for a title over the current page. */
 export function useOpenTitle() {
   const nav = useNavigate();
   const loc = useLocation();
   return (m) => {
+    if (!new URLSearchParams(loc.search).get('title')) opener = document.activeElement;
     const p = new URLSearchParams(loc.search);
     p.set('title', `${m.type}:${m.id}`);
     nav(`${loc.pathname}?${p.toString()}`);

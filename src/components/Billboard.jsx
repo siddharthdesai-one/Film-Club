@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { bigBackground } from '../lib/catalog.js';
 import { useOpenTitle, useWatch } from '../lib/nav.js';
 import { useProfileData, toggleMyList } from '../lib/store.js';
+import { autofocusIfIdle } from '../lib/spatialNav.js';
 import { Stars, IconPlay, IconPlus, IconCheck, IconInfo } from './Icons.jsx';
 
 const ROTATE_MS = 9000;
@@ -15,13 +16,25 @@ export default function Billboard({ items }) {
   const [paused, setPaused] = useState(false);
   const [badLogo, setBadLogo] = useState({});
   const list = items || [];
+  const playRef = useRef(null);
+  const heroRef = useRef(null);
+  const [inView, setInView] = useState(true);
+  // on TV, put the selection on Play when the screen opens
+  useEffect(() => { if (list.length) autofocusIfIdle(playRef.current); }, [list.length]);
+  // don't swap the big picture while someone is browsing rows further down (keeps TVs smooth)
+  useEffect(() => {
+    if (!heroRef.current) return undefined;
+    const io = new IntersectionObserver(([e]) => setInView(e.intersectionRatio > 0.5), { threshold: [0, 0.5, 1] });
+    io.observe(heroRef.current);
+    return () => io.disconnect();
+  }, [list.length > 0]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { setI(0); }, [items]);
   useEffect(() => {
-    if (paused || list.length < 2) return undefined;
+    if (paused || !inView || list.length < 2) return undefined;
     const t = setTimeout(() => setI((n) => (n + 1) % list.length), ROTATE_MS);
     return () => clearTimeout(t);
-  }, [i, paused, list.length]);
+  }, [i, paused, inView, list.length]);
 
   if (!list.length) return <section className="hero hero-empty"><div className="hero-skeleton" /></section>;
   const item = list[i];
@@ -32,7 +45,7 @@ export default function Billboard({ items }) {
   const upNext = [1, 2, 3].map((k) => list[(i + k) % list.length]).filter((x) => x && x.id !== item.id);
 
   return (
-    <section className="hero" onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <section className="hero" ref={heroRef} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       {list.map((m, k) => (
         <div key={m.id} className={`hero-bg ${k === i ? 'on' : ''}`} style={{ backgroundImage: k === i || k === (i + 1) % list.length ? `url(${bigBackground(m.background)})` : undefined }} />
       ))}
@@ -49,7 +62,7 @@ export default function Billboard({ items }) {
         </div>
         <p className="hero-desc">{item.description}</p>
         <div className="hero-actions">
-          <button className="pill-btn white" data-autofocus onClick={() => watch(item)}>
+          <button className="pill-btn white" ref={playRef} data-autofocus onClick={() => watch(item)}>
             <IconPlay size={18} /> {resume ? 'Resume' : item.type === 'series' ? 'Play Series' : 'Play Movie'}
           </button>
           <button className="pill-btn glass" onClick={() => toggleMyList(item)}>

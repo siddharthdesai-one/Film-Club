@@ -164,10 +164,13 @@ function score(c, settings) {
   return s;
 }
 
-/** Every server that can open the title directly, best first. */
+/**
+ * Video players that play the title inside Film Club's player, best first. Full FMHY websites are left out:
+ * they would put a whole website (menus, search, home page) inside the player instead of the video.
+ */
 export function rankedCandidates(groups, settings, isTv) {
   const all = groups.flatMap((g) => g.servers.map((s) => ({ ...s, isTv })));
-  return all.filter((c) => c.deep).map((c) => ({ ...c, score: score(c, settings) })).sort((a, b) => b.score - a.score);
+  return all.filter((c) => c.kind === 'direct').map((c) => ({ ...c, score: score(c, settings) })).sort((a, b) => b.score - a.score);
 }
 
 /** Check the best few in parallel and return them in order with the unreachable ones removed. */

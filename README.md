@@ -73,13 +73,22 @@ npm run tv:apk         # → android/app/build/outputs/apk/debug/app-debug.apk
 
 ## How picking a source works
 
-1. Film Club builds a list of every place that can open the title: direct players (which play inside Film Club)
-   and FMHY websites it knows how to open on the exact title. Each website's mirrors are its "servers".
-2. It ranks them by FMHY's stars, subtitles (if your profile prefers them), 4K, "no pop-ups", what worked or failed on
+1. Film Club builds a list of the video players that can open the title (they play inside Film Club). A player
+   with several addresses appears once per address ("Server 1", "Server 2").
+2. It ranks them by subtitles (if your profile prefers them), 4K, "no pop-ups", what worked or failed on
    this device before, and whether the source answers on your internet.
-3. It checks the top few at once and plays the best one that answers. If it doesn't load within 20 seconds, or a
-   player that normally reports back stays silent, Film Club moves on by itself. **Not working? Try another** and
-   **Sources** are always one click away.
+3. It checks the top few at once and plays the best one that answers. If it doesn't load within 20 seconds, or no
+   video starts, Film Club moves on by itself. **Not working? Try another** and **Players** switch to another player
+   right inside the player. Full FMHY websites aren't loaded into the player (they'd show a whole website instead of
+   the video); on a computer they open in your browser from the Players list.
+
+## Player controls
+
+In the Windows, Mac and Android TV apps, Film Club shows its own controls over the video: play/pause, back/forward
+10 seconds, a progress bar, subtitles and next episode. They work by placing a small script inside the player frame
+(`electron/frame-bridge.js`) that drives the site's video. With the controls hidden, a remote's OK button
+plays/pauses, Left/Right skip 10 seconds and Up/Down bring the controls back; media keys work too. In a plain
+browser that isn't possible, so there you use the video's own controls.
 
 Previews: add `?demo` to the address (e.g. `http://localhost:3000/?demo`) to open straight into a Guest profile, and
 `?demo&tv` for the TV layout.

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useStore, currentProfile } from './lib/store.js';
 import ProfileGate from './pages/ProfileGate.jsx';
@@ -18,6 +18,9 @@ function RequireProfile({ children }) {
 }
 
 function Shell({ children }) {
+  const { pathname } = useLocation();
+  // every screen opens at the top, on its hero
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return (
     <RequireProfile>
       <NavBar />

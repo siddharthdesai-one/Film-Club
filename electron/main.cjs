@@ -2,7 +2,7 @@
 // - Serves the built app from a private local address so streaming players accept it.
 // - Blocks pop-up windows and ad redirects from players, and (optionally) ads and trackers.
 // - Lets FMHY websites open inside Film Club's player even if they normally refuse to be framed.
-const { app, BrowserWindow, ipcMain, session, shell, net, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, session, shell, net, Menu, webFrameMain } = require('electron');
 const http = require('node:http');
 const path = require('node:path');
 const fs = require('node:fs');
@@ -93,7 +93,17 @@ function createWindow() {
   });
 }
 
+// Film Club's player controls reach the site's video through this script, placed in every player frame.
+const FRAME_BRIDGE = fs.readFileSync(path.join(__dirname, 'frame-bridge.js'), 'utf8');
+
 app.on('web-contents-created', (_e, contents) => {
+  contents.on('did-frame-finish-load', (_ev, isMainFrame, frameProcessId, frameRoutingId) => {
+    if (isMainFrame) return;
+    try {
+      const frame = webFrameMain.fromId(frameProcessId, frameRoutingId);
+      frame?.executeJavaScript(FRAME_BRIDGE).catch(() => {});
+    } catch {}
+  });
   // No pop-up windows, ever. Links meant for the browser go to the system browser.
   // (Film Club's own "Open in browser" button goes through IPC instead.)
   contents.setWindowOpenHandler(() => ({ action: 'deny' }));

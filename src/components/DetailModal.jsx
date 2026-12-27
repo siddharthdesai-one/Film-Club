@@ -1,8 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { meta as loadMeta, seasonsOf, catalog, bigBackground } from '../lib/catalog.js';
 import { useProfileData, toggleMyList, rate } from '../lib/store.js';
-import { useWatch, useOpenTitle } from '../lib/nav.js';
+import { useWatch, useOpenTitle, takeOpener } from '../lib/nav.js';
 import { pushBack } from '../lib/spatialNav.js';
 import { Imdb, MetaLine } from './Badges.jsx';
 
@@ -24,11 +24,23 @@ export default function DetailModal() {
   const watch = useWatch();
   const open = useOpenTitle();
 
+  const playRef = useRef(null);
+  const box = useRef(null);
   const close = () => {
     const p = new URLSearchParams(loc.search);
     p.delete('title');
     nav(`${loc.pathname}${p.toString() ? '?' + p : ''}`, { replace: true });
+    const back = takeOpener();
+    setTimeout(() => { if (back?.isConnected) back.focus({ preventScroll: true }); }, 0);
   };
+
+  // put the selection on Play as soon as the title loads, at the top of the pop-up
+  useEffect(() => {
+    if (!m) return;
+    const bd = box.current?.parentElement;
+    if (bd) bd.scrollTop = 0;
+    playRef.current?.focus({ preventScroll: true });
+  }, [m]);
 
   useEffect(() => {
     if (!id) return;
@@ -64,7 +76,7 @@ export default function DetailModal() {
 
   return (
     <div className="modal-backdrop" onClick={close}>
-      <div className="modal" role="dialog" aria-modal="true" aria-label={m?.name || 'Title details'} data-nav-layer onClick={(e) => e.stopPropagation()}>
+      <div className="modal" ref={box} role="dialog" aria-modal="true" aria-label={m?.name || 'Title details'} data-nav-layer onClick={(e) => e.stopPropagation()}>
         <button className="modal-close" onClick={close} aria-label="Close">✕</button>
         {!m && !error && <div className="modal-loading"><span className="spinner" /></div>}
         {error && <div className="modal-loading">Couldn’t load this title. Check your connection and try again.</div>}
@@ -75,7 +87,7 @@ export default function DetailModal() {
               <div className="modal-hero-info">
                 {m.logo && logoOk ? <img className="modal-logo" src={m.logo} alt={m.name} onError={() => setLogoOk(false)} /> : <h2 className="modal-title">{m.name}</h2>}
                 <div className="modal-actions">
-                  <button className="btn-play" data-autofocus onClick={() => watch(m)}>
+                  <button className="btn-play" ref={playRef} data-autofocus onClick={() => watch(m)}>
                     <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M6 4l15 8-15 8z" /></svg>{resumeLabel}
                   </button>
                   <button className="circle big" title={inList ? 'Remove from My List' : 'Add to My List'} onClick={() => toggleMyList(m)}>{inList ? '✓' : '+'}</button>

@@ -49,7 +49,20 @@ await writeFile(join(appDir, 'res', 'drawable', 'banner.xml'), `<?xml version="1
 </vector>
 `);
 
-// MainActivity: block pop-ups and ad redirects
+// The frame bridge lets Film Club's own player controls (play/pause, skip, subtitles) drive the video inside
+// the player frame, so the remote never has to operate the streaming website itself.
+const bridge = await readFile(join(root, 'electron', 'frame-bridge.js'), 'utf8');
+if (/[^\x00-\x7f]/.test(bridge)) { console.error('frame-bridge.js must be ASCII'); process.exit(1); }
+
+// androidx.webkit provides addDocumentStartJavaScript (script in every frame)
+const gradlePath = join(root, 'android', 'app', 'build.gradle');
+let gradle = await readFile(gradlePath, 'utf8');
+if (!gradle.includes('androidx.webkit:webkit')) {
+  gradle = gradle.replace(/dependencies\s*\{/, 'dependencies {\n    implementation "androidx.webkit:webkit:1.11.0"');
+  await writeFile(gradlePath, gradle);
+}
+
+// MainActivity: block pop-ups and ad redirects, and add the frame bridge
 const javaRoot = join(appDir, 'java', 'club', 'film', 'tv');
 await mkdir(javaRoot, { recursive: true });
 await writeFile(join(javaRoot, 'MainActivity.java'), `package club.film.tv;
@@ -58,10 +71,16 @@ import android.os.Bundle;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
+import java.util.Collections;
+import java.util.HashSet;
 
 public class MainActivity extends BridgeActivity {
+    private static final String FRAME_BRIDGE = ${JSON.stringify(bridge)};
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -71,6 +90,9 @@ public class MainActivity extends BridgeActivity {
         s.setSupportMultipleWindows(true);
         s.setJavaScriptCanOpenWindowsAutomatically(false);
         s.setMediaPlaybackRequiresUserGesture(false);
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            WebViewCompat.addDocumentStartJavaScript(webView, FRAME_BRIDGE, new HashSet<>(Collections.singletonList("*")));
+        }
         this.bridge.setWebViewClient(new BridgeWebViewClient(this.bridge) {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
