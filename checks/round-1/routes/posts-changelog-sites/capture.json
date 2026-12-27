@@ -1,0 +1,166 @@
+{
+  "a11y": {
+    "images_without_alt": 0,
+    "landmarks": {},
+    "lang": "en",
+    "unnamed_controls": 0,
+    "unnamed_examples": []
+  },
+  "assets": {
+    "background_images": [],
+    "fonts": [],
+    "images": [],
+    "inline_scripts": 0,
+    "requests": [
+      {
+        "bytes": 300,
+        "type": "script",
+        "url": "http://127.0.0.1:53650/posts/assets/index-BPnohyP4.js"
+      },
+      {
+        "bytes": 300,
+        "type": "link",
+        "url": "http://127.0.0.1:53650/posts/assets/index-D0v8N32O.css"
+      },
+      {
+        "bytes": 309,
+        "type": "link",
+        "url": "http://127.0.0.1:53650/posts/manifest.webmanifest"
+      },
+      {
+        "bytes": 309,
+        "type": "link",
+        "url": "http://127.0.0.1:53650/posts/manifest.webmanifest"
+      },
+      {
+        "bytes": 309,
+        "type": "other",
+        "url": "http://127.0.0.1:53650/posts/icon.svg"
+      }
+    ],
+    "scripts": [
+      "http://127.0.0.1:53650/posts/assets/index-BPnohyP4.js"
+    ],
+    "stylesheets": [
+      "http://127.0.0.1:53650/posts/assets/index-D0v8N32O.css"
+    ]
+  },
+  "breakpoints": [],
+  "design": {
+    "backgrounds": [],
+    "css_variables": {},
+    "font_faces": [],
+    "font_sizes": [],
+    "font_weights": [],
+    "fonts": [],
+    "max_widths": [],
+    "radii": [],
+    "shadows": [],
+    "spacing": [],
+    "text_colors": []
+  },
+  "forms": [],
+  "headings": [],
+  "health": {
+    "errors": [
+      {
+        "kind": "log",
+        "text": "Manifest fetch from http://127.0.0.1:53650/posts/manifest.webmanifest failed, code 404",
+        "url": "http://127.0.0.1:53650/posts/changelog-sites"
+      }
+    ],
+    "failed_requests": [
+      {
+        "status": 404,
+        "type": "Script",
+        "url": "http://127.0.0.1:53650/posts/assets/index-BPnohyP4.js"
+      },
+      {
+        "status": 404,
+        "type": "Stylesheet",
+        "url": "http://127.0.0.1:53650/posts/assets/index-D0v8N32O.css"
+      },
+      {
+        "status": 404,
+        "type": "Manifest",
+        "url": "http://127.0.0.1:53650/posts/manifest.webmanifest"
+      },
+      {
+        "status": 404,
+        "type": "Manifest",
+        "url": "http://127.0.0.1:53650/posts/manifest.webmanifest"
+      },
+      {
+        "status": 404,
+        "type": "Other",
+        "url": "http://127.0.0.1:53650/posts/icon.svg"
+      }
+    ]
+  },
+  "lang": "en",
+  "layouts": [
+    {
+      "blocks": [],
+      "page_h": 900,
+      "page_w": 1440,
+      "type": {
+        "body": 0,
+        "h1": 0,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 1440
+    },
+    {
+      "blocks": [],
+      "page_h": 900,
+      "page_w": 768,
+      "type": {
+        "body": 0,
+        "h1": 0,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 768
+    },
+    {
+      "blocks": [],
+      "page_h": 900,
+      "page_w": 390,
+      "type": {
+        "body": 0,
+        "h1": 0,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 390
+    }
+  ],
+  "links": [],
+  "meta": {
+    "description": "Film Club — a Netflix-style home for streaming, with profiles, Continue Watching and automatic source picking.",
+    "icons": [
+      "http://127.0.0.1:53650/posts/icon.svg"
+    ],
+    "og_image": "",
+    "og_title": "",
+    "theme_color": "#141414"
+  },
+  "outline": [],
+  "own_browser": false,
+  "page": {
+    "h": 900,
+    "w": 1440
+  },
+  "sign_in_page": false,
+  "signed_in": false,
+  "signed_in_site": null,
+  "text": "",
+  "title": "Film Club",
+  "unreadable_stylesheets": 0,
+  "url": "http://127.0.0.1:53650/posts/changelog-sites",
+  "viewport": {
+    "h": 900,
+    "w": 1440
+  }
+}

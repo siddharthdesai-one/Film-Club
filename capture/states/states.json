@@ -1,0 +1,34 @@
+{
+  "states": [
+    {
+      "changed": [
+        "expanded"
+      ],
+      "file": "state-1.png",
+      "index": 0,
+      "kind": "menu",
+      "label": "🛠️ Tools",
+      "sha256": "eec55ac49826f505d6d5f4125fcd32a2a3308a004f94843ea6469e2ee296d0d1"
+    },
+    {
+      "changed": [
+        "expanded"
+      ],
+      "file": "state-2.png",
+      "index": 1,
+      "kind": "menu",
+      "label": "➕ More",
+      "sha256": "b1899474781c06f5af063c5d2c0f640c04227b704b20548678caf2a739785cb6"
+    },
+    {
+      "changed": [],
+      "file": "state-3.png",
+      "index": 2,
+      "kind": "dialog",
+      "label": "Warning: YTS / Yify Warning",
+      "sha256": "cc019f37674fc7cf9e6a6af507a4d241f70cf2f2ab1e54aad17d655a4f8284f2"
+    }
+  ],
+  "url": "https://fmhy.net/video",
+  "width": 1440
+}

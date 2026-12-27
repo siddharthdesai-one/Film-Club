@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/beginners-guide",
+    "slug": "beginners-guide",
+    "url": "https://fmhy.net/beginners-guide"
+  },
+  {
+    "path": "/posts/changelog-sites",
+    "slug": "posts-changelog-sites",
+    "url": "https://fmhy.net/posts/changelog-sites"
+  },
+  {
+    "path": "/posts/search",
+    "slug": "posts-search",
+    "url": "https://fmhy.net/posts/search"
+  },
+  {
+    "path": "/startpage",
+    "slug": "startpage",
+    "url": "https://fmhy.net/startpage"
+  }
+]

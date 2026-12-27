@@ -1,0 +1,859 @@
+{
+  "a11y": {
+    "images_without_alt": 0,
+    "landmarks": {
+      "banner": 1
+    },
+    "lang": "en",
+    "unnamed_controls": 0,
+    "unnamed_examples": []
+  },
+  "assets": {
+    "background_images": [],
+    "fonts": [
+      "http://127.0.0.1:53650/assets/inter-latin-400-normal-C38fXH4l.woff2",
+      "http://127.0.0.1:53650/assets/cinzel-latin-700-normal-Dkw14w9r.woff2",
+      "http://127.0.0.1:53650/assets/cinzel-latin-600-normal-Dd5YO2UX.woff2",
+      "http://127.0.0.1:53650/assets/inter-latin-600-normal-LgqL8muc.woff2"
+    ],
+    "images": [],
+    "inline_scripts": 0,
+    "requests": [
+      {
+        "bytes": 241228,
+        "type": "script",
+        "url": "http://127.0.0.1:53650/assets/index-BPnohyP4.js"
+      },
+      {
+        "bytes": 48553,
+        "type": "link",
+        "url": "http://127.0.0.1:53650/assets/index-D0v8N32O.css"
+      },
+      {
+        "bytes": 541,
+        "type": "link",
+        "url": "http://127.0.0.1:53650/manifest.webmanifest"
+      },
+      {
+        "bytes": 134205,
+        "type": "fetch",
+        "url": "http://127.0.0.1:53650/sources.json"
+      },
+      {
+        "bytes": 23964,
+        "type": "css",
+        "url": "http://127.0.0.1:53650/assets/inter-latin-400-normal-C38fXH4l.woff2"
+      },
+      {
+        "bytes": 15484,
+        "type": "css",
+        "url": "http://127.0.0.1:53650/assets/cinzel-latin-700-normal-Dkw14w9r.woff2"
+      },
+      {
+        "bytes": 15504,
+        "type": "css",
+        "url": "http://127.0.0.1:53650/assets/cinzel-latin-600-normal-Dd5YO2UX.woff2"
+      },
+      {
+        "bytes": 24752,
+        "type": "css",
+        "url": "http://127.0.0.1:53650/assets/inter-latin-600-normal-LgqL8muc.woff2"
+      },
+      {
+        "bytes": 1005,
+        "type": "other",
+        "url": "http://127.0.0.1:53650/icon.svg"
+      },
+      {
+        "bytes": 9470,
+        "type": "fetch",
+        "url": "http://127.0.0.1:53650/reachability.json"
+      },
+      {
+        "bytes": 1005,
+        "type": "other",
+        "url": "http://127.0.0.1:53650/icon.svg"
+      },
+      {
+        "bytes": 0,
+        "type": "fetch",
+        "url": "https://raw.githubusercontent.com/fmhy/edit/main/docs/video.md"
+      }
+    ],
+    "scripts": [
+      "http://127.0.0.1:53650/assets/index-BPnohyP4.js"
+    ],
+    "stylesheets": [
+      "http://127.0.0.1:53650/assets/index-D0v8N32O.css"
+    ]
+  },
+  "breakpoints": [
+    {
+      "count": 1,
+      "px": 767,
+      "query": "max-width 767px"
+    },
+    {
+      "count": 1,
+      "px": 1023,
+      "query": "max-width 1023px"
+    },
+    {
+      "count": 1,
+      "px": 1279,
+      "query": "max-width 1279px"
+    }
+  ],
+  "design": {
+    "backgrounds": [
+      {
+        "count": 2,
+        "value": "#0b0c0e"
+      },
+      {
+        "count": 1,
+        "value": "#ffffff0f"
+      },
+      {
+        "count": 1,
+        "value": "#ffffff14"
+      },
+      {
+        "count": 1,
+        "value": "#ffffff"
+      }
+    ],
+    "css_variables": {
+      "--accent": "#f5b84e",
+      "--amber": "#f0a640",
+      "--bg": "#0b0c0e",
+      "--bg-deep": "#050b12",
+      "--dim": "rgba(255, 255, 255, .4)",
+      "--focus": "0 0 0 3px #fff",
+      "--font": "\"Inter\", -apple-system, system-ui, \"Segoe UI\", Roboto, sans-serif",
+      "--gold": "#fcd34d",
+      "--green": "#4ade80",
+      "--line": "rgba(255, 255, 255, .08)",
+      "--muted": "rgba(255, 255, 255, .55)",
+      "--pad": "16px",
+      "--poster": "112px",
+      "--r-card": "10px",
+      "--r-panel": "14px",
+      "--rail": "0px",
+      "--red": "#e5484d",
+      "--serif": "\"Cinzel\", \"Cormorant Garamond\", Georgia, serif",
+      "--side": "300px",
+      "--surface": "rgba(255, 255, 255, .06)",
+      "--surface-2": "rgba(255, 255, 255, .1)",
+      "--surface-3": "rgba(255, 255, 255, .16)",
+      "--text": "#ffffff",
+      "--text-2": "rgba(255, 255, 255, .72)"
+    },
+    "font_faces": [
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "400"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "400"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "400"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "400"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "400"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "400"
+      },
+      {
+        "family": "Inter",
+        "status": "loaded",
+        "style": "normal",
+        "weight": "400"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "500"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "500"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "500"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "500"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "500"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "500"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "500"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "600"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "600"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "600"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "600"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "600"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "600"
+      },
+      {
+        "family": "Inter",
+        "status": "loaded",
+        "style": "normal",
+        "weight": "600"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "800"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "800"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "800"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "800"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "800"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "800"
+      },
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "800"
+      },
+      {
+        "family": "Cinzel",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "600"
+      },
+      {
+        "family": "Cinzel",
+        "status": "loaded",
+        "style": "normal",
+        "weight": "600"
+      },
+      {
+        "family": "Cinzel",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "700"
+      },
+      {
+        "family": "Cinzel",
+        "status": "loaded",
+        "style": "normal",
+        "weight": "700"
+      }
+    ],
+    "font_sizes": [
+      {
+        "count": 8,
+        "value": "24px"
+      },
+      {
+        "count": 2,
+        "value": "15px"
+      },
+      {
+        "count": 1,
+        "value": "26px"
+      },
+      {
+        "count": 1,
+        "value": "42px"
+      },
+      {
+        "count": 1,
+        "value": "64px"
+      },
+      {
+        "count": 1,
+        "value": "14px"
+      },
+      {
+        "count": 1,
+        "value": "11.6667px"
+      }
+    ],
+    "font_weights": [
+      {
+        "count": 12,
+        "value": "400"
+      },
+      {
+        "count": 2,
+        "value": "600"
+      },
+      {
+        "count": 1,
+        "value": "700"
+      }
+    ],
+    "fonts": [
+      {
+        "count": 13,
+        "value": "Inter, -apple-system, system-ui, \"Segoe UI\", Roboto, sans-serif"
+      },
+      {
+        "count": 2,
+        "value": "Cinzel, \"Cormorant Garamond\", Georgia, serif"
+      }
+    ],
+    "max_widths": [
+      {
+        "count": 1,
+        "value": "680px"
+      }
+    ],
+    "radii": [
+      {
+        "count": 17,
+        "value": "50%"
+      },
+      {
+        "count": 1,
+        "value": "18px"
+      },
+      {
+        "count": 1,
+        "value": "12px"
+      },
+      {
+        "count": 1,
+        "value": "999px"
+      }
+    ],
+    "shadows": [
+      {
+        "count": 7,
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 2px"
+      },
+      {
+        "count": 1,
+        "value": "rgb(255, 255, 255) 0px 0px 0px 2px"
+      }
+    ],
+    "spacing": [
+      {
+        "count": 32,
+        "value": "2px"
+      },
+      {
+        "count": 8,
+        "value": "24px"
+      },
+      {
+        "count": 5,
+        "value": "8px"
+      },
+      {
+        "count": 4,
+        "value": "28px"
+      },
+      {
+        "count": 4,
+        "value": "12px"
+      },
+      {
+        "count": 3,
+        "value": "10px"
+      },
+      {
+        "count": 2,
+        "value": "40px"
+      },
+      {
+        "count": 2,
+        "value": "36px"
+      },
+      {
+        "count": 2,
+        "value": "18px"
+      },
+      {
+        "count": 2,
+        "value": "16px"
+      },
+      {
+        "count": 2,
+        "value": "3px"
+      },
+      {
+        "count": 2,
+        "value": "22px"
+      }
+    ],
+    "text_colors": [
+      {
+        "count": 11,
+        "value": "#ffffff"
+      },
+      {
+        "count": 2,
+        "value": "#ffffff8c"
+      },
+      {
+        "count": 1,
+        "value": "#00000000"
+      },
+      {
+        "count": 1,
+        "value": "#050b12"
+      }
+    ]
+  },
+  "forms": [],
+  "headings": [
+    {
+      "level": 1,
+      "text": "Create your profile"
+    }
+  ],
+  "health": {
+    "errors": [],
+    "failed_requests": []
+  },
+  "lang": "en",
+  "layouts": [
+    {
+      "blocks": [
+        {
+          "h": 94,
+          "pad": [
+            28,
+            40,
+            28,
+            40
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 1440,
+          "y": 0
+        }
+      ],
+      "page_h": 900,
+      "page_w": 1440,
+      "type": {
+        "body": 15,
+        "h1": 42,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 1440
+    },
+    {
+      "blocks": [
+        {
+          "h": 94,
+          "pad": [
+            28,
+            40,
+            28,
+            40
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 768,
+          "y": 0
+        }
+      ],
+      "page_h": 900,
+      "page_w": 768,
+      "type": {
+        "body": 15,
+        "h1": 31,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 768
+    },
+    {
+      "blocks": [
+        {
+          "h": 78,
+          "pad": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 390,
+          "y": 0
+        }
+      ],
+      "page_h": 900,
+      "page_w": 390,
+      "type": {
+        "body": 15,
+        "h1": 26,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 390
+    }
+  ],
+  "links": [],
+  "meta": {
+    "description": "Film Club — a Netflix-style home for streaming, with profiles, Continue Watching and automatic source picking.",
+    "icons": [
+      "http://127.0.0.1:53650/icon.svg"
+    ],
+    "og_image": "",
+    "og_title": "",
+    "theme_color": "#141414"
+  },
+  "outline": [
+    {
+      "box": {
+        "h": 94,
+        "w": 1440,
+        "x": 0,
+        "y": 0
+      },
+      "class": "gate-top",
+      "color": "#ffffff",
+      "depth": 4,
+      "display": "block",
+      "font": "14px 400",
+      "tag": "header"
+    },
+    {
+      "box": {
+        "h": 34,
+        "w": 34,
+        "x": 40,
+        "y": 29
+      },
+      "color": "#ffffff",
+      "depth": 6,
+      "font": "14px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 57,
+        "w": 632,
+        "x": 404,
+        "y": 130
+      },
+      "class": "editor-title",
+      "color": "#ffffff",
+      "depth": 5,
+      "font": "42px 600",
+      "tag": "h1",
+      "text": "Create your profile"
+    },
+    {
+      "box": {
+        "h": 45,
+        "w": 632,
+        "x": 404,
+        "y": 195
+      },
+      "class": "editor-sub",
+      "color": "#ffffff8c",
+      "depth": 5,
+      "font": "15px 400",
+      "tag": "p",
+      "text": "Profiles keep each person’s list, history and settings separate. They live only on this device."
+    },
+    {
+      "background": "#ffffff14",
+      "box": {
+        "h": 46,
+        "w": 426,
+        "x": 585,
+        "y": 289
+      },
+      "class": "input",
+      "color": "#ffffff",
+      "depth": 7,
+      "font": "16px 400",
+      "name": "",
+      "placeholder": "Name",
+      "tag": "input",
+      "type": "text"
+    },
+    {
+      "box": {
+        "h": 112,
+        "w": 426,
+        "x": 585,
+        "y": 353
+      },
+      "class": "avatar-picker",
+      "color": "#ffffff",
+      "depth": 7,
+      "font": "14px 400",
+      "role": "radiogroup",
+      "tag": "div",
+      "text": "😎 🙂 😺 🐼 👾 🦊 🐧 🎬"
+    },
+    {
+      "box": {
+        "h": 52,
+        "w": 52,
+        "x": 585,
+        "y": 353
+      },
+      "class": "avatar-choice",
+      "color": "#ffffff",
+      "depth": 8,
+      "font": "14px 400",
+      "role": "radio",
+      "tag": "button",
+      "text": "😎"
+    },
+    {
+      "box": {
+        "h": 52,
+        "w": 52,
+        "x": 645,
+        "y": 353
+      },
+      "class": "avatar-choice",
+      "color": "#ffffff",
+      "depth": 8,
+      "font": "14px 400",
+      "role": "radio",
+      "tag": "button",
+      "text": "🙂"
+    },
+    {
+      "box": {
+        "h": 52,
+        "w": 52,
+        "x": 705,
+        "y": 353
+      },
+      "class": "avatar-choice on",
+      "color": "#ffffff",
+      "depth": 8,
+      "font": "14px 400",
+      "role": "radio",
+      "tag": "button",
+      "text": "😺"
+    },
+    {
+      "box": {
+        "h": 52,
+        "w": 52,
+        "x": 765,
+        "y": 353
+      },
+      "class": "avatar-choice",
+      "color": "#ffffff",
+      "depth": 8,
+      "font": "14px 400",
+      "role": "radio",
+      "tag": "button",
+      "text": "🐼"
+    },
+    {
+      "box": {
+        "h": 52,
+        "w": 52,
+        "x": 825,
+        "y": 353
+      },
+      "class": "avatar-choice",
+      "color": "#ffffff",
+      "depth": 8,
+      "font": "14px 400",
+      "role": "radio",
+      "tag": "button",
+      "text": "👾"
+    },
+    {
+      "box": {
+        "h": 52,
+        "w": 52,
+        "x": 885,
+        "y": 353
+      },
+      "class": "avatar-choice",
+      "color": "#ffffff",
+      "depth": 8,
+      "font": "14px 400",
+      "role": "radio",
+      "tag": "button",
+      "text": "🦊"
+    },
+    {
+      "box": {
+        "h": 52,
+        "w": 52,
+        "x": 945,
+        "y": 353
+      },
+      "class": "avatar-choice",
+      "color": "#ffffff",
+      "depth": 8,
+      "font": "14px 400",
+      "role": "radio",
+      "tag": "button",
+      "text": "🐧"
+    },
+    {
+      "box": {
+        "h": 52,
+        "w": 52,
+        "x": 585,
+        "y": 413
+      },
+      "class": "avatar-choice",
+      "color": "#ffffff",
+      "depth": 8,
+      "font": "14px 400",
+      "role": "radio",
+      "tag": "button",
+      "text": "🎬"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 20,
+        "x": 589,
+        "y": 488
+      },
+      "color": "#ffffff",
+      "depth": 8,
+      "font": "13.3333px 400",
+      "name": "",
+      "placeholder": "",
+      "tag": "input",
+      "type": "checkbox"
+    },
+    {
+      "background": "#ffffff",
+      "box": {
+        "h": 44,
+        "w": 110,
+        "x": 404,
+        "y": 563
+      },
+      "class": "btn-white",
+      "color": "#050b12",
+      "depth": 6,
+      "font": "15px 600",
+      "tag": "button",
+      "text": "Continue"
+    }
+  ],
+  "own_browser": false,
+  "page": {
+    "h": 900,
+    "w": 1440
+  },
+  "sign_in_page": false,
+  "signed_in": false,
+  "signed_in_site": null,
+  "text": "Film Club Create your profile Profiles keep each person’s list, history and settings separate. They live only on this device. 😺 😎 🙂 😺 🐼 👾 🦊 🐧 🎬 Kids profile Only family and animated titles Continue",
+  "title": "Film Club",
+  "unreadable_stylesheets": 0,
+  "url": "http://127.0.0.1:53650/",
+  "viewport": {
+    "h": 900,
+    "w": 1440
+  }
+}
