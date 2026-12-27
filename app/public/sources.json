@@ -1,0 +1,7633 @@
+{
+ "source": "https://fmhy.net/video",
+ "updatedAt": "2026-12-27T06:22:11.401Z",
+ "sections": {
+  "Stream Aggregators": 93,
+  "P-Stream Forks": 6,
+  "Dedicated-Server": 31,
+  "Multi-Server": 37,
+  "Anime Streaming": 78,
+  "Cartoon Streaming": 9,
+  "Drama Streaming": 16
+ },
+ "sites": [
+  {
+   "id": "atlantic",
+   "name": "Atlantic",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://atlantic.st/",
+     "host": "atlantic.st"
+    }
+   ]
+  },
+  {
+   "id": "fprime",
+   "name": "fprime",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://fprime.at/",
+     "host": "fprime.at"
+    }
+   ]
+  },
+  {
+   "id": "shuttletv",
+   "name": "ShuttleTV",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://shuttletv.pk/",
+     "host": "shuttletv.pk"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://shuttletv.me/",
+     "host": "shuttletv.me"
+    }
+   ]
+  },
+  {
+   "id": "sweetfox",
+   "name": "SweetFox",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://sweetfox.st/",
+     "host": "sweetfox.st"
+    }
+   ]
+  },
+  {
+   "id": "111flix",
+   "name": "111flix",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://111flix.net/",
+     "host": "111flix.net"
+    }
+   ]
+  },
+  {
+   "id": "flystream",
+   "name": "FlyStream",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://flystream.net/",
+     "host": "flystream.net"
+    }
+   ]
+  },
+  {
+   "id": "cinelite",
+   "name": "CineLite",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cinelite.st/",
+     "host": "cinelite.st"
+    }
+   ]
+  },
+  {
+   "id": "vivarium",
+   "name": "Vivarium",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://vivarium.st/",
+     "host": "vivarium.st"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://vivarium.cx/",
+     "host": "vivarium.cx"
+    }
+   ]
+  },
+  {
+   "id": "sinya",
+   "name": "Sinya",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://sinya.st/",
+     "host": "sinya.st"
+    }
+   ]
+  },
+  {
+   "id": "arrowtv",
+   "name": "ArrowTV",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://arrowtv.net/",
+     "host": "arrowtv.net"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://arrowtv.st/",
+     "host": "arrowtv.st"
+    }
+   ]
+  },
+  {
+   "id": "cinezo",
+   "name": "Cinezo",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.cinezo.st/",
+     "host": "cinezo.st"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://www.flikhub.net/",
+     "host": "flikhub.net"
+    }
+   ]
+  },
+  {
+   "id": "cinejoy",
+   "name": "Cinejoy",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cinejoy.pk/",
+     "host": "cinejoy.pk"
+    }
+   ]
+  },
+  {
+   "id": "movy",
+   "name": "Movy",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "http://movy.sc/",
+     "host": "movy.sc"
+    }
+   ]
+  },
+  {
+   "id": "racz",
+   "name": "Racz",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "http://www.racz.to",
+     "host": "racz.to"
+    }
+   ]
+  },
+  {
+   "id": "vumeto",
+   "name": "Vumeto",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://vumeto.live/",
+     "host": "vumeto.live"
+    }
+   ]
+  },
+  {
+   "id": "7movies",
+   "name": "7Movies",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://7movies.mn/",
+     "host": "7movies.mn"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://7shows.st/",
+     "host": "7shows.st"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://7movies.la/",
+     "host": "7movies.la"
+    }
+   ]
+  },
+  {
+   "id": "catflix",
+   "name": "Catflix",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://catflix.mov/",
+     "host": "catflix.mov"
+    }
+   ]
+  },
+  {
+   "id": "dulo",
+   "name": "dulo",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://dulo.foo/",
+     "host": "dulo.foo"
+    }
+   ]
+  },
+  {
+   "id": "popcornmovies",
+   "name": "PopcornMovies",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://popcornmovies.st/",
+     "host": "popcornmovies.st"
+    }
+   ]
+  },
+  {
+   "id": "bingebox",
+   "name": "BingeBox",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://bingebox.st/",
+     "host": "bingebox.st"
+    }
+   ]
+  },
+  {
+   "id": "sleepy",
+   "name": "Sleepy",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Pop up + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://sleepy.lat/",
+     "host": "sleepy.lat"
+    }
+   ]
+  },
+  {
+   "id": "meowtv",
+   "name": "MeowTV",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://meowtv.ru/",
+     "host": "meowtv.ru"
+    }
+   ]
+  },
+  {
+   "id": "flickystream",
+   "name": "FlickyStream",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://flickystream.mov/",
+     "host": "flickystream.mov"
+    }
+   ]
+  },
+  {
+   "id": "flixer",
+   "name": "Flixer",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://flixer.gd",
+     "host": "flixer.gd"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://flixer.su",
+     "host": "flixer.su"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://flixer.cx",
+     "host": "flixer.cx"
+    }
+   ]
+  },
+  {
+   "id": "hexa",
+   "name": "Hexa",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://hexa.su/",
+     "host": "hexa.su"
+    }
+   ]
+  },
+  {
+   "id": "nexa",
+   "name": "Nexa",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://nexa.mov/",
+     "host": "nexa.mov"
+    }
+   ]
+  },
+  {
+   "id": "ghostflix",
+   "name": "Ghostflix",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle",
+     "Status, 2"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://ghostflix.st/",
+     "host": "ghostflix.st"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://redflix.ac/",
+     "host": "redflix.ac"
+    }
+   ]
+  },
+  {
+   "id": "wolftv",
+   "name": "wolftv",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle",
+     "Status, 2"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://wolftv.st/",
+     "host": "wolftv.st"
+    }
+   ]
+  },
+  {
+   "id": "spacedom",
+   "name": "Spacedom",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://spacedom.live/",
+     "host": "spacedom.live"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://grand.spacedom.vip/",
+     "host": "grand.spacedom.vip"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://spacedom.vip/",
+     "host": "spacedom.vip"
+    }
+   ]
+  },
+  {
+   "id": "bingebang",
+   "name": "BingeBang",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://bingebang.sx/",
+     "host": "bingebang.sx"
+    }
+   ]
+  },
+  {
+   "id": "chillflix",
+   "name": "Chillflix",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://chillflix.lol/",
+     "host": "chillflix.lol"
+    }
+   ]
+  },
+  {
+   "id": "toflix",
+   "name": "Toflix",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://toflix.co/",
+     "host": "toflix.co"
+    }
+   ]
+  },
+  {
+   "id": "vuflix",
+   "name": "Vuflix",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://vuflix.co/",
+     "host": "vuflix.co"
+    }
+   ]
+  },
+  {
+   "id": "way2movies",
+   "name": "Way2Movies",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://way2movies.vip/",
+     "host": "way2movies.vip"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://old.way2movies.vip",
+     "host": "old.way2movies.vip"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://beta.way2movies.live/",
+     "host": "beta.way2movies.live"
+    },
+    {
+     "label": "Server 4",
+     "url": "https://way2movies.live/",
+     "host": "way2movies.live"
+    }
+   ]
+  },
+  {
+   "id": "daoban",
+   "name": "Daoban",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://daoban.lol/",
+     "host": "daoban.lol"
+    }
+   ]
+  },
+  {
+   "id": "moanatv",
+   "name": "moanatv",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://moanatv.live/",
+     "host": "moanatv.live"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://moanatv.lfmx.app/beta",
+     "host": "moanatv.lfmx.app"
+    }
+   ]
+  },
+  {
+   "id": "thugtv",
+   "name": "ThugTV",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://thugtv.cc",
+     "host": "thugtv.cc"
+    }
+   ]
+  },
+  {
+   "id": "imovies",
+   "name": "iMovies",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://imovies.st",
+     "host": "imovies.st"
+    }
+   ]
+  },
+  {
+   "id": "cuebox",
+   "name": "Cuebox",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cuebox.tv/",
+     "host": "cuebox.tv"
+    }
+   ]
+  },
+  {
+   "id": "reelix",
+   "name": "Reelix",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://reelix.ac/",
+     "host": "reelix.ac"
+    }
+   ]
+  },
+  {
+   "id": "rive",
+   "name": "Rive",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.rivestream.app/",
+     "host": "rivestream.app"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://rivestream.st/",
+     "host": "rivestream.st"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://rivestream.pro/",
+     "host": "rivestream.pro"
+    },
+    {
+     "label": "Server 4",
+     "url": "https://rivestream.cz/",
+     "host": "rivestream.cz"
+    }
+   ]
+  },
+  {
+   "id": "corsflix",
+   "name": "CorsFlix",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://watch.corsflix.net",
+     "host": "watch.corsflix.net"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://watch.corsflix.dpdns.org",
+     "host": "watch.corsflix.dpdns.org"
+    }
+   ]
+  },
+  {
+   "id": "rivo",
+   "name": "RIVO",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://rivo.st/",
+     "host": "rivo.st"
+    }
+   ]
+  },
+  {
+   "id": "watched",
+   "name": "watched",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://watched.cx/",
+     "host": "watched.cx"
+    }
+   ]
+  },
+  {
+   "id": "moonflix",
+   "name": "Moonflix",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://moonflix.website/",
+     "host": "moonflix.website"
+    }
+   ]
+  },
+  {
+   "id": "reeflix",
+   "name": "Reeflix",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://reeflix.st/",
+     "host": "reeflix.st"
+    }
+   ]
+  },
+  {
+   "id": "lightflix",
+   "name": "Lightflix",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://lightflix.app/",
+     "host": "lightflix.app"
+    }
+   ]
+  },
+  {
+   "id": "afterdusk",
+   "name": "Afterdusk",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://afterdusk.app/",
+     "host": "afterdusk.app"
+    }
+   ]
+  },
+  {
+   "id": "nuuh",
+   "name": "NUUH",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://nuuh.lat/",
+     "host": "nuuh.lat"
+    }
+   ]
+  },
+  {
+   "id": "bingr",
+   "name": "Bingr",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4k",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://bingr.st/home",
+     "host": "bingr.st"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://bingr.ac/home",
+     "host": "bingr.ac"
+    }
+   ]
+  },
+  {
+   "id": "snugtv",
+   "name": "SnugTV",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4k",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://snugtv.one/",
+     "host": "snugtv.one"
+    }
+   ]
+  },
+  {
+   "id": "cinemaos",
+   "name": "CinemaOS",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cinemaos.live/",
+     "host": "cinemaos.live"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://cinemaos.tech/",
+     "host": "cinemaos.tech"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://cinemaos.me",
+     "host": "cinemaos.me"
+    },
+    {
+     "label": "Server 4",
+     "url": "https://cinemaos.in",
+     "host": "cinemaos.in"
+    }
+   ]
+  },
+  {
+   "id": "m-zone",
+   "name": "M-Zone",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "External Subs",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://m-zone.cc/",
+     "host": "m-zone.cc"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://m-zone.org/",
+     "host": "m-zone.org"
+    }
+   ]
+  },
+  {
+   "id": "4movie",
+   "name": "4Movie",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "Ad-Toggle",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://4movie.in/",
+     "host": "4movie.in"
+    }
+   ]
+  },
+  {
+   "id": "movie-night",
+   "name": "Movie Night",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://movienig.ht/",
+     "host": "movienig.ht"
+    }
+   ]
+  },
+  {
+   "id": "reelby",
+   "name": "Reelby",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://reelby.st/",
+     "host": "reelby.st"
+    }
+   ]
+  },
+  {
+   "id": "koddo",
+   "name": "Koddo",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://koddo.to/",
+     "host": "koddo.to"
+    }
+   ]
+  },
+  {
+   "id": "moviebite",
+   "name": "MovieBite",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://moviebite.org/",
+     "host": "moviebite.org"
+    }
+   ]
+  },
+  {
+   "id": "svstream",
+   "name": "SvStream",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://svstream.cc/",
+     "host": "svstream.cc"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://nomorflix.cc/",
+     "host": "nomorflix.cc"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://diostream.cc/",
+     "host": "diostream.cc"
+    }
+   ]
+  },
+  {
+   "id": "taroflix",
+   "name": "TaroFlix",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://taroflix.net/",
+     "host": "taroflix.net"
+    }
+   ]
+  },
+  {
+   "id": "cinetaro",
+   "name": "Cinetaro",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cinetaro.mov/",
+     "host": "cinetaro.mov"
+    }
+   ]
+  },
+  {
+   "id": "chillnight",
+   "name": "Chillnight",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://chillnight.cc/",
+     "host": "chillnight.cc"
+    }
+   ]
+  },
+  {
+   "id": "shrooms",
+   "name": "Shrooms",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://shrooms.llc/",
+     "host": "shrooms.llc"
+    }
+   ]
+  },
+  {
+   "id": "zxcstream",
+   "name": "ZXCSTREAM",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://zxcstream.com/",
+     "host": "zxcstream.com"
+    }
+   ]
+  },
+  {
+   "id": "greybox",
+   "name": "GreyBox",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.greyboxtv.stream",
+     "host": "greyboxtv.stream"
+    }
+   ]
+  },
+  {
+   "id": "streamlyfun",
+   "name": "StreamlyFun",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://streamlyfun.nl/",
+     "host": "streamlyfun.nl"
+    }
+   ]
+  },
+  {
+   "id": "bowd",
+   "name": "Bowd",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "Pop up + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://bowdtv.com/",
+     "host": "bowdtv.com"
+    }
+   ]
+  },
+  {
+   "id": "stellar",
+   "name": "Stellar",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://stellar.rip/",
+     "host": "stellar.rip"
+    }
+   ]
+  },
+  {
+   "id": "kaizoku",
+   "name": "Kaizoku",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kaizoku.site/",
+     "host": "kaizoku.site"
+    }
+   ]
+  },
+  {
+   "id": "vaultplayer",
+   "name": "VaultPlayer",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://vaultplayer.co.uk/",
+     "host": "vaultplayer.co.uk"
+    }
+   ]
+  },
+  {
+   "id": "vidplay",
+   "name": "VidPlay",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "External Subs",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://vidplay.to/",
+     "host": "vidplay.to"
+    }
+   ]
+  },
+  {
+   "id": "nontonflix",
+   "name": "NontonFlix",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "External Subs",
+     "Pop up + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://nontonflix.com/",
+     "host": "nontonflix.com"
+    }
+   ]
+  },
+  {
+   "id": "hivex",
+   "name": "HiveX",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://hivex.stream/",
+     "host": "hivex.stream"
+    }
+   ]
+  },
+  {
+   "id": "willow",
+   "name": "Willow",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "4K Guide"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://willowmovies.com/",
+     "host": "willowmovies.com"
+    }
+   ]
+  },
+  {
+   "id": "nxsha",
+   "name": "Nxsha",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://web.nxsha.app/",
+     "host": "web.nxsha.app"
+    }
+   ]
+  },
+  {
+   "id": "cineruv",
+   "name": "cineruv",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "External Subs",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cineruv.website/",
+     "host": "cineruv.website"
+    }
+   ]
+  },
+  {
+   "id": "cinebros",
+   "name": "CineBros",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "External Subs",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cinebros.net/",
+     "host": "cinebros.net"
+    }
+   ]
+  },
+  {
+   "id": "flixheaven",
+   "name": "FlixHeaven",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://flixheaven.com/",
+     "host": "flixheaven.com"
+    }
+   ]
+  },
+  {
+   "id": "cyneva",
+   "name": "Cyneva",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Pop up + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cyneva.space/",
+     "host": "cyneva.space"
+    }
+   ]
+  },
+  {
+   "id": "donkey",
+   "name": "Donkey",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.donkey.to/",
+     "host": "donkey.to"
+    }
+   ]
+  },
+  {
+   "id": "framextv",
+   "name": "frameXTV",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://framextv.app/",
+     "host": "framextv.app"
+    }
+   ]
+  },
+  {
+   "id": "mapple",
+   "name": "Mapple",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://mapple.fun/",
+     "host": "mapple.fun"
+    }
+   ]
+  },
+  {
+   "id": "3eyedraven",
+   "name": "3eyedraven",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://3eyedraven.watch/",
+     "host": "3eyedraven.watch"
+    }
+   ]
+  },
+  {
+   "id": "movienerds",
+   "name": "MovieNerds",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://movienerds.site/",
+     "host": "movienerds.site"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://vidflix.live/",
+     "host": "vidflix.live"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://movieplex.online/",
+     "host": "movieplex.online"
+    }
+   ]
+  },
+  {
+   "id": "smashystream",
+   "name": "Smashystream",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://smashystream.xyz/",
+     "host": "smashystream.xyz"
+    }
+   ]
+  },
+  {
+   "id": "nova",
+   "name": "NOVA",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://novahd.cc/",
+     "host": "novahd.cc"
+    }
+   ]
+  },
+  {
+   "id": "zoryva-x",
+   "name": "Zoryva X",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://zoryva.me/",
+     "host": "zoryva.me"
+    }
+   ]
+  },
+  {
+   "id": "netplay",
+   "name": "NetPlay",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://netplayz.icu/",
+     "host": "netplayz.icu"
+    }
+   ]
+  },
+  {
+   "id": "cinelove",
+   "name": "Cinelove",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cinelove.top/",
+     "host": "cinelove.top"
+    }
+   ]
+  },
+  {
+   "id": "kofi",
+   "name": "Kofi",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "720p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "720p"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kofi.mov/",
+     "host": "kofi.mov"
+    }
+   ]
+  },
+  {
+   "id": "movi47",
+   "name": "Movi47",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://movi47.site/",
+     "host": "movi47.site"
+    }
+   ]
+  },
+  {
+   "id": "screenscape",
+   "name": "Screenscape",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://screenscape.me/",
+     "host": "screenscape.me"
+    }
+   ]
+  },
+  {
+   "id": "youplex",
+   "name": "Youplex",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://youplex.site/",
+     "host": "youplex.site"
+    }
+   ]
+  },
+  {
+   "id": "basement",
+   "name": "Basement",
+   "section": "pstream",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://basementx.pro/",
+     "host": "basementx.pro"
+    }
+   ]
+  },
+  {
+   "id": "aether",
+   "name": "Aether",
+   "section": "pstream",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://aether.st/",
+     "host": "aether.st"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://aether.cx/",
+     "host": "aether.cx"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://aether.ist/",
+     "host": "aether.ist"
+    }
+   ]
+  },
+  {
+   "id": "kstream",
+   "name": "kstream",
+   "section": "pstream",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kdesa.stream/",
+     "host": "kdesa.stream"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://kdesa.app/",
+     "host": "kdesa.app"
+    }
+   ]
+  },
+  {
+   "id": "cinefork",
+   "name": "Cinefork",
+   "section": "pstream",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "External Subs",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cinefork.net/",
+     "host": "cinefork.net"
+    }
+   ]
+  },
+  {
+   "id": "fmfau",
+   "name": "FMFAU",
+   "section": "pstream",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "External Subs",
+     "Dual Audio",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://fmfau.com/",
+     "host": "fmfau.com"
+    }
+   ]
+  },
+  {
+   "id": "streamwatch",
+   "name": "StreamWatch",
+   "section": "pstream",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://streamwatch.online/",
+     "host": "streamwatch.online"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://pstream.site/",
+     "host": "pstream.site"
+    }
+   ]
+  },
+  {
+   "id": "cno",
+   "name": "Cno",
+   "section": "dedicated",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Pop up + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cno.to/",
+     "host": "cno.to"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://beta.cno.to/",
+     "host": "beta.cno.to"
+    }
+   ]
+  },
+  {
+   "id": "flicx",
+   "name": "Flicx",
+   "section": "dedicated",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Pop up + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://fli.cx/",
+     "host": "fli.cx"
+    }
+   ]
+  },
+  {
+   "id": "bikiniflix",
+   "name": "Bikiniflix",
+   "section": "dedicated",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://bikiniflix.xyz/",
+     "host": "bikiniflix.xyz"
+    }
+   ]
+  },
+  {
+   "id": "nepu",
+   "name": "NEPU",
+   "section": "dedicated",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://nepu.io/",
+     "host": "nepu.io"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://nepu.is/",
+     "host": "nepu.is"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://nepu.app/",
+     "host": "nepu.app"
+    }
+   ]
+  },
+  {
+   "id": "ee3",
+   "name": "EE3",
+   "section": "dedicated",
+   "star": 1,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": true,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Pop up + Redirect Free",
+     "Invite Codes: `mpgh` or `1hack`",
+     "Requires Sign-Up"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://ee3.me/",
+     "host": "ee3.me"
+    }
+   ]
+  },
+  {
+   "id": "rips",
+   "name": "RIPS",
+   "section": "dedicated",
+   "star": 1,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": true,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Pop up + Redirect Free",
+     "Invite Codes: `mpgh` or `1hack`",
+     "Requires Sign-Up"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://rips.cc/",
+     "host": "rips.cc"
+    }
+   ]
+  },
+  {
+   "id": "tungtube",
+   "name": "TungTube",
+   "section": "dedicated",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": []
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://media.tung.download/",
+     "host": "media.tung.download"
+    }
+   ]
+  },
+  {
+   "id": "kinora",
+   "name": "Kinora",
+   "section": "dedicated",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": []
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kinora.lol/",
+     "host": "kinora.lol"
+    }
+   ]
+  },
+  {
+   "id": "le-movie",
+   "name": "LE MOVIE",
+   "section": "dedicated",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://lemovie.site/",
+     "host": "lemovie.site"
+    }
+   ]
+  },
+  {
+   "id": "pressplay",
+   "name": "PressPlay",
+   "section": "dedicated",
+   "star": 1,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://pressplayz.top/",
+     "host": "pressplayz.top"
+    }
+   ]
+  },
+  {
+   "id": "arc018",
+   "name": "arc018",
+   "section": "dedicated",
+   "star": 1,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://arc018.stream/",
+     "host": "arc018.stream"
+    }
+   ]
+  },
+  {
+   "id": "streamingunity",
+   "name": "StreamingUnity",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "720p",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "720p",
+     "Dual Audio",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://streamingunity.day/",
+     "host": "streamingunity.day"
+    }
+   ]
+  },
+  {
+   "id": "showbox",
+   "name": "ShowBox",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Popup + Redirect Free",
+     "Use Throwaway Gmail"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.showbox.media/",
+     "host": "showbox.media"
+    }
+   ]
+  },
+  {
+   "id": "azmovies",
+   "name": "AZMovies",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://azmovies.to/",
+     "host": "azmovies.to"
+    }
+   ]
+  },
+  {
+   "id": "flixtrz",
+   "name": "Flixtrz",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "720p",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "720p",
+     "Dual Audio",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://flixtrz.com/",
+     "host": "flixtrz.com"
+    }
+   ]
+  },
+  {
+   "id": "ridomovies",
+   "name": "RidoMovies",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "External Subs"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://ridomovie.to/",
+     "host": "ridomovie.to"
+    }
+   ]
+  },
+  {
+   "id": "filmo",
+   "name": "Filmo",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "720p",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "720p",
+     "Dual Audio",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://filmo.to/",
+     "host": "filmo.to"
+    }
+   ]
+  },
+  {
+   "id": "play4u",
+   "name": "Play4u",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Dual Audio",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://play4u.org/",
+     "host": "play4u.org"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://hdplay4u.net/",
+     "host": "hdplay4u.net"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://vegaplay.im/",
+     "host": "vegaplay.im"
+    }
+   ]
+  },
+  {
+   "id": "onionplay",
+   "name": "OnionPlay",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Switch to Dedicated First Player"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://onionplay.media/",
+     "host": "onionplay.media"
+    }
+   ]
+  },
+  {
+   "id": "m4uhd",
+   "name": "M4uHD",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://m4uhd.vip",
+     "host": "m4uhd.vip"
+    }
+   ]
+  },
+  {
+   "id": "fsharetv",
+   "name": "FshareTV",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://fsharetv.co/",
+     "host": "fsharetv.co"
+    }
+   ]
+  },
+  {
+   "id": "levidia",
+   "name": "Levidia",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "720p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "720p"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.levidia.ch/",
+     "host": "levidia.ch"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://supernova.to/",
+     "host": "supernova.to"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://ww1.goojara.to/",
+     "host": "ww1.goojara.to"
+    }
+   ]
+  },
+  {
+   "id": "subsl",
+   "name": "SubSL",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://subsl.top/",
+     "host": "subsl.top"
+    }
+   ]
+  },
+  {
+   "id": "primewire",
+   "name": "PrimeWire",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Mostly 3rd Party Hosts"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.primewire.mov/",
+     "host": "primewire.mov"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://primewire.zip/",
+     "host": "primewire.zip"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://primewire.pw/",
+     "host": "primewire.pw"
+    }
+   ]
+  },
+  {
+   "id": "yesmovie",
+   "name": "YesMovie",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "720p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "720p"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://ww1.yesmovies.ag/",
+     "host": "ww1.yesmovies.ag"
+    }
+   ]
+  },
+  {
+   "id": "hollymoviehd",
+   "name": "HollyMovieHD",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://hollymoviehd.cc/",
+     "host": "hollymoviehd.cc"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://yeshd.net/",
+     "host": "yeshd.net"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://novamovie.net/",
+     "host": "novamovie.net"
+    },
+    {
+     "label": "Server 4",
+     "url": "https://nmovies.cc/",
+     "host": "nmovies.cc"
+    }
+   ]
+  },
+  {
+   "id": "downloads-anymovies",
+   "name": "Downloads-Anymovies",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.downloads-anymovies.co/",
+     "host": "downloads-anymovies.co"
+    }
+   ]
+  },
+  {
+   "id": "moviebox",
+   "name": "MovieBox",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "1080p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "1080p",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://movieboxonline.net",
+     "host": "movieboxonline.net"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://officialmoviebox.com/",
+     "host": "officialmoviebox.com"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://123moviesfree.club/",
+     "host": "123moviesfree.club"
+    },
+    {
+     "label": "Server 4",
+     "url": "https://netnaija.film",
+     "host": "netnaija.film"
+    },
+    {
+     "label": "Server 5",
+     "url": "https://m2box.org/",
+     "host": "m2box.org"
+    }
+   ]
+  },
+  {
+   "id": "lookmovie",
+   "name": "LookMovie",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "480p",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "480p",
+     "External Subs",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://lookmovie2.to/",
+     "host": "lookmovie2.to"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://lookmovie2.la/",
+     "host": "lookmovie2.la"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://lookmovie0.to/",
+     "host": "lookmovie0.to"
+    },
+    {
+     "label": "Server 4",
+     "url": "https://lookmovie4.to/",
+     "host": "lookmovie4.to"
+    },
+    {
+     "label": "Server 5",
+     "url": "https://lookmovie5.to/",
+     "host": "lookmovie5.to"
+    },
+    {
+     "label": "Server 6",
+     "url": "https://lookmovie6.to/",
+     "host": "lookmovie6.to"
+    }
+   ]
+  },
+  {
+   "id": "cinemacity",
+   "name": "CinemaCity",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "480p",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": true,
+    "sources": null,
+    "tags": [
+     "480p",
+     "Dual Audio",
+     "Popup + Redirect Free",
+     "Signup Required"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cinemacity.cc/",
+     "host": "cinemacity.cc"
+    }
+   ]
+  },
+  {
+   "id": "fusion-movies",
+   "name": "Fusion Movies",
+   "section": "dedicated",
+   "star": 0,
+   "features": {
+    "quality": "480p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "480p"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www4.fusionmovies.to/",
+     "host": "www4.fusionmovies.to"
+    }
+   ]
+  },
+  {
+   "id": "1waves",
+   "name": "1Waves",
+   "section": "multi",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 8,
+    "tags": [
+     "8 Sources",
+     "Popup + Redirect Free",
+     "4K Note"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "http://1waves.gd/",
+     "host": "1waves.gd"
+    }
+   ]
+  },
+  {
+   "id": "1flow",
+   "name": "1Flow",
+   "section": "multi",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 8,
+    "tags": [
+     "8 Sources",
+     "Popup + Redirect Free",
+     "4K Note"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "http://1flow.st",
+     "host": "1flow.st"
+    }
+   ]
+  },
+  {
+   "id": "1tube",
+   "name": "1Tube",
+   "section": "multi",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 8,
+    "tags": [
+     "8 Sources",
+     "Popup + Redirect Free",
+     "4K Note"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.1tube.org/",
+     "host": "1tube.org"
+    }
+   ]
+  },
+  {
+   "id": "anicine",
+   "name": "AniCine",
+   "section": "multi",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 11,
+    "tags": [
+     "11 Sources",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anicine.live/",
+     "host": "anicine.live"
+    }
+   ]
+  },
+  {
+   "id": "primeshows",
+   "name": "Primeshows",
+   "section": "multi",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": 9,
+    "tags": [
+     "9 Sources",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.primeshows.org/",
+     "host": "primeshows.org"
+    }
+   ]
+  },
+  {
+   "id": "netshows",
+   "name": "NetShows",
+   "section": "multi",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": 9,
+    "tags": [
+     "9 Sources",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://netshows.xyz/",
+     "host": "netshows.xyz"
+    }
+   ]
+  },
+  {
+   "id": "youshows",
+   "name": "YouShows",
+   "section": "multi",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": 9,
+    "tags": [
+     "9 Sources",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://youshows.org/",
+     "host": "youshows.org"
+    }
+   ]
+  },
+  {
+   "id": "zetmoon",
+   "name": "ZetMoon",
+   "section": "multi",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 39,
+    "tags": [
+     "39 Sources",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://zetmoon.live/",
+     "host": "zetmoon.live"
+    }
+   ]
+  },
+  {
+   "id": "fireflix",
+   "name": "Fireflix",
+   "section": "multi",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 7,
+    "tags": [
+     "7 Sources"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://fireflix4.pages.dev/",
+     "host": "fireflix4.pages.dev"
+    }
+   ]
+  },
+  {
+   "id": "aurorascreen",
+   "name": "AuroraScreen",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 4,
+    "tags": [
+     "4 Sources"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.aurorascreen.mov/",
+     "host": "aurorascreen.mov"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://www.aurorascreen.org/",
+     "host": "aurorascreen.org"
+    }
+   ]
+  },
+  {
+   "id": "vidbox",
+   "name": "Vidbox",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 46,
+    "tags": [
+     "46 Sources",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://vidbox.wtf/",
+     "host": "vidbox.wtf"
+    }
+   ]
+  },
+  {
+   "id": "candlestream",
+   "name": "CandleStream",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 21,
+    "tags": [
+     "21 Sources",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://candlestream.xyz/#home",
+     "host": "candlestream.xyz"
+    }
+   ]
+  },
+  {
+   "id": "hydrahd",
+   "name": "HydraHD",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 13,
+    "tags": [
+     "13 Sources"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://hydrahd.app/",
+     "host": "hydrahd.app"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://hydrahd.com/",
+     "host": "hydrahd.com"
+    }
+   ]
+  },
+  {
+   "id": "hdtoday",
+   "name": "HDToday",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 38,
+    "tags": [
+     "38 Sources",
+     "Pop up + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://hdtoday.com.tr/",
+     "host": "hdtoday.com.tr"
+    }
+   ]
+  },
+  {
+   "id": "cineshine",
+   "name": "Cineshine",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 38,
+    "tags": [
+     "38 Sources",
+     "Pop up + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cineshine.org/",
+     "host": "cineshine.org"
+    }
+   ]
+  },
+  {
+   "id": "heartive",
+   "name": "Heartive",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": 12,
+    "tags": [
+     "12 Sources",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://heartive.watch/",
+     "host": "heartive.watch"
+    }
+   ]
+  },
+  {
+   "id": "vylatube",
+   "name": "VylaTube",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 66,
+    "tags": [
+     "66 Sources",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://yt.vyla.cc/",
+     "host": "yt.vyla.cc"
+    }
+   ]
+  },
+  {
+   "id": "cinewave",
+   "name": "CineWave",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 22,
+    "tags": [
+     "22 Sources"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://watch.cinewave.qzz.io/",
+     "host": "watch.cinewave.qzz.io"
+    }
+   ]
+  },
+  {
+   "id": "aloso",
+   "name": "Aloso",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 46,
+    "tags": [
+     "46 Sources",
+     "Pop up + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://aloso.vercel.app/",
+     "host": "aloso.vercel.app"
+    }
+   ]
+  },
+  {
+   "id": "comvie",
+   "name": "Comvie",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 39,
+    "tags": [
+     "39 Sources",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://comvie.lol/",
+     "host": "comvie.lol"
+    }
+   ]
+  },
+  {
+   "id": "youflex",
+   "name": "Youflex",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 30,
+    "tags": [
+     "30 Sources",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://youflex.top/",
+     "host": "youflex.top"
+    }
+   ]
+  },
+  {
+   "id": "flyflix",
+   "name": "Flyflix",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 23,
+    "tags": [
+     "23 Sources",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://flyflix.app/",
+     "host": "flyflix.app"
+    }
+   ]
+  },
+  {
+   "id": "watchseries",
+   "name": "WatchSeries",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": 8,
+    "tags": [
+     "8 Sources",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://watchseries.bar/",
+     "host": "watchseries.bar"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://watchseries.show/",
+     "host": "watchseries.show"
+    }
+   ]
+  },
+  {
+   "id": "flixvo",
+   "name": "Flixvo",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 30,
+    "tags": [
+     "30 Sources",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://flixvo.pro/",
+     "host": "flixvo.pro"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://flixvo.fun/",
+     "host": "flixvo.fun"
+    }
+   ]
+  },
+  {
+   "id": "bingeflix",
+   "name": "Bingeflix",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 11,
+    "tags": [
+     "11 Sources"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://bingeflix.tv/",
+     "host": "bingeflix.tv"
+    }
+   ]
+  },
+  {
+   "id": "streamex",
+   "name": "StreameX",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 15,
+    "tags": [
+     "15 Sources",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://streamex.hn/",
+     "host": "streamex.hn"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://streamex.ws/",
+     "host": "streamex.ws"
+    }
+   ]
+  },
+  {
+   "id": "cinenest",
+   "name": "CineNest",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 32,
+    "tags": [
+     "32 Sources",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cine-nest-nine.vercel.app/",
+     "host": "cine-nest-nine.vercel.app"
+    }
+   ]
+  },
+  {
+   "id": "cinebytv",
+   "name": "CinebyTV",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 16,
+    "tags": [
+     "16 Sources"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://cinebytv.com",
+     "host": "cinebytv.com"
+    }
+   ]
+  },
+  {
+   "id": "milkbox",
+   "name": "MilkBox",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 40,
+    "tags": [
+     "40 Sources",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://milkbox.fyi/",
+     "host": "milkbox.fyi"
+    }
+   ]
+  },
+  {
+   "id": "fishystream",
+   "name": "FishyStream",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 24,
+    "tags": [
+     "24 Sources",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://fishystream-app.pages.dev/",
+     "host": "fishystream-app.pages.dev"
+    }
+   ]
+  },
+  {
+   "id": "duafile",
+   "name": "DuaFile",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 57,
+    "tags": [
+     "57 Sources"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://download.duafile.com/",
+     "host": "download.duafile.com"
+    }
+   ]
+  },
+  {
+   "id": "meowly",
+   "name": "Meowly",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 12,
+    "tags": [
+     "12 Sources"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://meowly.qzz.io/",
+     "host": "meowly.qzz.io"
+    }
+   ]
+  },
+  {
+   "id": "tvids",
+   "name": "TVids",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 11,
+    "tags": [
+     "11 Sources"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.tvids.to/",
+     "host": "tvids.to"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://www.tvids.net/",
+     "host": "tvids.net"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://watch-tvseries.net/",
+     "host": "watch-tvseries.net"
+    },
+    {
+     "label": "Server 4",
+     "url": "https://tvids.me/",
+     "host": "tvids.me"
+    }
+   ]
+  },
+  {
+   "id": "movies-to-watch",
+   "name": "Movies To Watch",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": 25,
+    "tags": [
+     "25 Sources",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.moviestowatch.top/",
+     "host": "moviestowatch.top"
+    }
+   ]
+  },
+  {
+   "id": "phland",
+   "name": "Phland",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 38,
+    "tags": [
+     "38 Sources"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://phland.org/",
+     "host": "phland.org"
+    }
+   ]
+  },
+  {
+   "id": "ev01",
+   "name": "Ev01",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 54,
+    "tags": [
+     "54 Sources"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://ev01.ws/",
+     "host": "ev01.ws"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://bingebox24.org/",
+     "host": "bingebox24.org"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://cine2am.org/",
+     "host": "cine2am.org"
+    },
+    {
+     "label": "Server 4",
+     "url": "https://take2tv.org/",
+     "host": "take2tv.org"
+    }
+   ]
+  },
+  {
+   "id": "flixfusion",
+   "name": "FlixFusion",
+   "section": "multi",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 40,
+    "tags": [
+     "40 Sources"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://flixfusion.cyou/",
+     "host": "flixfusion.cyou"
+    }
+   ]
+  },
+  {
+   "id": "everythingmoe",
+   "name": "EverythingMoe",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Anime Site Index"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://everythingmoe.com/",
+     "host": "everythingmoe.com"
+    }
+   ]
+  },
+  {
+   "id": "wotaku",
+   "name": "Wotaku",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Anime Site Index"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://wotaku.wiki/websites",
+     "host": "wotaku.wiki"
+    }
+   ]
+  },
+  {
+   "id": "the-index",
+   "name": "The Index",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Anime Site Index",
+     "Wiki"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://theindex.moe/library/anime",
+     "host": "theindex.moe"
+    }
+   ]
+  },
+  {
+   "id": "justindex",
+   "name": "JustIndex",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Anime Site Index"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://justindex.cc/",
+     "host": "justindex.cc"
+    }
+   ]
+  },
+  {
+   "id": "animepahe",
+   "name": "animepahe",
+   "section": "anime",
+   "star": 2,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Hard Sub",
+     "Dub",
+     "Some NSFW",
+     "Enhancements",
+     "Downloader"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://animepahe.pw/",
+     "host": "animepahe.pw"
+    }
+   ]
+  },
+  {
+   "id": "aniyan",
+   "name": "Aniyan",
+   "section": "anime",
+   "star": 2,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next",
+     "Backups, 2"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://aniyan.to/",
+     "host": "aniyan.to"
+    }
+   ]
+  },
+  {
+   "id": "anisuge",
+   "name": "Anisuge",
+   "section": "anime",
+   "star": 2,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next",
+     "Backups, 2"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://animesuge.cz/",
+     "host": "animesuge.cz"
+    }
+   ]
+  },
+  {
+   "id": "re-anime",
+   "name": "Re:ANIME",
+   "section": "anime",
+   "star": 2,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next",
+     "Index"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://reanime.cz/",
+     "host": "reanime.cz"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://reanime.wtf/",
+     "host": "reanime.wtf"
+    }
+   ]
+  },
+  {
+   "id": "anidream",
+   "name": "AniDream",
+   "section": "anime",
+   "star": 2,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next",
+     "Index"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anidream.to/",
+     "host": "anidream.to"
+    }
+   ]
+  },
+  {
+   "id": "miruro",
+   "name": "Miruro",
+   "section": "anime",
+   "star": 2,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Hard Subs",
+     "Soft Subs",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://miruro.to",
+     "host": "miruro.to"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://miruro.cx/",
+     "host": "miruro.cx"
+    }
+   ]
+  },
+  {
+   "id": "anivault",
+   "name": "AniVault",
+   "section": "anime",
+   "star": 2,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Hard Subs",
+     "Soft Subs",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anivault.moe/",
+     "host": "anivault.moe"
+    }
+   ]
+  },
+  {
+   "id": "gotaku",
+   "name": "Gotaku",
+   "section": "anime",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://gotaku.to/",
+     "host": "gotaku.to"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://gotaku.ch",
+     "host": "gotaku.ch"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://gotaku.li",
+     "host": "gotaku.li"
+    },
+    {
+     "label": "Server 4",
+     "url": "https://lite.anipm.pk/",
+     "host": "lite.anipm.pk"
+    }
+   ]
+  },
+  {
+   "id": "mkissa",
+   "name": "MKissa",
+   "section": "anime",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://mkissa.to/",
+     "host": "mkissa.to"
+    }
+   ]
+  },
+  {
+   "id": "ani-pm",
+   "name": "Ani.pm",
+   "section": "anime",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anipm.pk/",
+     "host": "anipm.pk"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://ani.nz/",
+     "host": "ani.nz"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://ani.vg/",
+     "host": "ani.vg"
+    }
+   ]
+  },
+  {
+   "id": "animex",
+   "name": "AnimeX",
+   "section": "anime",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://animex.one/",
+     "host": "animex.one"
+    }
+   ]
+  },
+  {
+   "id": "anilight",
+   "name": "AniLight",
+   "section": "anime",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anilight.live/",
+     "host": "anilight.live"
+    }
+   ]
+  },
+  {
+   "id": "nekowatch",
+   "name": "NekoWatch",
+   "section": "anime",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://nekowatch.xyz/",
+     "host": "nekowatch.xyz"
+    }
+   ]
+  },
+  {
+   "id": "anidap",
+   "name": "Anidap",
+   "section": "anime",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anidap.lol",
+     "host": "anidap.lol"
+    }
+   ]
+  },
+  {
+   "id": "meguanimes",
+   "name": "MeguAnimes",
+   "section": "anime",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://meguanime.com/",
+     "host": "meguanime.com"
+    }
+   ]
+  },
+  {
+   "id": "anixo",
+   "name": "AniXo",
+   "section": "anime",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anixo.live/",
+     "host": "anixo.live"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://anixo.cfd/",
+     "host": "anixo.cfd"
+    }
+   ]
+  },
+  {
+   "id": "anichan",
+   "name": "AniChan",
+   "section": "anime",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anichan.to/",
+     "host": "anichan.to"
+    }
+   ]
+  },
+  {
+   "id": "anistream",
+   "name": "Anistream",
+   "section": "anime",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anistream.one/",
+     "host": "anistream.one"
+    }
+   ]
+  },
+  {
+   "id": "weebtube",
+   "name": "WeebTube",
+   "section": "anime",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://weebtube.cc/",
+     "host": "weebtube.cc"
+    }
+   ]
+  },
+  {
+   "id": "jjba-lol",
+   "name": "JJBA.lol",
+   "section": "anime",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://jjba.lol/",
+     "host": "jjba.lol"
+    }
+   ]
+  },
+  {
+   "id": "justanime",
+   "name": "JustAnime",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://justanime.to/",
+     "host": "justanime.to"
+    }
+   ]
+  },
+  {
+   "id": "kickassanime",
+   "name": "KickAssAnime",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kaa.al/",
+     "host": "kaa.al"
+    }
+   ]
+  },
+  {
+   "id": "anime-nexus",
+   "name": "Anime Nexus",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anime.nexus/",
+     "host": "anime.nexus"
+    }
+   ]
+  },
+  {
+   "id": "anigato",
+   "name": "AniGato",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anigato.lol/",
+     "host": "anigato.lol"
+    }
+   ]
+  },
+  {
+   "id": "zanix",
+   "name": "Zanix",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://zanix.tr/",
+     "host": "zanix.tr"
+    }
+   ]
+  },
+  {
+   "id": "kuroko",
+   "name": "Kuroko",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kuroko.cc/",
+     "host": "kuroko.cc"
+    }
+   ]
+  },
+  {
+   "id": "anv",
+   "name": "anv",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anv.to/",
+     "host": "anv.to"
+    }
+   ]
+  },
+  {
+   "id": "aniraku",
+   "name": "Aniraku",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.aniraku.tech/",
+     "host": "aniraku.tech"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://aniraku.runs-on.dev",
+     "host": "aniraku.runs-on.dev"
+    }
+   ]
+  },
+  {
+   "id": "animey",
+   "name": "animeY",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://animey.to/",
+     "host": "animey.to"
+    }
+   ]
+  },
+  {
+   "id": "anizone",
+   "name": "AniZone",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anizone.to/",
+     "host": "anizone.to"
+    }
+   ]
+  },
+  {
+   "id": "hinatatv",
+   "name": "HinataTV",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://hinatatv.site/",
+     "host": "hinatatv.site"
+    }
+   ]
+  },
+  {
+   "id": "aniraku-2",
+   "name": "Aniraku",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.aniraku.tech/",
+     "host": "aniraku.tech"
+    }
+   ]
+  },
+  {
+   "id": "banime",
+   "name": "bAnime",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://banime.top/",
+     "host": "banime.top"
+    }
+   ]
+  },
+  {
+   "id": "lunar",
+   "name": "Lunar",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://lunarx.cz/",
+     "host": "lunarx.cz"
+    }
+   ]
+  },
+  {
+   "id": "anisnatch",
+   "name": "AniSnatch",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anisnatch.cz/",
+     "host": "anisnatch.cz"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://anisnatch.site/",
+     "host": "anisnatch.site"
+    }
+   ]
+  },
+  {
+   "id": "animestream",
+   "name": "AnimeStream",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anime.uniquestream.net/",
+     "host": "anime.uniquestream.net"
+    }
+   ]
+  },
+  {
+   "id": "animeheaven",
+   "name": "AnimeHeaven",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://animeheaven.me/",
+     "host": "animeheaven.me"
+    }
+   ]
+  },
+  {
+   "id": "anikage",
+   "name": "Anikage",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anikage.cc/",
+     "host": "anikage.cc"
+    }
+   ]
+  },
+  {
+   "id": "yumezone",
+   "name": "YumeZone",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Hard Subs",
+     "Soft Subs",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://yumezone.live/",
+     "host": "yumezone.live"
+    }
+   ]
+  },
+  {
+   "id": "animotvslash",
+   "name": "AnimoTVSlash",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://animotvslash.org/",
+     "host": "animotvslash.org"
+    }
+   ]
+  },
+  {
+   "id": "itasha",
+   "name": "Itasha",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://itasha.live/",
+     "host": "itasha.live"
+    }
+   ]
+  },
+  {
+   "id": "yenime",
+   "name": "Yenime",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://yenime.net/",
+     "host": "yenime.net"
+    }
+   ]
+  },
+  {
+   "id": "animetvplus",
+   "name": "animeTVplus",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://animetvplus.xyz/",
+     "host": "animetvplus.xyz"
+    }
+   ]
+  },
+  {
+   "id": "anihost",
+   "name": "AniHost",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anihosts.xyz/",
+     "host": "anihosts.xyz"
+    }
+   ]
+  },
+  {
+   "id": "2dhive",
+   "name": "2Dhive",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://2dhive.com/",
+     "host": "2dhive.com"
+    }
+   ]
+  },
+  {
+   "id": "anikura",
+   "name": "Anikura",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anikura.club/",
+     "host": "anikura.club"
+    }
+   ]
+  },
+  {
+   "id": "anify",
+   "name": "Anify",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anify.to/",
+     "host": "anify.to"
+    }
+   ]
+  },
+  {
+   "id": "tsukuyomi",
+   "name": "Tsukuyomi",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://tsukuyomi.tv/",
+     "host": "tsukuyomi.tv"
+    }
+   ]
+  },
+  {
+   "id": "kyren",
+   "name": "Kyren",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kyren.moe/",
+     "host": "kyren.moe"
+    }
+   ]
+  },
+  {
+   "id": "watchanimex",
+   "name": "WatchAnimeX",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://watchanimez.me/",
+     "host": "watchanimez.me"
+    }
+   ]
+  },
+  {
+   "id": "koianime",
+   "name": "KOIanime",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://koianime.lol/",
+     "host": "koianime.lol"
+    }
+   ]
+  },
+  {
+   "id": "shonen",
+   "name": "Shonen",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://shonen.to/",
+     "host": "shonen.to"
+    }
+   ]
+  },
+  {
+   "id": "way2movies-anime",
+   "name": "Way2Movies Anime",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anime.way2movies.vip/",
+     "host": "anime.way2movies.vip"
+    }
+   ]
+  },
+  {
+   "id": "tatakai",
+   "name": "Tatakai",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://tatakai.me/browse",
+     "host": "tatakai.me"
+    }
+   ]
+  },
+  {
+   "id": "aniclover",
+   "name": "Aniclover",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://aniclover.cc/",
+     "host": "aniclover.cc"
+    }
+   ]
+  },
+  {
+   "id": "animedex",
+   "name": "AnimeDex",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://animedex.fun/",
+     "host": "animedex.fun"
+    }
+   ]
+  },
+  {
+   "id": "enma",
+   "name": "Enma",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.enma.lol/",
+     "host": "enma.lol"
+    }
+   ]
+  },
+  {
+   "id": "pahenime",
+   "name": "Pahenime",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://pahenime.com/",
+     "host": "pahenime.com"
+    }
+   ]
+  },
+  {
+   "id": "animeonsen",
+   "name": "AnimeOnsen",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": "720p",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "720p"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://animeonsen.xyz/",
+     "host": "animeonsen.xyz"
+    }
+   ]
+  },
+  {
+   "id": "yomi",
+   "name": "Yomi",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://yomi.to/",
+     "host": "yomi.to"
+    }
+   ]
+  },
+  {
+   "id": "sakusaku",
+   "name": "sakusaku",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://sakusaku.to/",
+     "host": "sakusaku.to"
+    }
+   ]
+  },
+  {
+   "id": "anihq",
+   "name": "AniHQ",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://anihq.cc/",
+     "host": "anihq.cc"
+    }
+   ]
+  },
+  {
+   "id": "kototv",
+   "name": "KoToTV",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kototv.to/",
+     "host": "kototv.to"
+    }
+   ]
+  },
+  {
+   "id": "zenbu",
+   "name": "Zenbu",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://zen-bu.cc/",
+     "host": "zen-bu.cc"
+    }
+   ]
+  },
+  {
+   "id": "kawaii-anime",
+   "name": "Kawaii Anime",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kawaiianime.cc/",
+     "host": "kawaiianime.cc"
+    }
+   ]
+  },
+  {
+   "id": "9anime",
+   "name": "9anime",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://9animstv.to/",
+     "host": "9animstv.to"
+    }
+   ]
+  },
+  {
+   "id": "kuroiru",
+   "name": "Kuroiru",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Multi-Site Anime Search"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kuroiru.co/",
+     "host": "kuroiru.co"
+    }
+   ]
+  },
+  {
+   "id": "animexin",
+   "name": "AnimeXin",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Donghua",
+     "Sub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://animexin.dev/",
+     "host": "animexin.dev"
+    }
+   ]
+  },
+  {
+   "id": "lucifer-donghua",
+   "name": "Lucifer Donghua",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Donghua",
+     "Sub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://luciferdonghua.in/",
+     "host": "luciferdonghua.in"
+    }
+   ]
+  },
+  {
+   "id": "lmanime",
+   "name": "LMANIME",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Donghua",
+     "Sub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://lmanime.com/",
+     "host": "lmanime.com"
+    }
+   ]
+  },
+  {
+   "id": "donghuastream",
+   "name": "DonghuaStream",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Donghua",
+     "Sub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://donghuastream.org/",
+     "host": "donghuastream.org"
+    }
+   ]
+  },
+  {
+   "id": "cksub",
+   "name": "CKSub",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Donghua",
+     "Sub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://donghua4k.net/",
+     "host": "donghua4k.net"
+    }
+   ]
+  },
+  {
+   "id": "animekhor",
+   "name": "AnimeKhor",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Donghua",
+     "Sub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://animekhor.org/",
+     "host": "animekhor.org"
+    }
+   ]
+  },
+  {
+   "id": "crimson-subs",
+   "name": "Crimson Subs",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Donghua",
+     "Sub"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://crimsonfansubs.com/",
+     "host": "crimsonfansubs.com"
+    }
+   ]
+  },
+  {
+   "id": "wco",
+   "name": "WCO",
+   "section": "cartoon",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies",
+     "Anime"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.wco.tv/",
+     "host": "wco.tv"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://www.wcostream.tv/",
+     "host": "wcostream.tv"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://www.wcoforever.net/",
+     "host": "wcoforever.net"
+    },
+    {
+     "label": "Server 4",
+     "url": "https://www.wcoflix.tv",
+     "host": "wcoflix.tv"
+    },
+    {
+     "label": "Server 5",
+     "url": "https://www.wcoanimesub.tv/",
+     "host": "wcoanimesub.tv"
+    },
+    {
+     "label": "Server 6",
+     "url": "https://www.wcoanimedub.tv/",
+     "host": "wcoanimedub.tv"
+    }
+   ]
+  },
+  {
+   "id": "piratexplay",
+   "name": "PirateXplay",
+   "section": "cartoon",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies",
+     "Anime"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://piratexplay.cc/home",
+     "host": "piratexplay.cc"
+    }
+   ]
+  },
+  {
+   "id": "funniermoments",
+   "name": "FunnierMoments",
+   "section": "cartoon",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.funniermoments.net/",
+     "host": "funniermoments.net"
+    }
+   ]
+  },
+  {
+   "id": "megacartoons",
+   "name": "MegaCartoons",
+   "section": "cartoon",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.megacartoons.net/",
+     "host": "megacartoons.net"
+    }
+   ]
+  },
+  {
+   "id": "b98",
+   "name": "B98",
+   "section": "cartoon",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Classic",
+     "TV"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.b98.tv/home/",
+     "host": "b98.tv"
+    }
+   ]
+  },
+  {
+   "id": "toontales",
+   "name": "ToonTales",
+   "section": "cartoon",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Classic",
+     "TV"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.toontales.net/",
+     "host": "toontales.net"
+    }
+   ]
+  },
+  {
+   "id": "supercartoons",
+   "name": "SuperCartoons",
+   "section": "cartoon",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Classic",
+     "TV"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.supercartoons.net/",
+     "host": "supercartoons.net"
+    }
+   ]
+  },
+  {
+   "id": "japanese-animated-film-classics",
+   "name": "Japanese Animated Film Classics",
+   "section": "cartoon",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Japanese Animation Archive"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://animation.filmarchives.jp/index.html",
+     "host": "animation.filmarchives.jp"
+    }
+   ]
+  },
+  {
+   "id": "eddvault",
+   "name": "Eddvault",
+   "section": "cartoon",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Eddsworld Content Archive"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://eddvault.notion.site/Eddvault-3b7700da57bd4d429b927c1733ccb772",
+     "host": "eddvault.notion.site"
+    }
+   ]
+  },
+  {
+   "id": "everythingmoe-2",
+   "name": "EverythingMoe",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Index"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://everythingmoe.com/section/drama",
+     "host": "everythingmoe.com"
+    }
+   ]
+  },
+  {
+   "id": "dramahq",
+   "name": "DramaHQ",
+   "section": "drama",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://dramahq.tv/",
+     "host": "dramahq.tv"
+    }
+   ]
+  },
+  {
+   "id": "goplay",
+   "name": "GoPlay",
+   "section": "drama",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://goplay.su/",
+     "host": "goplay.su"
+    }
+   ]
+  },
+  {
+   "id": "einthusan",
+   "name": "Einthusan",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Movies",
+     "VPN May Be Required"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://einthusan.tv/intro/",
+     "host": "einthusan.tv"
+    }
+   ]
+  },
+  {
+   "id": "kissasian",
+   "name": "KissAsian",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kissasian.com.gr/",
+     "host": "kissasian.com.gr"
+    }
+   ]
+  },
+  {
+   "id": "kisskh",
+   "name": "KissKH",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kisskh.ovh/",
+     "host": "kisskh.ovh"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://kisskh.id/",
+     "host": "kisskh.id"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://kisskh.is/",
+     "host": "kisskh.is"
+    },
+    {
+     "label": "Server 4",
+     "url": "https://kisskh.club/",
+     "host": "kisskh.club"
+    },
+    {
+     "label": "Server 5",
+     "url": "https://kisskh.do/",
+     "host": "kisskh.do"
+    }
+   ]
+  },
+  {
+   "id": "kissbae",
+   "name": "KissBae",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kissbae.com/",
+     "host": "kissbae.com"
+    }
+   ]
+  },
+  {
+   "id": "dramahood",
+   "name": "Dramahood",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://dramahood.mom/",
+     "host": "dramahood.mom"
+    }
+   ]
+  },
+  {
+   "id": "kissneo",
+   "name": "KissNeo",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kissneo.co/",
+     "host": "kissneo.co"
+    }
+   ]
+  },
+  {
+   "id": "myasiantv",
+   "name": "MyAsianTV",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://myasiantv.com.bz/",
+     "host": "myasiantv.com.bz"
+    }
+   ]
+  },
+  {
+   "id": "asiaflix",
+   "name": "Asiaflix",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://asiaflix.net/",
+     "host": "asiaflix.net"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://asiaflix.in/",
+     "host": "asiaflix.in"
+    }
+   ]
+  },
+  {
+   "id": "rive-2",
+   "name": "Rive",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Korean Drama",
+     "TV",
+     "Movies"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.rivestream.app/kdrama",
+     "host": "rivestream.app"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://rivestream.st/kdrama",
+     "host": "rivestream.st"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://rivestream.pro/kdrama",
+     "host": "rivestream.pro"
+    },
+    {
+     "label": "Server 4",
+     "url": "https://rivestream.cz/kdrama",
+     "host": "rivestream.cz"
+    }
+   ]
+  },
+  {
+   "id": "kisskh-dk",
+   "name": "KissKH.dk",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://kisskh.dk/",
+     "host": "kisskh.dk"
+    }
+   ]
+  },
+  {
+   "id": "asiancrush",
+   "name": "AsianCrush",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.asiancrush.com/",
+     "host": "asiancrush.com"
+    }
+   ]
+  },
+  {
+   "id": "ondemandchina",
+   "name": "OnDemandChina",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.ondemandchina.com/",
+     "host": "ondemandchina.com"
+    }
+   ]
+  },
+  {
+   "id": "dramafren",
+   "name": "DramaFren",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Vertical Dramas",
+     "Mini-Series"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://dramafren.org/",
+     "host": "dramafren.org"
+    }
+   ]
+  }
+ ]
+}
