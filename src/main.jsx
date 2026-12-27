@@ -1,0 +1,34 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { HashRouter } from 'react-router-dom';
+import App from './App.jsx';
+import { installSpatialNav } from './lib/spatialNav.js';
+import { applyPlatformClasses } from './lib/platform.js';
+import { loadSources } from './lib/sources.js';
+import { installBackgroundChecks } from './lib/backgroundCheck.js';
+import { getState, createProfile, selectProfile, setDevice } from './lib/store.js';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/800.css';
+import '@fontsource/cinzel/600.css';
+import '@fontsource/cinzel/700.css';
+import './styles.css';
+
+// ?demo opens straight into a "Guest" profile (handy for previews and screenshots)
+if (/[?&]demo\b/.test(location.search)) {
+  const s = getState();
+  if (!s.profiles.length) selectProfile(createProfile({ name: 'Guest', avatar: 2 }));
+  else if (!s.current) selectProfile(s.profiles[0].id);
+  if (/[?&]tv\b/.test(location.search)) setDevice('tvMode', true);
+}
+
+applyPlatformClasses();
+installSpatialNav();
+loadSources().then(installBackgroundChecks);
+
+createRoot(document.getElementById('root')).render(
+  <HashRouter>
+    <App />
+  </HashRouter>,
+);

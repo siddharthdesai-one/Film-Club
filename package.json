@@ -1,0 +1,52 @@
+{
+  "name": "film-club",
+  "productName": "Film Club",
+  "version": "1.0.0",
+  "description": "A cosy, cinematic home for streaming with Netflix-style profiles, Continue Watching and automatic source picking from fmhy.net/video. Runs on Windows, macOS, Android TV / Fire TV and in any browser.",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "author": "Film Club",
+  "license": "MIT",
+  "scripts": {
+    "build": "vite build",
+    "sources": "node scripts/update-sources.mjs",
+    "reachability": "node scripts/check-reachability.mjs",
+    "setup:desktop": "npm install --save-dev electron@^33.2.1 electron-builder@^25.1.8 && npm install --save @ghostery/adblocker-electron@^2.0.4",
+    "setup:tv": "npm install --save @capacitor/core@^6.2.0 @capacitor/app@^6.0.2 @capacitor/android@^6.2.0 && npm install --save-dev @capacitor/cli@^6.2.0",
+    "desktop": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win --publish never",
+    "dist:mac": "npm run build && electron-builder --mac --publish never",
+    "tv:prepare": "npm run build && npx cap add android && node scripts/android-tv-patch.mjs && npx cap sync android",
+    "tv:apk": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.1.0",
+    "@fontsource/inter": "^5.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "club.film.desktop",
+    "productName": "Film Club",
+    "directories": { "output": "release", "buildResources": "build-resources" },
+    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64", "arm64"] }],
+      "icon": "build-resources/icon.png",
+      "artifactName": "Film-Club-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "shortcutName": "Film Club" },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "icon": "build-resources/icon.png",
+      "category": "public.app-category.entertainment",
+      "artifactName": "Film-Club-${version}.${ext}"
+    }
+  }
+}
