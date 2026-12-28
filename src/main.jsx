@@ -74,6 +74,15 @@ if (/[?&]demo\b/.test(location.search)) {
 
 applyPlatformClasses();
 installSpatialNav();
+// Android TV app: Home / sleep / back again (the player releases the video in the background)
+window.Capacitor?.Plugins?.App?.addListener?.('appStateChange', ({ isActive }) => {
+  window.dispatchEvent(new CustomEvent(isActive ? 'fc:foreground' : 'fc:background'));
+});
+// desktop app: menu bar and shortcut commands (Cmd/Ctrl+, Settings, Cmd/Ctrl+F Search)
+window.filmclub?.onCommand?.((c) => {
+  const to = { settings: '#/settings', search: '#/search', home: '#/browse' }[c];
+  if (to && location.hash.split('?')[0] !== to) location.hash = to;
+});
 loadSources().then(installBackgroundChecks);
 
 createRoot(document.getElementById('root')).render(

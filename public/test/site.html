@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Test site player</title>
+<style>html,body{margin:0;height:100%;background:#000;color:#fff;font:14px sans-serif}video{width:100%;height:100%;object-fit:contain}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:12px;background:rgba(0,0,0,.6)}.bar button{padding:8px 14px}</style>
+<script src="frame-bridge.js"></script></head>
+<body>
+<!-- A "site player" for tests. Plain: a <video controls> with two subtitle tracks (Film Club can take it over).
+     ?custom: the site's own control bar, which has no setting to hide it (Film Club must leave it alone). -->
+<video playsinline crossorigin="anonymous"></video>
+<script>
+var custom = /custom/.test(location.search);
+var v = document.querySelector('video');
+if (!custom) {
+  v.controls = true;
+  [['sample.en.vtt', 'en', 'English'], ['sample.hi.vtt', 'hi', 'Hindi']].forEach(function (t) {
+    var el = document.createElement('track'); el.kind = 'subtitles'; el.src = t[0]; el.srclang = t[1]; el.label = t[2]; v.appendChild(el);
+  });
+} else {
+  var bar = document.createElement('div'); bar.className = 'bar';
+  ['Play', 'Back', 'Forward', 'Settings'].forEach(function (n) { var b = document.createElement('button'); b.textContent = n; bar.appendChild(b); });
+  document.body.appendChild(bar);
+}
+// whole file in memory so seeking works on the test server
+fetch('sample.webm').then(function (r) { return r.blob(); }).then(function (b) { v.src = URL.createObjectURL(b); v.muted = true; v.play().catch(function () {}); });
+</script></body></html>

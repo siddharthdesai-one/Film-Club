@@ -39,3 +39,11 @@ export function applyPlatformClasses() {
   c.toggle('mac', isMac && isElectron);
   c.toggle('native', isCapacitor);
 }
+
+/** A short, stable name for this platform, used to remember per-platform player results. Decided at launch from
+ * how Film Club is running (app shell and system), never from the screen size. */
+export function platformId() {
+  if (isCapacitor) return detectTv() ? 'android-tv' : 'android';
+  if (isElectron) return isMac ? 'macos' : isWindows ? 'windows' : 'desktop';
+  return detectTv() ? 'tv-browser' : 'web';
+}

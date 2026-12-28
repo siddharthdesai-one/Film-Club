@@ -23,10 +23,15 @@ export const DEFAULT_SETTINGS = {
   autoNext: true,           // play the next episode automatically
   preferQuality: '4K',
   strictPopups: false,      // browser only: sandbox players (stops pop-ups, but some players refuse to load)
+  appControls: true,        // put Film Club's controls on a server's video when its own can be hidden (mode B)
+  subSize: 'medium',        // subtitles Film Club draws: small | medium | large | xl
+  subBg: 'shadow',          // none | shadow | box
+  subPos: 'bottom',         // bottom | raised
+  subOffset: 0,             // seconds, in 0.25 s steps (positive = later)
 };
 
 function blank() {
-  return { profiles: [], current: null, data: {}, device: { tvMode: null, sourceStats: {}, fmhyCache: null, reach: {}, serverPrefs: {}, lastGood: {} } };
+  return { profiles: [], current: null, data: {}, device: { tvMode: null, sourceStats: {}, fmhyCache: null, reach: {}, serverPrefs: {}, lastGood: {}, playModes: {} } };
 }
 
 let state = load();
@@ -214,3 +219,16 @@ export function setReach(host, ok) {
 }
 
 export function setDevice(key, value) { update((s) => { s.device[key] = value; }); }
+
+/**
+ * Which player mode a server ended up in on this platform, and what its video supported. Kept per server AND
+ * per platform (the same server can work differently in the TV app and the desktop app).
+ */
+export function recordMode(platform, siteId, info) {
+  update((s) => {
+    const all = s.device.playModes || (s.device.playModes = {});
+    const mine = all[platform] || (all[platform] = {});
+    mine[siteId] = { ...(mine[siteId] || {}), ...info, at: Date.now() };
+  });
+}
+export function modeOf(platform, siteId) { return getState().device.playModes?.[platform]?.[siteId] || null; }

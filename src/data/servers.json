@@ -5,8 +5,8 @@
       "id": "vidlink", "name": "VidLink", "mode": "embed", "priority": 1, "enabled": true,
       "quality": "1080p", "subtitles": true, "progressEvents": true, "remote": "video",
       "urls": ["https://vidlink.pro"],
-      "movie": "/movie/{tmdb}?primaryColor=e50914&autoplay=true&startAt={t}",
-      "tv": "/tv/{tmdb}/{s}/{e}?primaryColor=e50914&autoplay=true&nextbutton=false&startAt={t}",
+      "movie": "/movie/{tmdb}?player=jw&primaryColor=e50914&autoplay=true&startAt={t}",
+      "tv": "/tv/{tmdb}/{s}/{e}?player=jw&primaryColor=e50914&autoplay=true&nextbutton=false&startAt={t}",
       "checked": "answers in 1.2 s; reports playback progress; subtitles"
     },
     {

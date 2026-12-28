@@ -355,8 +355,8 @@ img { display: block; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .player-top { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 3;
   background: linear-gradient(180deg, rgba(0,0,0,.8), transparent 22%, transparent 62%, rgba(0,0,0,.88)); }
-.player.show-ui .player-top { opacity: 1; }
-.player.show-ui .player-top > * { pointer-events: auto; }
+.player.show-ui .player-top, .player-ui.show-ui .player-top { opacity: 1; }
+.player.show-ui .player-top > *, .player-ui.show-ui .player-top > * { pointer-events: auto; }
 .player-top-row { display: flex; align-items: center; gap: 16px; padding: 18px 24px; }
 .electron.mac .player-top-row { padding-top: 34px; }
 .player-back { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,.1); flex-shrink: 0; }
@@ -805,3 +805,60 @@ html.tv .modal-actions { flex-wrap: nowrap; }
 html.tv .circle { font-size: 20px; }
 html.tv .modal-awards { font-size: 16px; }
 html.tv .season-one { font-size: 18px; }
+
+/* ---------- Player controls shared by Film Club's player (A) and Film Club controls on a site's video (B) ---------- */
+.player.mode-app { cursor: auto; }
+.player-ui { position: absolute; inset: 0; z-index: 2; }
+.player-ui.idle { cursor: none; }
+.player-b { position: absolute; inset: 0; z-index: 2; }          /* lies over the site's page, so the page never gets the mouse or keys */
+.player.mode-b .player-frame { pointer-events: none; }
+.pctl { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; }
+.pctl small { font-size: 11px; color: var(--muted); line-height: 1; white-space: nowrap; }
+.pctl.off button { opacity: .38; cursor: default; }
+.pctl.off .pill-btn:hover, .pctl.off .pbtn:hover { background: rgba(255,255,255,.14); }
+.player-progress { cursor: pointer; touch-action: none; }
+.player-progress.disabled { opacity: .4; cursor: default; }
+.player-progress-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--gold)); }
+.player-progress-fill::after { content: ''; position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fff; }
+.player-progress > span:not(.player-progress-fill) { display: none; }
+.player-progress-target, .player-progress-hover { position: absolute; top: 50%; width: 3px; height: 22px; margin: -11px 0 0 -1px; background: #fff; border-radius: 2px; pointer-events: none; font-style: normal; }
+.player-progress-hover { background: rgba(255,255,255,.6); height: 14px; margin-top: -7px; }
+.player-progress-target b, .player-progress-hover b { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); background: rgba(10,10,12,.92); border: 1px solid var(--line); padding: 4px 10px; border-radius: 8px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.player-why { margin: -4px 0 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--text-2); font-size: 13.5px; }
+.player-jump { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 4; background: rgba(10,10,12,.85); padding: 14px 24px; border-radius: 14px; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
+.sub-h { margin: 18px 10px 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.sub-timing { display: flex; align-items: center; gap: 10px; padding: 0 10px; flex-wrap: wrap; }
+.sub-offset { min-width: 84px; text-align: center; font-variant-numeric: tabular-nums; }
+.sub-add { display: flex; gap: 8px; padding: 0 10px 8px; }
+.sub-add input { flex: 1; min-width: 0; height: 38px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: #fff; padding: 0 12px; font: inherit; font-size: 14px; }
+.sub-add input:focus { outline: none; border-color: #fff; }
+.sub-err { color: #ffb4a8; border: 0; }
+
+/* the one subtitle layer Film Club draws: kept clear of the controls and the screen edges */
+.fc-subs { position: absolute; left: 6%; right: 6%; bottom: 7%; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; text-align: center; transition: bottom .15s; }
+.fc-subs.pos-raised { bottom: 16%; }
+.fc-subs.raised { bottom: 26%; bottom: max(26%, 190px); }
+.fc-subs span { display: inline-block; color: #fff; font-size: 3.2vh; font-size: clamp(18px, 3.2vh, 40px); line-height: 1.3; font-weight: 500; padding: 1px 10px; white-space: pre-wrap; max-width: 100%; }
+.fc-subs.size-small span { font-size: 2.6vh; font-size: clamp(16px, 2.6vh, 32px); }
+.fc-subs.size-large span { font-size: 4vh; font-size: clamp(22px, 4vh, 50px); }
+.fc-subs.size-xl span { font-size: 5vh; font-size: clamp(26px, 5vh, 62px); }
+.fc-subs.bg-shadow span { text-shadow: 0 0 4px #000, 0 2px 3px #000, 0 0 1px #000; }
+.fc-subs.bg-box span { background: rgba(0,0,0,.78); border-radius: 4px; }
+.fc-subs.bg-none span { text-shadow: none; }
+html.tv .fc-subs { left: 8%; right: 8%; bottom: 8%; }
+html.tv .fc-subs.raised { bottom: 30%; }
+html.tv .pctl small { font-size: 14px; }
+html.tv .player-why { font-size: 17px; }
+html.tv .sub-h { font-size: 15px; }
+html.tv .sub-add input { height: 44px; font-size: 18px; }
+html.tv .sub-add input:focus { box-shadow: 0 0 0 3px #fff; }
+html.tv .player-progress-target b { font-size: 20px; bottom: 34px; }
+html.tv .player-progress.previewing:focus { box-shadow: 0 0 0 3px var(--gold); }
+html.tv .player-jump { font-size: 28px; }
+
+/* Settings > Subtitles */
+.choice { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.settings-note { color: var(--muted); font-size: 14px; margin: -4px 0 10px; line-height: 1.5; }
+.sub-preview { position: relative; height: 92px; border-radius: 12px; margin-top: 10px; background: linear-gradient(135deg, #3a4a5e, #8d6b3a 60%, #e9d6a8); overflow: hidden; }
+.sub-preview .fc-subs { bottom: 14px; }
+html.tv .settings-note { font-size: 18px; }

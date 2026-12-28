@@ -1,19 +1,28 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { meta as loadMeta, nextEpisode, seasonsOf } from '../lib/catalog.js';
-import { getState, saveProgress, recordSourceResult, recordPlayback, useSettings } from '../lib/store.js';
+import { getState, saveProgress, recordSourceResult, recordPlayback, recordMode, modeOf, useSettings } from '../lib/store.js';
 import { sourceGroups, rankedCandidates, pickPlayable } from '../lib/sources.js';
 import { pushBack, pushKeyHandler, goBack } from '../lib/spatialNav.js';
-import { isElectron, tvModeEnabled } from '../lib/platform.js';
-import { IconPlay, IconPause, IconBack10, IconFwd10, IconSubs, IconLayers, IconNext, IconLeft } from '../components/Icons.jsx';
+import { isElectron, tvModeEnabled, platformId } from '../lib/platform.js';
+import { cleanCueText, parseSubtitles } from '../lib/subtitles.js';
+import { IconLeft } from '../components/Icons.jsx';
+import AppPlayer from '../player/AppPlayer.jsx';
+import Controls from '../player/Controls.jsx';
+import { useSubs } from '../player/subs.jsx';
+import { useKeepAwake } from '../player/desktop.js';
 
 /*
- * One player at a time, in one of two modes chosen before playback starts:
- *  A. app player   - a direct video/HLS link plays in Film Club's own <video> with Film Club's controls.
- *  B. server player - the server's own player page fills the screen with its own controls. Film Club draws
- *     nothing over it (no controls, seek bar, spinner or see-through layer); remote keys go straight into it.
- * The old player (its page, video, audio and network) is torn down before the next one is created, and
- * nothing is ever loaded in the background.
+ * One player at a time, and one mode per video (the first that works):
+ *  A. Film Club player: a direct video/HLS link plays in Film Club's own <video> with Film Club's controls.
+ *  B. Film Club controls on the site's video: only the server's player page is available, but the bridge
+ *     inside it can drive its video and hide its controls with the player's own settings. Film Club's controls
+ *     then work that same video (no second copy is loaded) and Film Club draws the one subtitle layer.
+ *  C. Site player: the server's player can't be driven or its controls can't be hidden. It fills the screen
+ *     with its own controls and Film Club draws nothing over it; remote keys go straight into it.
+ * B starts as C and switches only once the bridge confirms the site's controls are hidden, so two sets of
+ * controls never show. The old player (page, video, audio, network) is torn down before the next starts,
+ * and nothing is ever loaded in the background.
  */
 const LOAD_LIMIT = 12000; // the server's page itself didn't load
 const START_LIMIT = 8000; // loaded, but the video didn't start
@@ -23,11 +32,12 @@ const HIDE_AFTER = 4000;
 
 const search = typeof location !== 'undefined' ? location.search : '';
 const DEMO = /[?&]demo\b/.test(search);
-const TEST = DEMO ? (/[?&]testembeds\b/.test(search) ? 'embeds' : /[?&]testswitch\b/.test(search) ? 'switch' : /[?&]testapp\b/.test(search) ? 'app' : null) : null;
+const TEST = DEMO ? (/[?&]testembeds\b/.test(search) ? 'embeds' : /[?&]testswitch\b/.test(search) ? 'switch' : /[?&]testapp\b/.test(search) ? 'app' : /[?&]testsite\b/.test(search) ? 'site' : null) : null;
+const PLATFORM = platformId();
 const SAMPLE = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
 
 // Can Film Club read what an embedded player is doing? (The desktop and TV apps put a small bridge script in it.)
-const bridgePresent = () => isElectron || !!window.__fcBridgeReady || TEST === 'embeds' || TEST === 'switch';
+const bridgePresent = () => isElectron || !!window.__fcBridgeReady || (TEST && TEST !== 'app');
 
 function testQueue() {
   const base = new URL('test/', location.href.split('#')[0]).href;
@@ -36,6 +46,8 @@ function testQueue() {
     host: new URL(url).hostname, origin: new URL(url).origin, quality: '720p', test: true,
   });
   if (TEST === 'app') return [{ ...mk('app', 'Sample video', base + 'sample.webm', 'app'), subs: [{ url: base + 'sample.en.vtt', lang: 'en', label: 'English' }] }, mk('app2', 'Sample video (backup)', SAMPLE, 'app')];
+  // a site player Film Club can take over (B), one it can't (C), and a live stream (B, no rewind)
+  if (TEST === 'site') return [mk('b', 'Test site player', base + 'site.html', 'embed'), mk('c', 'Test custom player', base + 'site.html?custom', 'embed'), mk('live', 'Test live stream', base + 'ok.html?live', 'embed')];
   if (TEST === 'switch') return Array.from({ length: 12 }, (_, i) => mk(`s${i + 1}`, `Test server ${i + 1}`, `${base}ok.html?n=${i + 1}`, 'embed'));
   return [mk('fail', 'Test server 1 (broken)', base + 'fail.html', 'embed'), mk('ok', 'Test server 2', base + 'ok.html', 'embed')];
 }
@@ -43,14 +55,6 @@ function testQueue() {
 function minutes(runtime) {
   const n = parseInt(runtime, 10);
   return Number.isFinite(n) ? n * 60 : null;
-}
-
-function clock(s) {
-  if (!Number.isFinite(s) || s < 0) s = 0;
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = Math.floor(s % 60);
-  return h ? `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}` : `${m}:${String(sec).padStart(2, '0')}`;
 }
 
 // Some players also report playback themselves; read time and duration from whatever shape they use.
@@ -86,6 +90,12 @@ export default function Player() {
   const [failNote, setFailNote] = useState('');
   const [offline, setOffline] = useState(typeof navigator !== 'undefined' && navigator.onLine === false);
   const [attempt, setAttempt] = useState(0);
+  // embeds: 'c' = the site's own player, 'b' = Film Club's controls on the site's video
+  const [embedMode, setEmbedMode] = useState('c');
+  const [bst, setBst] = useState(null); // what the site's video is doing (mode B)
+  const [bcaps, setBcaps] = useState(null); // what it supports
+  const [cueTick, setCueTick] = useState(0);
+  const [framePlaying, setFramePlaying] = useState(false);
 
   const frame = useRef(null);
   const tried = useRef(new Set());
@@ -103,6 +113,10 @@ export default function Player() {
   const queueRef = useRef([]);
   const endedOnce = useRef(false);
   const alive = useRef(true);
+  const takeoverAsked = useRef(false);
+  const embedRef = useRef('c');
+  const bcues = useRef({}); // subtitle lines sent by the bridge, per track
+  const suspended = useRef(null); // TV: the player was released while the app was in the background
   useEffect(() => () => { alive.current = false; }, []);
 
   // where to resume
@@ -122,7 +136,10 @@ export default function Player() {
     return () => { live = false; };
   }, [type, id]);
 
-  const groups = useMemo(() => (m ? sourceGroups(m, ep, settings, startAt) : []), [m, season, episode, settings.subtitleLang, startAt]); // eslint-disable-line react-hooks/exhaustive-deps
+  // the subtitle language as it was when this title started: picking subtitles in the player must never
+  // rebuild the server list (that would restart the video)
+  const langAtStart = useMemo(() => settings.subtitleLang, [type, id, season, episode]); // eslint-disable-line react-hooks/exhaustive-deps
+  const groups = useMemo(() => (m ? sourceGroups(m, ep, { ...settings, subtitleLang: langAtStart }, startAt) : []), [m, season, episode, langAtStart, startAt]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const clearTimers = () => { Object.values(timers.current).forEach(clearTimeout); timers.current = {}; };
   const position = () => lastReport.current.time ?? (startedAt.current ? startAt + (Date.now() - watchStart.current) / 1000 : startAt);
@@ -152,6 +169,8 @@ export default function Player() {
     tried.current.add(cand.key);
     startedAt.current = 0; bufSecs.current = 0; lastState.current = null; touched.current = false; hello.current = false;
     successSent.current = false; endedOnce.current = false;
+    takeoverAsked.current = false; bcues.current = {};
+    setEmbedMode('c'); embedRef.current = 'c'; setBst(null); setBcaps(null); setFramePlaying(false);
     lastReport.current = { time: null, duration: null, at: 0 };
     pendingSeek.current = at && at > 5 ? at : null;
     setPhase('loading');
@@ -184,7 +203,12 @@ export default function Player() {
     tried.current = new Set();
     setFailNote('');
     setPhase('finding');
-    if (TEST) { queueRef.current = testQueue(); setQueue(queueRef.current); start(queueRef.current[0]); return; }
+    if (TEST) {
+      let tq = testQueue();
+      const pick = tq.find((c) => c.key === chosen);
+      if (pick) tq = [pick, ...tq.filter((c) => c !== pick)];
+      queueRef.current = tq; setQueue(tq); start(tq[0], startAt || null); return;
+    }
     const ranked = rankedCandidates(groups, settings, m.type === 'series');
     let ordered = await pickPlayable(ranked);
     if (!alive.current) return;
@@ -196,7 +220,7 @@ export default function Player() {
     ordered = [...ordered.filter((c) => c.mode === 'app'), ...ordered.filter((c) => c.mode !== 'app')];
     queueRef.current = ordered;
     setQueue(ordered);
-    if (ordered[0]) start(ordered[0]);
+    if (ordered[0]) start(ordered[0], startAt || null);
     else { setFailNote('No servers are switched on or reachable on this network.'); setPhase('failed'); }
   }, [groups, settings, m, chosen]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -267,24 +291,75 @@ export default function Player() {
     if (settings.autoNext && next) goNext();
   };
 
+  // is this message from the current player's page (or a frame inside it)? Others are ignored.
+  const fromCurrent = (src) => {
+    const top = frame.current?.contentWindow;
+    if (!top || !src) return false;
+    let w = src;
+    for (let i = 0; i < 6 && w; i++) { if (w === top) return true; try { if (w === w.parent) break; w = w.parent; } catch { return false; } }
+    return false;
+  };
+  const cmd = (a, extra = {}) => { try { frame.current?.contentWindow?.postMessage({ __fc: 'cmd', a, ...extra }, '*'); } catch {} };
+
   // messages from inside an embedded player
   useEffect(() => {
     const onMsg = (e) => {
       const d = e.data;
       const cur = curRef.current;
       if (!cur || cur.mode === 'app') return;
+      const ours = d && d.__fc && fromCurrent(e.source);
+      if (d && d.__fc && !ours) return;
       if (d && d.__fc === 'back') { goBack(); return; }
       if (d && d.__fc === 'touch') { touched.current = true; return; }
-      if (d && d.__fc === 'hello') { hello.current = true; return; }
+      if (d && d.__fc === 'hello') {
+        // the server's page is there (its "loaded" event can wait on slow ads): from now its video has 15 s to show up
+        if (!hello.current) {
+          hello.current = true;
+          clearTimeout(timers.current.load);
+          if (!timers.current.start) armStart(cur, START_LIMIT + 7000);
+        }
+        return;
+      }
+      if (d && d.__fc === 'caps') {
+        setBcaps(d);
+        // B: ask the bridge to hide the site's controls once the real video (not an ad) is there
+        const real = d.d > 100 || (d.live && d.live.length === 2) || (cur.test && d.d > 0);
+        if (!takeoverAsked.current && real && settings.appControls !== false) { takeoverAsked.current = true; cmd('takeover'); }
+        if (d.taken) recordMode(PLATFORM, cur.siteId, { mode: 'b', seek: !!d.seek, subs: (d.tracks || []).length, audio: (d.audio || []).length, quality: (d.quality || []).length, lib: d.lib });
+        return;
+      }
+      if (d && d.__fc === 'takeover') {
+        if (d.ok) {
+          setEmbedMode('b');
+          embedRef.current = 'b';
+        } else {
+          // the site's controls can't be hidden (or came back): the site's own player, with nothing drawn over it
+          recordMode(PLATFORM, cur.siteId, { mode: 'c', why: d.why, lib: d.lib });
+          if (embedRef.current === 'b') { embedRef.current = 'c'; setEmbedMode('c'); }
+        }
+        return;
+      }
+      if (d && d.__fc === 'cuesraw') { bcues.current[d.id] = d.site ? 'site' : parseSubtitles(d.text); setCueTick((n) => n + 1); return; }
+      if (d && d.__fc === 'cues') { bcues.current[d.id] = (d.cues || []).map(([start, end, text]) => ({ start, end, text: cleanCueText(text) })).filter((c) => c.text); setCueTick((n) => n + 1); return; }
+      if (d && d.__fc === 'key') {
+        // mode B: a key pressed inside the site's page belongs to Film Club's controls
+        frame.current?.blur?.();
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: d.key, keyCode: d.keyCode, repeat: !!d.repeat, bubbles: true, cancelable: true }));
+        return;
+      }
       if (d && d.__fc === 'state') {
         const now = Date.now();
         const prev = lastState.current;
         lastState.current = { ...d, at: now };
+        setBst({ ...d, at: performance.now() });
+        if (!!prev?.paused !== !!d.paused || !prev) setFramePlaying(!d.paused);
         if (pendingSeek.current != null && d.d > 0) {
-          if (Math.abs((d.t || 0) - pendingSeek.current) > 15) frame.current?.contentWindow?.postMessage({ __fc: 'cmd', a: 'seekTo', t: pendingSeek.current }, '*');
+          if (Math.abs((d.t || 0) - pendingSeek.current) > 15) cmd('seekTo', { t: pendingSeek.current });
           pendingSeek.current = null;
         }
         if (!startedAt.current && !d.paused && prev && d.t > prev.t) onStarted();
+        // the video itself showed up: it has 8 s from now to start
+        if (!startedAt.current && d.d > 0 && !(prev && prev.d > 0)) armStart(cur, START_LIMIT);
         if (startedAt.current && prev && d.buffering && prev.buffering) bufSecs.current += (now - prev.at) / 1000;
         if (startedAt.current && d.buffering && d.bufferingFor >= BUFFER_LIMIT && !touched.current && navigator.onLine !== false) {
           bufSecs.current += 20;
@@ -312,14 +387,18 @@ export default function Player() {
     clearTimeout(timers.current.load);
     if (tv) frame.current.focus();
     if (!(bridgePresent() || hello.current)) { setPhase('playing'); return; } // can't read it: never guess it failed
+    if (!lastState.current && !hello.current) armStart(cur, START_LIMIT);
+  };
+  // the video must start within this time, or the next server is tried
+  function armStart(cur, ms) {
     clearTimeout(timers.current.start);
     timers.current.start = setTimeout(() => {
       if (startedAt.current || touched.current || document.hidden || navigator.onLine === false) return;
       const st = lastState.current;
       if (st && st.d > 0 && st.paused && !st.buffering) { setPhase('playing'); return; } // ready, just waiting for OK
-      fail(cur, 'didn’t start within 8 seconds');
-    }, START_LIMIT);
-  };
+      fail(cur, 'didn’t start in time');
+    }, ms);
+  }
 
   // previews/tests only (?demo): write the player's state into the address so a test can read it
   useEffect(() => {
@@ -340,17 +419,23 @@ export default function Player() {
   // something is always selected: the server's player as soon as it exists (keys go straight into it)
   const stage = useRef(null);
   useEffect(() => {
-    if (!tv || current?.mode === 'app' || phase === 'failed') return;
+    if (!tv || current?.mode === 'app' || phase === 'failed' || embedMode === 'b') return;
     setTimeout(() => (frame.current || stage.current)?.focus({ preventScroll: true }), 0);
-  }, [current, phase, tv]);
+  }, [current, phase, tv, embedMode]);
 
   // In server-player mode the keys belong to the server's player: make sure it has them.
   useEffect(() => pushKeyHandler((e) => {
     const cur = curRef.current;
-    if (!cur || cur.mode === 'app' || !frame.current) return false;
+    if (!cur || cur.mode === 'app' || !frame.current || embedRef.current === 'b') return false; // B: Film Club's controls have the keys
     const k = e.key;
     if (/^Media/.test(k)) { frame.current.contentWindow?.postMessage({ __fc: 'cmd', a: k === 'MediaPause' ? 'pause' : k === 'MediaPlay' ? 'play' : 'toggle' }, '*'); return true; }
-    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(k) && tv) { frame.current.focus(); return true; }
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(k) && tv) {
+      // the key was meant for the site's player: don't lose it, and don't skip a player the person is using
+      touched.current = true;
+      frame.current.focus();
+      try { frame.current.contentWindow?.postMessage({ __fc: 'key', key: k, repeat: e.repeat }, '*'); } catch {}
+      return true;
+    }
     return false;
   }), [tv]);
 
@@ -363,17 +448,39 @@ export default function Player() {
       if (cur && !startedAt.current) start(cur, position());
       else if (!cur && phase === 'failed') setAttempt((a) => a + 1);
     };
-    const vis = () => {
-      if (!document.hidden) return;
+    const vis = (e) => {
+      const hidden = e?.type === 'fc:background' ? true : e?.type === 'fc:foreground' ? false : document.hidden;
+      if (!hidden) {
+        // TV back from Home or sleep: start the same server again where it was
+        const back = suspended.current;
+        suspended.current = null;
+        if (back && alive.current) start(back.cand, back.at);
+        return;
+      }
       clearTimeout(timers.current.start); // asleep: never count it as a failure
       persist();
+      const cur = curRef.current;
+      if (tv && cur) {
+        // TV: Home or sleep releases the video completely (decoder, network, page); it comes back on return
+        suspended.current = { cand: cur, at: position() };
+        destroy();
+        return;
+      }
       frame.current?.contentWindow?.postMessage({ __fc: 'cmd', a: 'pause' }, '*');
     };
     window.addEventListener('offline', off);
     window.addEventListener('online', on);
     document.addEventListener('visibilitychange', vis);
-    return () => { window.removeEventListener('offline', off); window.removeEventListener('online', on); document.removeEventListener('visibilitychange', vis); };
+    window.addEventListener('fc:background', vis);
+    window.addEventListener('fc:foreground', vis);
+    return () => {
+      window.removeEventListener('offline', off); window.removeEventListener('online', on); document.removeEventListener('visibilitychange', vis);
+      window.removeEventListener('fc:background', vis); window.removeEventListener('fc:foreground', vis);
+    };
   });
+
+  // computer: the display stays awake only while the video plays
+  useKeepAwake(!tv && phase === 'playing' && !!current && framePlaying);
 
   const title = m ? (ep ? `${m.name} · S${ep.season}:E${ep.episode}` : m.name) : '';
   const epName = m && ep ? seasonsOf(m).find(([s]) => s === ep.season)?.[1]?.find((v) => v.number === ep.episode)?.name : '';
@@ -398,33 +505,51 @@ export default function Player() {
     );
   }
 
+  // a server that can skip, for when this one can't (keeps the position)
+  const onFindSeekable = (at) => {
+    const ok = queue.filter((c) => c.key !== current?.key && modeOf(PLATFORM, c.siteId)?.seek !== false);
+    const pick = ok.find((c) => !tried.current.has(c.key)) || ok[0];
+    if (pick) start(pick, at);
+  };
+  const serversWithNotes = queue.map((s) => {
+    const md = modeOf(PLATFORM, s.siteId);
+    return { ...s, modeNote: s.mode === 'app' ? 'Film Club player' : md?.mode === 'b' ? `Film Club controls${md.seek === false ? ' · can’t skip' : ''}` : md?.mode === 'c' ? 'Server’s own controls' : 'Server’s player' };
+  });
+  const artwork = m?.poster || m?.background || '';
+
   if (current?.mode === 'app') {
     return (
       <AppPlayer
         key={current.key + attempt}
+        tv={tv}
         cand={current}
         title={title}
         sub={epName}
         settings={settings}
-        servers={queue}
+        servers={serversWithNotes}
         next={next}
         offline={offline}
+        artwork={artwork}
         onStarted={onStarted}
         onTime={onTime}
         onEnded={onEnded}
         onFail={(why, at) => fail(current, why, at)}
         onBuffering={(secs) => { bufSecs.current += secs; }}
-        onPick={(s) => start(s, position())}
+        onPick={(s, at) => start(s, at ?? position())}
         onNext={goNext}
         onExit={exit}
+        onFindSeekable={queue.length > 1 ? onFindSeekable : null}
+        onPlaying={setFramePlaying}
       />
     );
   }
 
-  // Server player: the embed fills the screen. The notice sits *behind* it and only shows until the player paints.
+  // Server's page: the embed fills the screen. The notice sits *behind* it and only shows until the player
+  // paints. In mode B Film Club's controls lie over it and drive its video; in mode C nothing covers it.
+  const isB = embedMode === 'b' && current;
   return (
-    <div className={`player mode-embed ${tv ? '' : 'with-strip'}`}>
-      {!tv && (
+    <div className={`player mode-embed ${tv || isB ? '' : 'with-strip'} ${isB ? 'mode-b' : 'mode-c'}`}>
+      {!tv && !isB && (
         <div className="player-strip">
           <button className="player-back" onClick={exit} aria-label="Back"><IconLeft size={22} /></button>
           <div className="player-title"><strong>{title}</strong><span>{epName ? `${epName} · ` : ''}{current ? current.label : ''}</span></div>
@@ -449,8 +574,8 @@ export default function Player() {
             className="player-frame"
             src={current.url}
             title={`${title} via ${current.siteName}`}
-            tabIndex={0}
-            data-autofocus
+            tabIndex={isB ? -1 : 0}
+            data-autofocus={isB ? undefined : true}
             allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
             allowFullScreen
             referrerPolicy="origin"
@@ -458,233 +583,65 @@ export default function Player() {
             onLoad={onFrameLoad}
           />
         )}
+        {isB && bst && (
+          <SiteControls
+            tv={tv} cand={current} title={title} sub={epName} settings={settings} bst={bst} bcaps={bcaps}
+            cmd={cmd} bcues={bcues} cueTick={cueTick} servers={serversWithNotes} next={next} offline={offline}
+            started={!!startedAt.current} artwork={artwork}
+            onPick={(s, at) => start(s, at ?? position())} onNext={goNext} onExit={exit}
+            onFindSeekable={queue.length > 1 ? onFindSeekable : null}
+          />
+        )}
       </div>
     </div>
   );
 }
 
-/* ---------------------------------------------------------------------------------------------
- * App player (mode A): Film Club's own controls on a direct video link.
- * OK shows the controls / plays-pauses, Left/Right skip 10 s (faster when held), Back hides the
- * controls first and then leaves. Controls hide after 4 s. The video is fully released on exit.
- * ------------------------------------------------------------------------------------------- */
-function AppPlayer({ cand, title, sub, settings, servers, next, offline, onStarted, onTime, onEnded, onFail, onBuffering, onPick, onNext, onExit }) {
-  const video = useRef(null);
-  const playBtn = useRef(null);
-  const [st, setSt] = useState({ t: 0, d: 0, paused: true, buffering: true });
-  const [shown, setShown] = useState(true);
-  const [menu, setMenu] = useState(null); // null | 'subs' | 'audio' | 'servers'
-  const [tracks, setTracks] = useState([]);
-  const [audio, setAudio] = useState([]);
-  const hide = useRef(null);
-  const started = useRef(false);
-  const bufFrom = useRef(0);
-  const held = useRef({ key: '', n: 0, at: 0 });
-  const ui = useRef({});
-  ui.current = { shown, menu };
-
-  const poke = useCallback(() => {
-    setShown(true);
-    clearTimeout(hide.current);
-    hide.current = setTimeout(() => { if (!ui.current.menu && !video.current?.paused) setShown(false); }, HIDE_AFTER);
-  }, []);
-  // the selection starts on the progress bar (Left/Right skip, OK plays/pauses); Down reaches the buttons
-  const bar = useRef(null);
-  const focusPlay = () => setTimeout(() => (bar.current || playBtn.current)?.focus({ preventScroll: true }), 0);
-
-  // load the video (hardware decoding is the WebView's default for <video>), and release it completely on exit
-  useEffect(() => {
-    const v = video.current;
-    // (tests only: the preview server can't serve parts of a file, so load the sample whole to allow skipping)
-    if (cand.test) fetch(cand.url).then((r) => r.blob()).then((b) => { if (video.current === v) { v.src = URL.createObjectURL(b); v.play().catch(() => {}); } }).catch(() => { v.src = cand.url; });
-    else v.src = cand.url;
-    const at = cand.at || 0;
-    const onMeta = () => { if (at > 5 && Math.abs(v.currentTime - at) > 3) v.currentTime = at; refreshTracks(); };
-    v.addEventListener('loadedmetadata', onMeta);
-    v.play().catch(() => {});
-    const startTimer = setTimeout(() => { if (!started.current && !document.hidden && navigator.onLine !== false) onFail('didn’t start within 8 seconds'); }, START_LIMIT);
-    poke();
-    focusPlay();
-    return () => {
-      clearTimeout(startTimer);
-      clearTimeout(hide.current);
-      v.removeEventListener('loadedmetadata', onMeta);
-      try { v.pause(); v.removeAttribute('src'); v.load(); } catch {}
-    };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const refreshTracks = () => {
-    const v = video.current;
-    if (!v) return;
-    const tt = [...(v.textTracks || [])].filter((t) => t.kind === 'subtitles' || t.kind === 'captions');
-    setTracks(tt.map((t, i) => ({ i, label: t.label || t.language || `Track ${i + 1}`, lang: t.language || '', on: t.mode === 'showing' })));
-    const at = v.audioTracks ? [...v.audioTracks] : [];
-    setAudio(at.map((t, i) => ({ i, label: t.label || t.language || `Audio ${i + 1}`, on: t.enabled })));
-    // the profile's subtitle choice
-    if (settings.subtitles && tt.length && !tt.some((t) => t.mode === 'showing')) {
-      const lang = (settings.subtitleLang || 'en').toLowerCase();
-      const pick = tt.find((t) => (t.language || '').toLowerCase().startsWith(lang));
-      if (pick) { pick.mode = 'showing'; setTracks((x) => x.map((t) => ({ ...t, on: tt[t.i] === pick }))); }
-    }
+/*
+ * Mode B: Film Club's shared controls driving the site's own video through the bridge. Nothing is loaded
+ * twice: every button is a command to the one video in the site's page.
+ */
+function SiteControls({ tv, cand, title, sub, settings, bst, bcaps, cmd, bcues, cueTick, servers, next, offline, started, artwork, onPick, onNext, onExit, onFindSeekable }) {
+  const stRef = useRef(bst);
+  stRef.current = bst;
+  const caps = bcaps || {};
+  const st = { t: bst.t || 0, d: bst.d || 0, paused: !!bst.paused, buffering: !!bst.buffering, live: bst.live || null, rate: bst.rate || 1, vol: bst.vol ?? 1, muted: !!bst.muted };
+  const stream = {
+    tracks: (caps.tracks || []).map((t) => ({ ...t })),
+    cues: (id) => (Array.isArray(bcues.current[id]) ? bcues.current[id] : null), // 'site': the server's player shows them itself
+    apply: (id) => cmd('sub', { id: id || null }),
   };
-
-  // playback events
-  useEffect(() => {
-    const v = video.current;
-    const upd = () => setSt({ t: v.currentTime, d: v.duration || 0, paused: v.paused, buffering: v.readyState < 3 && !v.paused });
-    const playing = () => { started.current = true; bufFrom.current = 0; onStarted(); upd(); };
-    const waiting = () => { bufFrom.current = Date.now(); upd(); };
-    const time = () => {
-      onTime(v.currentTime, v.duration);
-      if (bufFrom.current && v.readyState >= 3) { onBuffering((Date.now() - bufFrom.current) / 1000); bufFrom.current = 0; }
-      upd();
-    };
-    const err = () => onFail('couldn’t play this video');
-    const ended = () => { upd(); onEnded(); };
-    const check = setInterval(() => {
-      if (bufFrom.current && started.current && navigator.onLine !== false && Date.now() - bufFrom.current > BUFFER_LIMIT * 1000) onFail('buffers too much', v.currentTime);
-    }, 1000);
-    const evs = { playing, waiting, timeupdate: time, pause: upd, play: upd, error: err, ended, durationchange: upd };
-    Object.entries(evs).forEach(([k, f]) => v.addEventListener(k, f));
-    v.textTracks?.addEventListener?.('addtrack', refreshTracks);
-    return () => { clearInterval(check); Object.entries(evs).forEach(([k, f]) => v.removeEventListener(k, f)); v.textTracks?.removeEventListener?.('addtrack', refreshTracks); };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // paused or a menu open: controls stay; playing again: they hide after 4 s
-  useEffect(() => { if (st.paused || menu) { clearTimeout(hide.current); setShown(true); } else poke(); }, [st.paused, menu, poke]);
-  useEffect(() => { const vis = () => { if (document.hidden) video.current?.pause(); }; document.addEventListener('visibilitychange', vis); return () => document.removeEventListener('visibilitychange', vis); }, []);
-
-  const toggle = () => { const v = video.current; if (v.paused) v.play().catch(() => {}); else v.pause(); };
-  const seek = (d) => { const v = video.current; v.currentTime = Math.max(0, Math.min((v.duration || 1e9) - 1, v.currentTime + d)); setSt((s) => ({ ...s, t: v.currentTime })); };
-  const step = (e) => {
-    const h = held.current;
-    const now = Date.now();
-    if (e.repeat && h.key === e.key && now - h.at < 600) h.n += 1; else h.n = 0;
-    h.key = e.key; h.at = now;
-    return h.n < 6 ? 10 : h.n < 16 ? 30 : 60; // held: speeds up
+  const subs = useSubs(settings, stream, cand.key);
+  // between the bridge's reports (4 a second), the time moves on by itself so subtitle lines land on time
+  const now = () => { const b = stRef.current; return (b.t || 0) + (b.paused || b.buffering ? 0 : ((performance.now() - b.at) / 1000) * (b.rate || 1)); };
+  const act = {
+    toggle: () => cmd('toggle'),
+    play: () => cmd('play'),
+    pause: () => cmd('pause'),
+    goto: (t) => cmd('goto', { t }),
+    rate: (r) => cmd('rate', { r }),
+    volume: (v) => cmd('volume', { v }),
+    mute: () => cmd('mute'),
+    audio: (id) => cmd('audio', { id }),
+    quality: (id) => cmd('quality', { id }),
+    now,
   };
-
-  // Back: close a menu, then hide the controls, then leave
-  const exitRef = useRef(onExit);
-  exitRef.current = onExit;
-  useEffect(() => pushBack(() => {
-    if (ui.current.menu) { setMenu(null); focusPlay(); return; }
-    if (ui.current.shown && !video.current?.paused) { clearTimeout(hide.current); setShown(false); return; }
-    exitRef.current();
-  }), []);
-
-  useEffect(() => pushKeyHandler((e) => {
-    const k = e.key;
-    if (k === 'MediaPlayPause' || k === ' ') { toggle(); poke(); return true; }
-    if (k === 'MediaPlay') { video.current.play().catch(() => {}); poke(); return true; }
-    if (k === 'MediaPause') { video.current.pause(); poke(); return true; }
-    if (k === 'MediaFastForward') { seek(step(e) * 3); poke(); return true; }
-    if (k === 'MediaRewind') { seek(-step(e) * 3); poke(); return true; }
-    if (ui.current.menu) return false;
-    const onBar = document.activeElement?.classList.contains('player-progress');
-    if ((k === 'ArrowLeft' || k === 'ArrowRight') && (!ui.current.shown || onBar)) { seek(k === 'ArrowLeft' ? -step(e) : step(e)); poke(); if (!onBar) focusPlay(); return true; }
-    if (k === 'Enter' && onBar) { toggle(); poke(); return true; }
-    if (!ui.current.shown) {
-      if (k === 'Enter') { toggle(); poke(); focusPlay(); return true; }
-      if (k === 'ArrowUp' || k === 'ArrowDown') { poke(); focusPlay(); return true; }
-      return false;
-    }
-    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(k)) poke();
-    return false;
-  }), [poke]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    if (!menu) return;
-    setTimeout(() => document.querySelector('.sources [data-autofocus]')?.focus({ preventScroll: true }), 0);
-  }, [menu]);
-
-  const setSub = (i) => {
-    [...(video.current.textTracks || [])].forEach((t, j) => { t.mode = j === i ? 'showing' : 'disabled'; });
-    refreshTracks(); setMenu(null); focusPlay();
+  const c = {
+    seek: !!caps.seek,
+    seekWhy: caps.live ? 'This live stream can’t be rewound' : 'This server’s player can’t skip',
+    rate: caps.rate !== false && !caps.live,
+    audio: caps.audio || [],
+    quality: caps.quality || [],
+    qualityWhy: 'Set by server',
   };
-  const setAudioTrack = (i) => {
-    [...(video.current.audioTracks || [])].forEach((t, j) => { t.enabled = j === i; });
-    refreshTracks(); setMenu(null); focusPlay();
-  };
-
-  useEffect(() => {
-    if (!DEMO) return;
-    const u = new URL(location.href);
-    const qs = new URLSearchParams(u.search);
-    qs.set('ap', `t:${Math.round(st.t)}|${st.paused ? 'paused' : 'playing'}|controls:${shown || menu ? 'shown' : 'hidden'}|subs:${tracks.filter((t) => t.on).map((t) => t.label).join(',') || 'off'}|focus:${(document.activeElement?.getAttribute('aria-label') || document.activeElement?.textContent || '').trim().slice(0, 20)}`);
-    u.search = qs.toString().replace(/=(&|$)/g, '$1');
-    history.replaceState(history.state, '', u.toString());
-  });
-  const pct = st.d ? Math.min(100, (st.t / st.d) * 100) : 0;
-  const subsOn = tracks.some((t) => t.on);
-  const showUi = shown || !!menu;
-
+  void cueTick;
   return (
-    <div className={`player mode-app ${showUi ? 'show-ui' : ''}`} onMouseMove={poke}>
-      <video ref={video} className="player-video" playsInline preload="auto" crossOrigin={cand.subs ? 'anonymous' : undefined}>
-        {(cand.subs || []).map((s, i) => <track key={i} kind="subtitles" src={s.url} srcLang={s.lang} label={s.label || s.lang} />)}
-      </video>
-      {(st.buffering || !started.current) && !offline && <div className="player-buffering" role="status"><span className="spinner" /><p>{started.current ? 'Buffering…' : `Loading ${cand.label}…`}</p></div>}
-      {offline && <div className="player-buffering" role="status"><p>You’re offline. Playback continues when the internet is back.</p></div>}
-
-      <div className="player-top" data-nav-layer={showUi && !menu ? true : undefined}>
-        <div className="player-top-row">
-          <button className="player-back" onClick={onExit} aria-label="Back"><IconLeft size={26} /></button>
-          <div className="player-title"><strong>{title}</strong><span>{sub ? `${sub} · ` : ''}{cand.label}{cand.quality ? ` · ${cand.quality}` : ''}</span></div>
-        </div>
-        <div className="player-bar">
-          <div className="player-progress-row">
-            <span className="player-time">{clock(st.t)}</span>
-            <div className="player-progress" ref={bar} data-autofocus tabIndex={0} role="slider" aria-label={`Position. Left and right skip 10 seconds, OK to ${st.paused ? 'play' : 'pause'}`} aria-valuemin={0} aria-valuemax={Math.round(st.d || 0)} aria-valuenow={Math.round(st.t)}>
-              <span style={{ width: `${pct}%` }} />
-            </div>
-            <span className="player-time">{st.d ? `−${clock(st.d - st.t)}` : ''}</span>
-          </div>
-          <div className="player-buttons">
-            <button className="pbtn" onClick={() => { seek(-10); poke(); }} aria-label="Back 10 seconds"><IconBack10 size={26} /></button>
-            <button className="pbtn big" ref={playBtn} onClick={() => { toggle(); poke(); }} aria-label={st.paused ? 'Play' : 'Pause'}>
-              {st.paused ? <IconPlay size={28} /> : <IconPause size={28} />}
-            </button>
-            <button className="pbtn" onClick={() => { seek(10); poke(); }} aria-label="Forward 10 seconds"><IconFwd10 size={26} /></button>
-            <span className="player-spacer" />
-            <button className={`pill-btn glass small ${subsOn ? 'on' : ''}`} onClick={() => setMenu('subs')}><IconSubs size={18} /> Subtitles{subsOn ? ' · On' : ''}</button>
-            {audio.length > 1 && <button className="pill-btn glass small" onClick={() => setMenu('audio')}>Audio</button>}
-            <button className="pill-btn glass small" onClick={() => setMenu('servers')}><IconLayers size={18} /> Change server</button>
-            {next && <button className="pill-btn white small" onClick={onNext}><IconNext size={16} /> Next episode</button>}
-          </div>
-        </div>
-      </div>
-
-      {menu && (
-        <aside className="sources" data-nav-layer aria-label={menu === 'subs' ? 'Subtitles' : menu === 'audio' ? 'Audio' : 'Servers'}>
-          <div className="sources-head">
-            <h2>{menu === 'subs' ? 'Subtitles' : menu === 'audio' ? 'Audio' : 'Change server'}</h2>
-            <button className="circle" onClick={() => { setMenu(null); focusPlay(); }} aria-label="Close">✕</button>
-          </div>
-          <div className="sources-list">
-            {menu === 'subs' && (
-              <>
-                <button className={`src-server ${!subsOn ? 'on' : ''}`} data-autofocus onClick={() => setSub(-1)}><span className="src-server-name">Off</span></button>
-                {tracks.map((t) => (
-                  <button key={t.i} className={`src-server ${t.on ? 'on' : ''}`} onClick={() => setSub(t.i)}>
-                    <span className="src-server-name">{t.label}</span>{t.lang && <span className="src-server-meta">{t.lang}</span>}
-                  </button>
-                ))}
-                {tracks.length === 0 && <p className="sources-note">This video has no subtitles. Change server to find one that does.</p>}
-              </>
-            )}
-            {menu === 'audio' && audio.map((t) => (
-              <button key={t.i} className={`src-server ${t.on ? 'on' : ''}`} data-autofocus={t.on || undefined} onClick={() => setAudioTrack(t.i)}><span className="src-server-name">{t.label}</span></button>
-            ))}
-            {menu === 'servers' && servers.map((s) => (
-              <button key={s.key} className={`src-server ${s.key === cand.key ? 'on' : ''}`} data-autofocus={s.key === cand.key || undefined} onClick={() => { setMenu(null); onPick(s); }}>
-                <span className="src-server-name">{s.label}{s.key === cand.key ? ' · playing' : ''}</span>
-                <span className="src-server-meta">{s.mode === 'app' ? 'Film Club player' : 'Server’s own player'}{s.quality ? ` · ${s.quality}` : ''}{s.subtitles ? ' · subtitles' : ''}</span>
-              </button>
-            ))}
-          </div>
-        </aside>
-      )}
+    <div className="player-b">
+      <Controls
+        tv={tv} title={title} sub={sub} cand={cand} st={st} caps={c} act={act} subs={subs}
+        servers={servers} next={next} offline={offline} started={started} artwork={artwork} modeLabel="Film Club controls"
+        onPick={onPick} onNext={onNext} onExit={onExit} onFindSeekable={onFindSeekable}
+      />
     </div>
   );
 }

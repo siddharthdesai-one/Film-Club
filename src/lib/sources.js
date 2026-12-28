@@ -4,7 +4,10 @@ const dataUrl = (name) => { if (import.meta.env.DEV) return './' + name; try { r
 // checks which ones answer on this device's network, and keeps the FMHY list up to date.
 import { DIRECT_PLAYERS, SERVERS, siteTemplateFor, fillTemplate } from '../data/registry.js';
 import { parseFmhyVideo, FMHY_SOURCE_URL } from './fmhyParser.js';
-import { getState, setDevice, setReach } from './store.js';
+import { getState, setDevice, setReach, modeOf } from './store.js';
+import { platformId } from './platform.js';
+
+const PLATFORM_ID = platformId();
 
 const REFRESH_MS = 12 * 60 * 60 * 1000; // re-read fmhy.net/video twice a day
 const REACH_TTL = 26 * 60 * 60 * 1000; // the idle daily check refreshes these
@@ -177,6 +180,14 @@ function score(c, settings) {
   if (c.mirror) s -= c.mirror * 2;
   if (c.kind === 'direct' && getState().device.lastGood?.[c.siteId] === c.key) s += 12; // the server of this player that worked last time
   if (stats.remoteOk === false) s -= 300; // couldn't be used with a remote on this TV: last
+  // what this platform found the server's player can do: Film Club controls, skipping and subtitles rank higher
+  // (small amounts, so a server that plays reliably still beats one that can skip but often fails)
+  const md = c.kind === 'direct' ? modeOf(PLATFORM_ID, c.siteId) : null;
+  if (md) {
+    if (md.mode === 'b') s += 10;
+    if (md.seek === true) s += 8; else if (md.seek === false) s -= 10;
+    if (md.subs > 0) s += 6;
+  }
   if (settings.subtitles && c.subtitles) s += 15;
   if (c.quality === '4K' && settings.preferQuality === '4K') s += 6;
   // what this device measured: fast-starting, smooth players rise; slow or buffering ones sink
@@ -208,9 +219,23 @@ export function rankedCandidates(groups, settings, isTv) {
     .sort((a, b) => b.score - a.score);
 }
 
+/** Can this device decode HEVC (H.265)? Windows only can with the HEVC extension and a supporting graphics card. */
+let hevc = null;
+export function hevcSupported() {
+  if (hevc != null) return hevc;
+  try {
+    const t = 'video/mp4; codecs="hvc1.1.6.L93.B0"';
+    hevc = !!(window.MediaSource?.isTypeSupported?.(t) || document.createElement('video').canPlayType(t));
+  } catch { hevc = false; }
+  return hevc;
+}
+
 /** App-player links: only use formats this device can decode (checked before playback starts). */
 export function playableHere(c) {
   if (c.mode !== 'app') return true;
+  // DASH needs a player library Film Club doesn't include; HEVC/H.265 isn't installed on every Windows PC
+  if (c.format === 'dash' || /\.mpd(\?|$)/i.test(c.url)) return false;
+  if (/hvc1|hev1/i.test(c.codecs || '') && !hevcSupported()) return false;
   const v = document.createElement('video');
   const isHls = c.format === 'hls' || /\.m3u8(\?|$)/i.test(c.url);
   const type = isHls ? 'application/vnd.apple.mpegurl' : c.format === 'webm' ? 'video/webm' : 'video/mp4';

@@ -3,7 +3,8 @@ import { useSettings, setSetting, useStore, update, setServerPref, setServerOrde
 import { sourcesInfo, refreshFromFmhy, onSourcesChange, loadSources, testServer, isResting, REST_AFTER_FAILS } from '../lib/sources.js';
 import { SERVERS } from '../data/registry.js';
 import { runFullCheck, checkStatus, onCheckProgress, stopCheck } from '../lib/backgroundCheck.js';
-import { platformName, tvModeEnabled, setTvMode, isElectron } from '../lib/platform.js';
+import { platformName, tvModeEnabled, setTvMode, isElectron, platformId } from '../lib/platform.js';
+import { subStyle, SUB_BACKGROUNDS, SUB_POSITIONS } from '../lib/subtitles.js';
 
 const LANGS = [['en', 'English'], ['hi', 'Hindi'], ['ta', 'Tamil'], ['te', 'Telugu'], ['ml', 'Malayalam'], ['kn', 'Kannada'], ['bn', 'Bengali'], ['mr', 'Marathi'], ['es', 'Spanish'], ['fr', 'French'], ['ko', 'Korean'], ['ja', 'Japanese']];
 
@@ -13,6 +14,20 @@ function Toggle({ label, hint, value, onChange }) {
       <span className="setting-text"><span>{label}</span>{hint && <small>{hint}</small>}</span>
       <input type="checkbox" className="switch" checked={!!value} onChange={(e) => onChange(e.target.checked)} />
     </label>
+  );
+}
+
+// a row of choices that works the same with a remote, a keyboard and a mouse
+function Choice({ label, value, options, onChange }) {
+  return (
+    <div className="setting">
+      <span className="setting-text"><span>{label}</span></span>
+      <span className="choice" role="radiogroup" aria-label={label}>
+        {options.map(([v, l]) => (
+          <button key={v} role="radio" aria-checked={value === v} className={`pill-btn small ${value === v ? 'white' : 'glass'}`} onClick={() => onChange(v)}>{l}</button>
+        ))}
+      </span>
+    </div>
   );
 }
 
@@ -45,9 +60,9 @@ export default function Settings() {
       <section className="settings-card">
         <h2>Playback</h2>
         <Toggle label="Switch servers automatically" hint="If a server doesn’t start or keeps buffering, Film Club moves on to the next one by itself. Turn off to stay on the server you picked." value={s.autoPick} onChange={(v) => setSetting('autoPick', v)} />
-        <Toggle label="Prefer sources with subtitles" hint="Sources that offer subtitles are tried first." value={s.subtitles} onChange={(v) => setSetting('subtitles', v)} />
+        <Toggle label="Subtitles on" hint="Turns subtitles on by themselves in your language, and tries servers that have them first. Film Club remembers what you pick in the player." value={s.subtitles} onChange={(v) => setSetting('subtitles', v)} />
         <label className="setting">
-          <span className="setting-text"><span>Subtitle language</span><small>Passed to players that support choosing it.</small></span>
+          <span className="setting-text"><span>Subtitle language</span><small>Picked by itself when a video has it.</small></span>
           <select className="season-select" value={s.subtitleLang} onChange={(e) => setSetting('subtitleLang', e.target.value)}>
             {LANGS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
@@ -60,7 +75,27 @@ export default function Settings() {
           </select>
         </label>
         <Toggle label="Play the next episode automatically" value={s.autoNext} onChange={(v) => setSetting('autoNext', v)} />
+        <Toggle label="Film Club controls on server players" hint="When a server’s player lets its own controls be hidden, Film Club’s controls (seek bar, subtitles, speed and more) work its video instead. Turn off to always use the server’s own controls." value={s.appControls !== false} onChange={(v) => setSetting('appControls', v)} />
         {!isElectron && !tvModeEnabled() && <Toggle label="Strict pop-up blocking" hint="Browser only. Stops players from opening ad tabs, but some players refuse to load with it on." value={s.strictPopups} onChange={(v) => setSetting('strictPopups', v)} />}
+      </section>
+
+      <section className="settings-card">
+        <h2>Subtitles</h2>
+        <p className="settings-note">How Film Club shows subtitles (in its own player, and on server players it controls).</p>
+        <Choice label="Text size" value={subStyle(s).size} options={[['small', 'Small'], ['medium', 'Medium'], ['large', 'Large'], ['xl', 'Extra large']]} onChange={(v) => setSetting('subSize', v)} />
+        <Choice label="Background" value={subStyle(s).bg} options={Object.entries(SUB_BACKGROUNDS)} onChange={(v) => setSetting('subBg', v)} />
+        <Choice label="Position" value={subStyle(s).pos} options={Object.entries(SUB_POSITIONS)} onChange={(v) => setSetting('subPos', v)} />
+        <div className="setting">
+          <span className="setting-text"><span>Timing</span><small>Move subtitles earlier or later in 0.25-second steps, if they don’t match the voices.</small></span>
+          <span className="sub-timing">
+            <button className="pill-btn glass small" onClick={() => setSetting('subOffset', subStyle(s).offset - 0.25)} aria-label="Subtitles 0.25 seconds earlier">− 0.25 s</button>
+            <span className="sub-offset">{subStyle(s).offset === 0 ? 'In sync' : `${subStyle(s).offset > 0 ? '+' : ''}${subStyle(s).offset.toFixed(2)} s`}</span>
+            <button className="pill-btn glass small" onClick={() => setSetting('subOffset', subStyle(s).offset + 0.25)} aria-label="Subtitles 0.25 seconds later">+ 0.25 s</button>
+          </span>
+        </div>
+        <div className="sub-preview" aria-hidden="true">
+          <div className={`fc-subs size-${subStyle(s).size} bg-${subStyle(s).bg} pos-bottom`}><span>This is how subtitles will look.</span></div>
+        </div>
       </section>
 
       <ServersCard />
@@ -128,6 +163,7 @@ function ServersCard() {
   const prefs = useStore((st) => st.device.serverPrefs) || {};
   const stats = useStore((st) => st.device.sourceStats);
   const lastGood = useStore((st) => st.device.lastGood) || {};
+  const modes = useStore((st) => st.device.playModes?.[platformId()]) || {};
   const [tests, setTests] = useState({});
   const ordered = SERVERS
     .map((x, i) => ({ ...x, i }))
@@ -174,7 +210,7 @@ function ServersCard() {
               <span className="server-info">
                 <b>{srv.name}</b>
                 <small>
-                  {srv.mode === 'app' ? 'Film Club player' : 'Server’s own player'}{srv.quality ? ` · ${srv.quality}` : ''}{srv.subtitles ? ' · subtitles' : ''}
+                  {srv.mode === 'app' ? 'Film Club player' : modes[srv.id]?.mode === 'b' ? `Film Club controls${modes[srv.id].seek === false ? ' (can’t skip)' : ''}` : modes[srv.id]?.mode === 'c' ? 'Server’s own controls' : 'Server’s own player'}{srv.quality ? ` · ${srv.quality}` : ''}{srv.subtitles ? ' · subtitles' : ''}
                   {ok + fail > 0 ? ` · worked ${ok} of ${ok + fail} times` : ''}{startup != null ? ` · starts in ~${Math.round(startup)} s` : ''}
                   {resting ? ' · resting' : ''}{lastGood[srv.id] ? ' · last worked here' : ''}
                   {tests[srv.id] ? ` · ${tests[srv.id]}` : ''}

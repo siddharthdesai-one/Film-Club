@@ -80,28 +80,86 @@ npm run tv:apk         # → android/app/build/outputs/apk/debug/app-debug.apk
    small boost. A server that fails 3 times in a row rests for 6 hours (it moves to the back, it isn't removed).
 2. Before playing, it checks the top six with one small request each (never by playing a video). Servers that don't
    answer move to the back.
-3. It plays the best one. If the page doesn't load within 12 seconds, or (in the apps) the video hasn't started 8
-   seconds after the page loaded, or it buffers for 12 seconds in a row, Film Club closes it completely and tries the
+3. It plays the best one. If the page doesn't load within 12 seconds, or (in the apps) no video shows up within 15
+   seconds of the page appearing, or the video hasn't started 8 seconds after it showed up, or it buffers for 12
+   seconds in a row (unless you're using that player yourself), Film Club closes it completely and tries the
    next one, from the same moment where possible. Each server is tried once per attempt, so it never loops. If none
    work you get one message with **Retry** and **Back**. If Film Club can't read a player (a plain browser), it never
    guesses that it failed; use **Change server**.
 
-## One player at a time
+## One player at a time, three ways to play
 
-There are two kinds of player, and Film Club picks the kind before playback starts:
+Each video plays in exactly one player, using the first way that works:
 
-- **Film Club player** (`mode: "app"`): for a direct video/HLS link. Film Club's own controls: OK shows them or
-  plays/pauses, Left/Right skip 10 seconds (faster when held), Back hides the controls and then leaves; subtitles,
-  audio tracks, quality, next episode and Change server. Controls hide after 4 seconds. The video is fully released
-  when you leave or switch.
-- **Server's own player** (`mode: "embed"`, all of today's servers): the server's page fills the screen with its own
-  controls, and Film Club draws nothing over it. Remote keys go straight into it (the apps add a small bridge,
-  `electron/frame-bridge.js`, so OK plays/pauses, Left/Right skip and Back always returns to the title's details).
-  **Change server** for these is on the details page, so nothing covers the video.
+- **A. Film Club player** (`mode: "app"`): a direct video/HLS link plays in Film Club's own `<video>`.
+- **B. Film Club controls on the site's video**: only the server's player page is available, but the bridge inside it
+  (`electron/frame-bridge.js`, placed in player pages by the desktop and TV apps) can drive its video and hide its
+  controls with the player's own settings: JW Player `setControls(false)`, Video.js `controls(false)`, the `<video>`
+  `controls` attribute, or, for players built from documented parts (Vidstack, Plyr, Artplayer), those parts. It then
+  checks nothing clickable is left over the video, and keeps checking: if the site's controls ever come back, Film Club
+  hands the video straight back (mode C). Film Club's controls work that same video; nothing is loaded twice.
+- **C. Site player**: the server's controls can't be hidden that way. Its page fills the screen with its own controls,
+  Film Club draws nothing over it, and remote keys go straight into it (OK plays/pauses, Left/Right skip, Back leaves).
+
+Film Club never bypasses DRM, logins, embed rules or browser security to get mode A or B. Every server page starts as
+C and switches to B only once the bridge confirms the site's controls are hidden, so two sets of controls never show.
+The mode each server ended up in is remembered per server **and per platform** (TV app, macOS app, Windows app),
+and servers whose video could skip and had subtitles rank a little higher. Settings › Servers shows it.
+
+### Controls (modes A and B)
+
+Play/pause, seek bar with elapsed and remaining time, back/forward 10 s, subtitles, audio track, quality, speed, next
+episode and Change server. A control the video doesn't support is greyed out with the reason under it, and the remote
+skips it (never a button that does nothing).
+
+- **TV remote:** OK shows the controls with Play/Pause selected; then OK presses the selected button. Play/Pause always
+  works. With the controls hidden, Left/Right jump 10 s; quick presses add up to one jump. On the seek bar, Left/Right
+  move a preview (faster while held) and show the target time, OK jumps there, Back cancels. Back: closes a menu,
+  then cancels a preview, then hides the controls, then leaves. Controls hide after 4 s (not while a menu is open or
+  you're choosing a time).
+- **Computer:** click or drag the seek bar (time shows on hover), click the picture to play/pause, double-click for
+  full screen. Space play/pause, Left/Right 10 s, Up/Down volume, M mute, C subtitles, F full screen, Esc leaves full
+  screen (shortcuts are off while typing). Controls and the cursor hide after 3 s without movement.
+- **Live streams:** seeking stays inside the available window, with **Go to live**. A server that can't skip offers
+  **Find a server that can**, which keeps your place.
+
+### Subtitles
+
+Film Club finds subtitle tracks in the video, in the site's player (including JW Player's subtitle files) and in files
+you add (**.srt or .vtt**, by link, from a file, from a USB drive on the TV, or dragged onto the player on a computer).
+It draws **one** subtitle layer itself, with the size, background, position and timing (0.25 s steps) from
+Settings › Subtitles, and switches the site's own captions off. Your language and on/off choice are remembered.
+Subtitles burned into the picture can't be turned off (and Film Club doesn't claim they can).
 
 The old player (its page, video, audio and network) is removed before the next one is created, and nothing is
-loaded in the background.
+loaded in the background. On the TV, Home or sleep releases the video completely; it comes back at the same moment.
+
+## Platforms
+
+One shared app (React, built with Vite): catalogue, server ranking and fallback, subtitle reading, settings and watch
+progress are the same everywhere. Each platform has its own thin layer, chosen at launch from how Film Club is running
+(never from the screen size):
+
+| | Android TV / Fire TV | macOS | Windows |
+| --- | --- | --- | --- |
+| Shell | Capacitor, Android System WebView | Electron (its own Chromium) | Electron (its own Chromium, no WebView2 needed) |
+| Input | D-pad and remote only | mouse, trackpad, keyboard | mouse, keyboard |
+| Player pages | bridge added to every frame at start | bridge added to every frame | same as macOS |
+| System | Leanback launcher, 320×180 banner, no touch needed | menu bar, Cmd+, Settings, Cmd+F Search, Cmd+W, Cmd+Q, native full screen, Now Playing and media keys | Ctrl+, Settings, Ctrl+F Search, F11, Alt+F4, snapping, media keys and the system media overlay |
+| Data | app storage | ~/Library/Application Support/Film Club (cache in ~/Library/Caches) | %APPDATA%\Film Club (cache in %LOCALAPPDATA%) |
+| Needs | Android 9 (API 28) or newer; Settings warns if the WebView is older than Chrome 84 | macOS 11 Big Sur or newer, Apple Silicon and Intel (universal) | Windows 10 or 11, x64 and Arm |
+
+The desktop apps remember the window's size and place (and move it back on screen if that monitor is gone), and keep
+the display awake only while a video is playing. Mode A plays MP4/WebM, and HLS where the system supports it. DASH and
+HEVC links are skipped where they can't be decoded (HEVC is checked before choosing a stream on Windows).
+
+**Signing:** the installers are unsigned. macOS: right-click › Open the first time; to remove that step you need an
+Apple Developer ID certificate, then notarisation (set `CSC_LINK`, `CSC_KEY_PASSWORD`, `APPLE_ID`,
+`APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID` as GitHub secrets and drop `CSC_IDENTITY_AUTO_DISCOVERY: false`).
+Windows: SmartScreen warns until the installer is signed with a code-signing certificate (`WIN_CSC_LINK`,
+`WIN_CSC_KEY_PASSWORD`). The Windows uninstaller removes the app and its data.
 
 Previews: add `?demo` to the address (e.g. `http://localhost:3000/?demo`) to open straight into a Guest profile, and
 `?demo&tv` for the TV layout. Tests: `?demo&testembeds` (first server broken, second plays), `?demo&testswitch`
-(12 test servers for switching) and `?demo&testapp` (the Film Club player on a sample video).
+(12 test servers for switching), `?demo&testapp` (the Film Club player on a sample video) and `?demo&testsite`
+(a site player Film Club can take over, one it can't, and a live stream).
