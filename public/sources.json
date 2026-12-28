@@ -1,6 +1,6 @@
 {
  "source": "https://fmhy.net/video",
- "updatedAt": "2026-12-27T06:22:11.401Z",
+ "updatedAt": "2026-12-28T09:59:51.031Z",
  "sections": {
   "Stream Aggregators": 93,
   "P-Stream Forks": 6,
@@ -8,65 +8,9 @@
   "Multi-Server": 37,
   "Anime Streaming": 78,
   "Cartoon Streaming": 9,
-  "Drama Streaming": 16
+  "Drama Streaming": 17
  },
  "sites": [
-  {
-   "id": "atlantic",
-   "name": "Atlantic",
-   "section": "aggregator",
-   "star": 2,
-   "features": {
-    "quality": "4K",
-    "dualAudio": true,
-    "subtitles": true,
-    "adToggle": true,
-    "popupFree": false,
-    "signup": false,
-    "sources": null,
-    "tags": [
-     "4K",
-     "Dual Audio",
-     "External Subs",
-     "Ad-Toggle"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "https://atlantic.st/",
-     "host": "atlantic.st"
-    }
-   ]
-  },
-  {
-   "id": "fprime",
-   "name": "fprime",
-   "section": "aggregator",
-   "star": 2,
-   "features": {
-    "quality": "4K",
-    "dualAudio": true,
-    "subtitles": true,
-    "adToggle": true,
-    "popupFree": false,
-    "signup": false,
-    "sources": null,
-    "tags": [
-     "4K",
-     "Dual Audio",
-     "External Subs",
-     "Ad-Toggle"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "https://fprime.at/",
-     "host": "fprime.at"
-    }
-   ]
-  },
   {
    "id": "shuttletv",
    "name": "ShuttleTV",
@@ -473,8 +417,8 @@
    "servers": [
     {
      "label": "Server 1",
-     "url": "https://7movies.mn/",
-     "host": "7movies.mn"
+     "url": "https://7movies.la/",
+     "host": "7movies.la"
     },
     {
      "label": "Server 2",
@@ -483,8 +427,8 @@
     },
     {
      "label": "Server 3",
-     "url": "https://7movies.la/",
-     "host": "7movies.la"
+     "url": "https://7movies.mn/",
+     "host": "7movies.mn"
     }
    ]
   },
@@ -593,6 +537,62 @@
      "label": "Server 1",
      "url": "https://bingebox.st/",
      "host": "bingebox.st"
+    }
+   ]
+  },
+  {
+   "id": "atlantic",
+   "name": "Atlantic",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://atlantic.st/",
+     "host": "atlantic.st"
+    }
+   ]
+  },
+  {
+   "id": "fprime",
+   "name": "fprime",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://fprime.at/",
+     "host": "fprime.at"
     }
    ]
   },
@@ -1046,6 +1046,11 @@
      "label": "Server 1",
      "url": "https://daoban.lol/",
      "host": "daoban.lol"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://daoban.mom/",
+     "host": "daoban.mom"
     }
    ]
   },
@@ -1072,12 +1077,17 @@
    "servers": [
     {
      "label": "Server 1",
-     "url": "https://moanatv.live/",
-     "host": "moanatv.live"
+     "url": "https://moana.st/",
+     "host": "moana.st"
     },
     {
      "label": "Server 2",
-     "url": "https://moanatv.lfmx.app/beta",
+     "url": "https://moanatv.live",
+     "host": "moanatv.live"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://moanatv.lfmx.app/new",
      "host": "moanatv.lfmx.app"
     }
    ]
@@ -1263,6 +1273,67 @@
      "label": "Server 2",
      "url": "https://watch.corsflix.dpdns.org",
      "host": "watch.corsflix.dpdns.org"
+    }
+   ]
+  },
+  {
+   "id": "bingr",
+   "name": "Bingr",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4k",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://bingr.st/home",
+     "host": "bingr.st"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://bingr.ac/home",
+     "host": "bingr.ac"
+    }
+   ]
+  },
+  {
+   "id": "snugtv",
+   "name": "SnugTV",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4k",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://snugtv.one/",
+     "host": "snugtv.one"
     }
    ]
   },
@@ -1460,67 +1531,6 @@
    ]
   },
   {
-   "id": "bingr",
-   "name": "Bingr",
-   "section": "aggregator",
-   "star": 0,
-   "features": {
-    "quality": "4K",
-    "dualAudio": true,
-    "subtitles": true,
-    "adToggle": true,
-    "popupFree": false,
-    "signup": false,
-    "sources": null,
-    "tags": [
-     "4k",
-     "Dual Audio",
-     "External Subs",
-     "Ad-Toggle"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "https://bingr.st/home",
-     "host": "bingr.st"
-    },
-    {
-     "label": "Server 2",
-     "url": "https://bingr.ac/home",
-     "host": "bingr.ac"
-    }
-   ]
-  },
-  {
-   "id": "snugtv",
-   "name": "SnugTV",
-   "section": "aggregator",
-   "star": 0,
-   "features": {
-    "quality": "4K",
-    "dualAudio": true,
-    "subtitles": true,
-    "adToggle": true,
-    "popupFree": false,
-    "signup": false,
-    "sources": null,
-    "tags": [
-     "4k",
-     "Dual Audio",
-     "External Subs",
-     "Ad-Toggle"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "https://snugtv.one/",
-     "host": "snugtv.one"
-    }
-   ]
-  },
-  {
    "id": "cinemaos",
    "name": "CinemaOS",
    "section": "aggregator",
@@ -1598,7 +1608,7 @@
   },
   {
    "id": "4movie",
-   "name": "4Movie",
+   "name": "4movie",
    "section": "aggregator",
    "star": 0,
    "features": {
@@ -1931,32 +1941,6 @@
    ]
   },
   {
-   "id": "streamlyfun",
-   "name": "StreamlyFun",
-   "section": "aggregator",
-   "star": 0,
-   "features": {
-    "quality": "4K",
-    "dualAudio": false,
-    "subtitles": false,
-    "adToggle": false,
-    "popupFree": true,
-    "signup": false,
-    "sources": null,
-    "tags": [
-     "4K",
-     "Popup + Redirect Free"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "https://streamlyfun.nl/",
-     "host": "streamlyfun.nl"
-    }
-   ]
-  },
-  {
    "id": "bowd",
    "name": "Bowd",
    "section": "aggregator",
@@ -2169,6 +2153,31 @@
      "label": "Server 1",
      "url": "https://willowmovies.com/",
      "host": "willowmovies.com"
+    }
+   ]
+  },
+  {
+   "id": "streamlyfun",
+   "name": "StreamlyFun",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://streamlyfun.nl/",
+     "host": "streamlyfun.nl"
     }
    ]
   },
@@ -2751,6 +2760,11 @@
      "label": "Server 3",
      "url": "https://aether.ist/",
      "host": "aether.ist"
+    },
+    {
+     "label": "Server 4",
+     "url": "https://aether.bar/",
+     "host": "aether.bar"
     }
    ]
   },
@@ -3895,6 +3909,36 @@
    ]
   },
   {
+   "id": "aurorascreen",
+   "name": "AuroraScreen",
+   "section": "multi",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 4,
+    "tags": [
+     "4 Sources"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.aurorascreen.mov/",
+     "host": "aurorascreen.mov"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://www.aurorascreen.org/",
+     "host": "aurorascreen.org"
+    }
+   ]
+  },
+  {
    "id": "primeshows",
    "name": "Primeshows",
    "section": "multi",
@@ -4020,36 +4064,6 @@
      "label": "Server 1",
      "url": "https://fireflix4.pages.dev/",
      "host": "fireflix4.pages.dev"
-    }
-   ]
-  },
-  {
-   "id": "aurorascreen",
-   "name": "AuroraScreen",
-   "section": "multi",
-   "star": 0,
-   "features": {
-    "quality": null,
-    "dualAudio": false,
-    "subtitles": false,
-    "adToggle": false,
-    "popupFree": false,
-    "signup": false,
-    "sources": 4,
-    "tags": [
-     "4 Sources"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "https://www.aurorascreen.mov/",
-     "host": "aurorascreen.mov"
-    },
-    {
-     "label": "Server 2",
-     "url": "https://www.aurorascreen.org/",
-     "host": "aurorascreen.org"
     }
    ]
   },
@@ -5204,6 +5218,11 @@
      "label": "Server 3",
      "url": "https://ani.vg/",
      "host": "ani.vg"
+    },
+    {
+     "label": "Server 4",
+     "url": "https://ani.pm",
+     "host": "ani.pm"
     }
    ]
   },
@@ -7219,8 +7238,8 @@
    "servers": [
     {
      "label": "Server 1",
-     "url": "https://dramahq.tv/",
-     "host": "dramahq.tv"
+     "url": "https://dramahq.to/",
+     "host": "dramahq.to"
     }
    ]
   },
@@ -7299,6 +7318,32 @@
      "label": "Server 1",
      "url": "https://kissasian.com.gr/",
      "host": "kissasian.com.gr"
+    }
+   ]
+  },
+  {
+   "id": "amasian",
+   "name": "Amasian",
+   "section": "drama",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "TV",
+     "Movies"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://amasian.tv/",
+     "host": "amasian.tv"
     }
    ]
   },
