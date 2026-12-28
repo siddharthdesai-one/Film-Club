@@ -60,7 +60,7 @@ document.addEventListener('focusin', (e) => {
 
 function pickNearest(list, a, dir, active) {
   // Up/Down onto a line of ordinary buttons (not titles): land on the first button of that line
-  const TILE = '.card-btn, .similar-card, .profile-tile, .episode, .top10-item';
+  const TILE = '.card-btn, .similar-card, .profile-tile, .episode, .top10-item, .osk-key';
   if ((dir === 'up' || dir === 'down') && active && !active.matches(TILE)) {
     const ahead = list.filter(({ r }) => (dir === 'down' ? r.top >= a.bottom - 4 : r.bottom <= a.top + 4));
     if (ahead.length) {
@@ -77,6 +77,8 @@ function pickNearest(list, a, dir, active) {
   const ac = { x: a.left + a.width / 2, y: a.top + a.height / 2 };
   for (const { el, r } of list) {
     let gap; let cross;
+    // Left/Right only move along the same line (never diagonally down into a row below)
+    if ((dir === 'left' || dir === 'right') && (r.bottom <= a.top + 2 || r.top >= a.bottom - 2)) continue;
     if (dir === 'left') { if (r.right > a.left + 4) continue; gap = a.left - r.right; cross = Math.abs(r.top + r.height / 2 - ac.y); }
     else if (dir === 'right') { if (r.left < a.right - 4) continue; gap = r.left - a.right; cross = Math.abs(r.top + r.height / 2 - ac.y); }
     else if (dir === 'up') { if (r.bottom > a.top + 4) continue; gap = a.top - r.bottom; cross = Math.max(0, r.left - ac.x, ac.x - r.right); }
@@ -159,7 +161,8 @@ function reveal(el) {
   let target = cur + (r.top - top0) - vh * anchor;
   // never let the selected thing hang off the bottom of the screen
   const er = el.getBoundingClientRect();
-  if (er.bottom - top0 - (target - cur) > vh - 12) target = cur + er.bottom - top0 - vh + 24;
+  const safe = isTv() ? Math.round(vh * 0.05) : 12; // TV: keep it out of the bottom 5% (overscan)
+  if (er.bottom - top0 - (target - cur) > vh - safe) target = cur + er.bottom - top0 - vh + safe + 12;
   go(target);
 }
 
@@ -167,6 +170,8 @@ function reveal(el) {
 const pageKey = () => (location.hash || '#/').split('?')[0];
 const memory = new Map();
 let restoring = false;
+let provisional = null; // focus placed while the screen was still loading
+let starting = false;
 const navIdOf = (el) => el.getAttribute('data-nav-id') || `${el.tagName}:${(el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60)}`;
 
 document.addEventListener('focusin', (e) => {
@@ -206,14 +211,23 @@ export function restoreFocus(key = pageKey()) {
 export function focusContentStart() {
   if (!isTv()) return;
   const started = Date.now();
+  const was = document.activeElement;
+  starting = true;
   const tick = () => {
-    if (document.querySelector('[data-nav-layer]')) return; // a pop-up took over
+    if (document.querySelector('[data-nav-layer]')) { starting = false; return; } // a pop-up took over
+    const now = document.activeElement;
+    // the person already moved somewhere else: never pull the selection away from them
+    if (now && now !== was && now !== document.body && now.isConnected) { starting = false; return; }
     const main = document.querySelector('main');
     const auto = main?.querySelector('[data-autofocus]');
-    const el = (auto && auto.getBoundingClientRect().width > 1 ? auto : null)
-      || (main && candidates(main).find((c) => c.r.top >= 0 && c.r.top < window.innerHeight)?.el);
-    if (el) { el.focus({ preventScroll: true }); return; }
+    if (auto && auto.getBoundingClientRect().width > 1) { starting = false; provisional = null; auto.focus({ preventScroll: true }); return; }
+    // the hero is still loading: wait for its Play button rather than parking the selection lower down
+    if (main?.querySelector('.hero-skeleton') && Date.now() - started < 4000) { setTimeout(tick, 120); return; }
+    const el = main && candidates(main).find((c) => c.r.top >= 0 && c.r.top < window.innerHeight)?.el;
+    // a stand-in until the screen's main button appears (it takes over unless the person has moved)
+    if (el) { starting = false; provisional = el; el.focus({ preventScroll: true }); return; }
     if (Date.now() - started < 3000) setTimeout(tick, 120);
+    else starting = false;
   };
   setTimeout(tick, 60);
 }
@@ -225,22 +239,29 @@ export function exitOrBack() {
   else history.back();
 }
 
-/** Netflix-style Back on a main screen: first to the top, then to the menu, then Home, then out. */
-export function screenBack(isHome, goHome) {
+/**
+ * Back on a main screen (after pop-ups have had their turn):
+ * the open side menu closes first; then Back goes to the previous screen, or Home if there isn't one;
+ * on Home it first returns to the top, then asks before leaving the app.
+ */
+export function screenBack(isHome, goPrev, goHome) {
   const a = document.activeElement;
   const inMenu = a && a.isConnected && zoneOf(a) === 'menu';
-  if (inMenu) { if (isHome) exitOrBack(); else goHome(); return; }
+  if (inMenu) {
+    const back = lastContent && lastContent.isConnected ? lastContent : null;
+    if (back) { back.focus({ preventScroll: true }); reveal(back); return; }
+    const main = document.querySelector('main');
+    if (main && candidates(main).length) { focusContentStart(); return; }
+    // nothing on this screen to go back to: carry on to the previous screen (never stuck)
+  }
+  if (!isHome) { if (!goPrev()) goHome(); return; }
   const first = document.querySelector('main [data-autofocus]') || (document.querySelector('main') && candidates(document.querySelector('main'))[0]?.el);
   if (window.scrollY > 4 || (first && a !== first)) {
     window.scrollTo(0, 0);
     if (first) first.focus({ preventScroll: true });
     return;
   }
-  const menu = document.querySelector('[data-nav-zone="menu"]');
-  const items = menu ? candidates(menu).map((c) => c.el) : [];
-  const menuItem = items.find((el) => el.classList.contains('active')) || items[0];
-  if (menuItem) menuItem.focus({ preventScroll: true });
-  else if (isHome) exitOrBack(); else goHome();
+  window.dispatchEvent(new CustomEvent('fc:confirm-exit'));
 }
 
 function focusEl(el) {
@@ -257,12 +278,41 @@ function scrollInstead(dir, from) {
   const max = el.scrollHeight - el.clientHeight;
   if (dir === 'down' && el.scrollTop >= max - 2) return false;
   if (dir === 'up' && el.scrollTop <= 0) return false;
-  const step = (box ? box.clientHeight : window.innerHeight) * 0.45 * (dir === 'down' ? 1 : -1);
-  (box || window).scrollBy({ top: step, behavior: isTv() ? 'auto' : 'smooth' });
+  const vh = box ? box.clientHeight : window.innerHeight;
+  let step = vh * 0.45;
+  if (isTv() && from) {
+    // on TV the selection must never leave the screen: only scroll as far as keeps it in view
+    const r = from.getBoundingClientRect();
+    const top0 = box ? box.getBoundingClientRect().top : 0;
+    const room = dir === 'down' ? r.top - top0 - vh * 0.06 : vh * 0.94 - (r.bottom - top0);
+    step = Math.min(step, room);
+    if (step < 24) return false;
+  }
+  (box || window).scrollBy({ top: step * (dir === 'down' ? 1 : -1), behavior: isTv() ? 'auto' : 'smooth' });
   return true;
 }
 
-function move(dir) {
+// Titles still loading below: wait for them (briefly) instead of scrolling away from the selection.
+let pendingMove = null;
+function waitForContent(dir, from) {
+  const loading = [...document.querySelectorAll('main .skeleton')].some((s) => {
+    const r = s.getBoundingClientRect();
+    return dir === 'down' ? r.top >= from.getBoundingClientRect().bottom - 4 : r.bottom <= from.getBoundingClientRect().top + 4;
+  });
+  if (!loading) return false;
+  clearTimeout(pendingMove);
+  const started = Date.now();
+  const retry = () => {
+    if (document.activeElement !== from) return; // the person moved on
+    const r = move(dir, true);
+    if (r === 'moved') return;
+    if (Date.now() - started < 2500) pendingMove = setTimeout(retry, 150);
+  };
+  pendingMove = setTimeout(retry, 150);
+  return true;
+}
+
+function move(dir, isRetry = false) {
   const root = scope();
   const active = document.activeElement;
   if (!active || active === document.body || !root.contains(active) || !active.isConnected) {
@@ -285,7 +335,7 @@ function move(dir) {
   const all = candidates(root);
   let list = all.filter((c) => c.el !== active && zoneOf(c.el) === zone);
   // coming down from a row of titles, skip the next row's Movies/Shows switch and land on its titles
-  if (track && dir === 'down') {
+  if (dir === 'down' && !active.closest('.row-head')) { // from a row or the hero: straight to the titles
     const noHeads = list.filter((c) => !c.el.closest('.row-head'));
     if (pickNearest(noHeads, a, dir, active)) list = noHeads;
   }
@@ -301,22 +351,46 @@ function move(dir) {
       best = back ? lastContent : (others.find((c) => c.el.hasAttribute('data-autofocus'))?.el || pickNearest(others, a, dir));
     }
   }
-  // moving up/down into another row lands on the first title showing in that row (where you left it)
+  // moving up/down into another row lands on the title you last had selected in that row
+  // (or the first one showing, if you haven't been there yet)
   const toTrack = best?.closest('[data-row]');
   if (toTrack && toTrack !== track && (dir === 'up' || dir === 'down')) {
+    const want = toTrack.getAttribute('data-last-idx');
+    const remembered = want != null ? toTrack.querySelector(`[data-idx="${want}"] .card-btn`) : null;
     const tl = toTrack.getBoundingClientRect().left;
-    const first = [...toTrack.querySelectorAll('.card-btn')].find((b) => b.getBoundingClientRect().left >= tl - 2);
+    const first = remembered || [...toTrack.querySelectorAll('.card-btn')].find((b) => b.getBoundingClientRect().left >= tl - 2);
     if (first) best = first;
   }
   // entering a Movies/Shows switch lands on the option that's already chosen
   const seg = best?.closest('.seg, .tabs-mini');
   if (seg && !active.closest('.seg, .tabs-mini')) best = seg.querySelector('.on') || best;
-  if (best) return focusEl(best);
+  if (best) { focusEl(best); return isRetry ? 'moved' : true; }
+  if (isRetry) return false;
   if (zone !== 'content') return dir === 'up' || dir === 'down';
+  if (isTv() && waitForContent(dir, active)) return true;
   return scrollInstead(dir, active) || dir === 'up' || dir === 'down';
 }
 
 const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+let busy = false;
+
+// ---------- the selection never disappears (TV) ----------
+// If the selected thing vanishes (a list reloads, a pop-up closes), put the selection back on the last
+// thing that was selected, or the nearest sensible control, so there is always exactly one.
+let lastFocused = null;
+document.addEventListener('focusin', (e) => { if (e.target instanceof Element && e.target !== document.body) lastFocused = e.target; });
+function guardFocus() {
+  if (!isTv() || restoring || starting) return;
+  const a = document.activeElement;
+  if (a && a !== document.body && a.isConnected) return;
+  const root = scope();
+  if (lastFocused && lastFocused.isConnected && root.contains(lastFocused) && shown(lastFocused)) { lastFocused.focus({ preventScroll: true }); return; }
+  const list = candidates(root);
+  const auto = root.querySelector('[data-autofocus]');
+  const onScreen = list.filter((c) => c.r.top >= 0 && c.r.bottom <= window.innerHeight && zoneOf(c.el) === 'content');
+  const el = (auto && list.find((c) => c.el === auto)?.el) || onScreen[0]?.el || list[0]?.el;
+  if (el) el.focus({ preventScroll: true });
+}
 
 export function installSpatialNav() {
   window.addEventListener('keydown', (e) => {
@@ -327,8 +401,14 @@ export function installSpatialNav() {
     const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') && !['range', 'checkbox', 'radio'].includes(t.type);
     const dir = KEYS[e.key];
     if (dir) {
+      provisional = null;
       if (typing && (dir === 'left' || dir === 'right')) return;
       if (t?.tagName === 'SELECT' && !isTv()) return;
+      // holding a key: at most one move per drawn frame, so a slow TV never builds up a backlog of moves
+      // (separate presses, however quick, always move)
+      if (busy && e.repeat) { e.preventDefault(); return; }
+      busy = true;
+      requestAnimationFrame(() => { busy = false; });
       if (move(dir) || isTv()) e.preventDefault();
       return;
     }
@@ -343,13 +423,16 @@ export function installSpatialNav() {
     }
   }, true);
 
+  setInterval(guardFocus, 400);
+  document.addEventListener('focusout', () => setTimeout(guardFocus, 200));
+
   // Android TV / Fire TV hardware Back button (native app)
   const cap = window.Capacitor;
   if (cap?.isNativePlatform?.() && cap.Plugins?.App) {
     cap.Plugins.App.addListener('backButton', () => {
       if (goBack()) return;
       if (location.hash && location.hash !== '#/' && location.hash !== '#/browse') history.back();
-      else cap.Plugins.App.exitApp();
+      else window.dispatchEvent(new CustomEvent('fc:confirm-exit'));
     });
   }
   // Desktop app: Escape pressed while the video player has focus
@@ -361,5 +444,5 @@ export function autofocusIfIdle(el) {
   if (!isTv() || !el) return;
   if (restoring || document.querySelector('[data-nav-layer]')) return;
   const a = document.activeElement;
-  if (!a || a === document.body || !a.isConnected) el.focus({ preventScroll: true });
+  if (!a || a === document.body || !a.isConnected || (provisional && a === provisional)) { provisional = null; el.focus({ preventScroll: true }); }
 }

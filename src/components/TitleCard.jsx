@@ -1,28 +1,36 @@
-import React, { useState } from 'react';
+import React, { memo, useState } from 'react';
 import { useOpenTitle } from '../lib/nav.js';
-import { useProfileData, toggleMyList, removeProgress } from '../lib/store.js';
+import { useStore, toggleMyList, removeProgress } from '../lib/store.js';
 import { bigPoster } from '../lib/catalog.js';
 import { IconPlus, IconCheck, IconX } from './Icons.jsx';
 
 /**
  * Poster card (default), wide card (`wide`, `continue`) or numbered Top 10 card.
- * Hover / focus reveals the title, rating and quick actions.
+ * Focus (or hover with a mouse) reveals the title and rating.
+ * Each card only listens to the two small facts it shows (in My List? how far watched?), so saving
+ * progress or list changes doesn't redraw every poster on the screen.
  */
-export default function TitleCard({ m, variant, rank, navKey = 'grid' }) {
+function TitleCard({ m, variant, rank, navKey = 'grid', idx }) {
   const open = useOpenTitle();
-  const data = useProfileData();
   const [logoOk, setLogoOk] = useState(true);
-  const inList = data?.myList?.some((x) => x.id === m.id);
-  const prog = data?.progress?.[m.id];
+  const [imgOk, setImgOk] = useState(true);
   const isContinue = variant === 'continue';
+  const inList = useStore((s) => !!s.current && !!s.data[s.current]?.myList?.some((x) => x.id === m.id));
+  const progKey = useStore((s) => {
+    if (!isContinue || !s.current) return '';
+    const p = s.data[s.current]?.progress?.[m.id];
+    if (!p) return '';
+    const pct = p.duration ? Math.min(100, Math.max(3, Math.round((p.position / p.duration) * 100))) : 6;
+    return `${pct}|${p.season != null ? `S${p.season} · E${p.episode}` : ''}`;
+  });
+  const [pct, epLabel] = progKey ? progKey.split('|') : ['6', ''];
   const wide = variant === 'wide' || isContinue;
-  const pct = prog?.duration ? Math.min(100, Math.max(3, Math.round((prog.position / prog.duration) * 100))) : 6;
   const year = (m.releaseInfo || m.year || '').toString().slice(0, 4);
-  const ep = isContinue && prog?.season != null ? { season: prog.season, episode: prog.episode } : null;
   const rating = Number(m.imdbRating);
+  const src = wide ? m.background || m.poster : bigPoster(m.poster);
 
   return (
-    <div className={`card ${wide ? 'card-wide' : ''} ${rank ? 'card-ranked' : ''}`}>
+    <div className={`card ${wide ? 'card-wide' : ''} ${rank ? 'card-ranked' : ''}`} data-idx={idx}>
       {rank && <span className="rank" aria-hidden="true">{rank}</span>}
       <button
         className="card-btn"
@@ -30,9 +38,11 @@ export default function TitleCard({ m, variant, rank, navKey = 'grid' }) {
         onClick={() => open(m)}
         aria-label={`${m.name}${rating ? `, IMDb ${rating.toFixed(1)}` : ''}${isContinue ? ', continue watching' : ''}`}
       >
-        <span className="card-img" style={{ backgroundImage: `url(${wide ? m.background || m.poster : bigPoster(m.poster)})` }} />
+        {src && imgOk
+          ? <img className="card-img" src={src} alt="" loading="lazy" decoding="async" draggable="false" onError={() => setImgOk(false)} />
+          : <span className="card-img card-img-missing">{m.name}</span>}
         {wide && (m.logo && logoOk
-          ? <img className="card-logo" src={m.logo} alt="" loading="lazy" onError={() => setLogoOk(false)} />
+          ? <img className="card-logo" src={m.logo} alt="" loading="lazy" decoding="async" onError={() => setLogoOk(false)} />
           : <span className="card-name">{m.name}</span>)}
         {rating > 0 && <span className="card-rating"><span className="star-y">★</span> {rating.toFixed(1)}</span>}
         <span className="card-veil">
@@ -41,7 +51,7 @@ export default function TitleCard({ m, variant, rank, navKey = 'grid' }) {
         </span>
         {isContinue && (
           <span className="card-progress-wrap">
-            {ep && <span className="card-ep">S{ep.season} · E{ep.episode}</span>}
+            {epLabel && <span className="card-ep">{epLabel}</span>}
             <span className="card-progress"><span style={{ width: `${pct}%` }} /></span>
           </span>
         )}
@@ -53,3 +63,5 @@ export default function TitleCard({ m, variant, rank, navKey = 'grid' }) {
     </div>
   );
 }
+
+export default memo(TitleCard);

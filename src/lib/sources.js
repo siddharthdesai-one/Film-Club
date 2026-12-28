@@ -2,7 +2,7 @@
 const dataUrl = (name) => { if (import.meta.env.DEV) return './' + name; try { return new URL(['..', name].join('/'), import.meta.url).href; } catch { return './' + name; } };
 // Turns FMHY's site list + Film Club's direct players into ranked, playable sources for a title,
 // checks which ones answer on this device's network, and keeps the FMHY list up to date.
-import { DIRECT_PLAYERS, siteTemplateFor, fillTemplate } from '../data/registry.js';
+import { DIRECT_PLAYERS, SERVERS, siteTemplateFor, fillTemplate } from '../data/registry.js';
 import { parseFmhyVideo, FMHY_SOURCE_URL } from './fmhyParser.js';
 import { getState, setDevice, setReach } from './store.js';
 
@@ -122,6 +122,8 @@ export function sourceGroups(meta, ep, settings, startAt = 0) {
         label: p.servers.length > 1 ? `${p.name} · Server ${i + 1}` : p.name,
         origin: new URL(base).origin, host, url: fillTemplate(base, tpl, v),
         subtitles: p.subtitles, quality: p.quality, star: 0, deep: true, progressEvents: !!p.progressEvents,
+        mode: p.mode || 'embed', priority: p.priority ?? 50, mirror: i, enabledByDefault: p.enabled !== false,
+        format: p.format, codecs: p.codecs,
       });
     });
   }
@@ -146,9 +148,35 @@ export function sourceGroups(meta, ep, settings, startAt = 0) {
   return groups;
 }
 
+export const REST_AFTER_FAILS = 3; // a server that fails this many times in a row rests...
+export const REST_MS = 6 * 3600e3; // ...for this long (it stays in the list, just at the back)
+
+export function isResting(key) {
+  const st = getState().device.sourceStats[key];
+  return !!(st && (st.streak || 0) >= REST_AFTER_FAILS && Date.now() - (st.last || 0) < REST_MS);
+}
+
+/** Is this player switched on (Settings > Servers), and where did the person put it in the order? */
+export function serverPref(siteId) {
+  const def = SERVERS.find((x) => x.id === siteId);
+  const p = getState().device.serverPrefs?.[siteId] || {};
+  return { enabled: p.enabled ?? (def ? def.enabled !== false : true), order: p.order ?? null };
+}
+
+/**
+ * Start from the configured order (servers.json, or the person's own order from Settings), then move
+ * servers up or down by what this TV has seen: success rate, how fast they start, how much they buffer,
+ * whether they answer on this network. Direct video links (app player) beat embeds for the same title.
+ */
 function score(c, settings) {
   const stats = getState().device.sourceStats[c.key] || { ok: 0, fail: 0 };
+  const pref = serverPref(c.siteId);
   let s = c.kind === 'direct' ? 100 : c.deep ? 55 + c.star * 10 : 0;
+  if (c.kind === 'direct') s += pref.order != null ? 400 - pref.order * 40 : 200 - (c.priority || 50) * 8;
+  if (c.mode === 'app') s += 30;
+  if (c.mirror) s -= c.mirror * 2;
+  if (c.kind === 'direct' && getState().device.lastGood?.[c.siteId] === c.key) s += 12; // the server of this player that worked last time
+  if (stats.remoteOk === false) s -= 300; // couldn't be used with a remote on this TV: last
   if (settings.subtitles && c.subtitles) s += 15;
   if (c.quality === '4K' && settings.preferQuality === '4K') s += 6;
   // what this device measured: fast-starting, smooth players rise; slow or buffering ones sink
@@ -159,6 +187,7 @@ function score(c, settings) {
   if (c.kind === 'site' && c.isTv && !c.episodeLevel) s -= 20;
   s += Math.min(stats.ok, 5) * 8 - Math.min(stats.fail, 5) * 18;
   if (stats.lastOk === false && Date.now() - (stats.last || 0) < 3 * 3600e3) s -= 25;
+  if (isResting(c.key)) s -= 600;
   const r = reachState(c.host);
   if (r === 'blocked') s -= 1000;
   else if (r === 'seed-blocked') s -= 40;
@@ -173,13 +202,38 @@ function score(c, settings) {
  */
 export function rankedCandidates(groups, settings, isTv) {
   const all = groups.flatMap((g) => g.servers.map((s) => ({ ...s, isTv })));
-  return all.filter((c) => c.kind === 'direct').map((c) => ({ ...c, score: score(c, settings) })).sort((a, b) => b.score - a.score);
+  return all
+    .filter((c) => c.kind === 'direct' && serverPref(c.siteId).enabled && playableHere(c))
+    .map((c) => ({ ...c, score: score(c, settings) }))
+    .sort((a, b) => b.score - a.score);
 }
 
-/** Check the best few in parallel and return them in order with the unreachable ones removed. */
-export async function pickPlayable(candidates, max = 8) {
+/** App-player links: only use formats this device can decode (checked before playback starts). */
+export function playableHere(c) {
+  if (c.mode !== 'app') return true;
+  const v = document.createElement('video');
+  const isHls = c.format === 'hls' || /\.m3u8(\?|$)/i.test(c.url);
+  const type = isHls ? 'application/vnd.apple.mpegurl' : c.format === 'webm' ? 'video/webm' : 'video/mp4';
+  const full = c.codecs ? `${type}; codecs="${c.codecs}"` : type;
+  if (window.MediaSource?.isTypeSupported && !isHls && c.codecs) return window.MediaSource.isTypeSupported(full);
+  return v.canPlayType(full) !== '';
+}
+
+/**
+ * A lightweight availability check of the best few (one small request each, never the video itself).
+ * Servers that answer keep their order; ones that don't move to the back (not removed: a check can be wrong).
+ */
+export async function pickPlayable(candidates, max = 6) {
   const top = candidates.slice(0, max);
   const results = await Promise.all(top.map((c) => probe(c.origin)));
   const good = top.filter((_, i) => results[i]);
-  return good.concat(candidates.slice(max));
+  const bad = top.filter((_, i) => !results[i]);
+  return good.concat(candidates.slice(max), bad);
+}
+
+/** Settings > Servers > Test: does the server answer from here, and how fast? */
+export async function testServer(origin) {
+  const t0 = performance.now();
+  const ok = await probe(origin, { force: true });
+  return { ok, ms: Math.round(performance.now() - t0) };
 }

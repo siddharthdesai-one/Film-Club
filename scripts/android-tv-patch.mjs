@@ -36,6 +36,13 @@ if (!manifest.includes('LEANBACK_LAUNCHER')) {
     '<category android:name="android.intent.category.LAUNCHER" />\n                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />',
   );
 }
+// landscape only, and hardware-accelerated drawing/video decoding for the whole app
+if (!manifest.includes('android:screenOrientation')) {
+  manifest = manifest.replace(/<activity(\s)/, '<activity android:screenOrientation="landscape"$1');
+}
+if (!manifest.includes('android:hardwareAccelerated')) {
+  manifest = manifest.replace(/<application/, '<application\n        android:hardwareAccelerated="true"');
+}
 await writeFile(manifestPath, manifest);
 
 // TV home-screen banner (320x180), drawn as a vector so no image files are needed
@@ -100,6 +107,7 @@ await mkdir(javaRoot, { recursive: true });
 await writeFile(join(javaRoot, 'MainActivity.java'), `package club.film.tv;
 
 import android.os.Bundle;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -132,6 +140,15 @@ public class MainActivity extends BridgeActivity {
                 // Players may try to replace the whole app with an ad page: refuse.
                 if (request.isForMainFrame() && host != null && !host.equals("localhost")) return true;
                 return super.shouldOverrideUrlLoading(view, request);
+            }
+
+            // Low memory on the TV can kill the page's renderer. Without this the whole app crashes;
+            // with it Film Club simply restarts its screen (profiles, progress and lists are saved). Android 8+ only.
+            @android.annotation.TargetApi(26)
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                MainActivity.this.recreate();
+                return true;
             }
         });
     }

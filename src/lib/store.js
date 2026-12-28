@@ -26,7 +26,7 @@ export const DEFAULT_SETTINGS = {
 };
 
 function blank() {
-  return { profiles: [], current: null, data: {}, device: { tvMode: null, sourceStats: {}, fmhyCache: null, reach: {} } };
+  return { profiles: [], current: null, data: {}, device: { tvMode: null, sourceStats: {}, fmhyCache: null, reach: {}, serverPrefs: {}, lastGood: {} } };
 }
 
 let state = load();
@@ -34,18 +34,38 @@ let state = load();
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return { ...blank(), ...JSON.parse(raw) };
+    if (raw) { const b = blank(); const v = JSON.parse(raw); return { ...b, ...v, device: { ...b.device, ...(v.device || {}) } }; }
   } catch {}
   return blank();
 }
 
-function save() {
+// Writing everything to storage is the slow part, so it happens once things go quiet (and when the app
+// is put away), never on every change while someone is moving around.
+let saveTimer = null;
+function flush() {
+  clearTimeout(saveTimer); saveTimer = null;
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+}
+function save() {
+  if (!saveTimer) saveTimer = setTimeout(flush, 600);
   listeners.forEach((l) => l());
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+}
+
+// Copy before changing so React sees new objects. The big FMHY list is replaced, never edited, so it isn't copied.
+// (JSON copy instead of structuredClone: older Android TV WebViews don't have structuredClone.)
+function cloneState(s) {
+  const big = s.device.fmhyCache;
+  const copy = JSON.parse(JSON.stringify({ ...s, device: { ...s.device, fmhyCache: null } }));
+  copy.device.fmhyCache = big;
+  return copy;
 }
 
 export function update(fn) {
-  const draft = structuredClone(state);
+  const draft = cloneState(state);
   state = fn(draft) || draft;
   save();
 }
@@ -146,15 +166,36 @@ export function saveProgress(meta, info) {
 export function removeProgress(id) { update((s) => { const d = pdata(s); if (d) delete d.progress[id]; }); }
 
 // ---------- device-wide source memory (shared by profiles on this device) ----------
-export function recordSourceResult(key, ok) {
+export function recordSourceResult(key, ok, siteId) {
   update((s) => {
     const st = s.device.sourceStats[key] || { ok: 0, fail: 0, last: 0 };
-    if (ok) st.ok += 1; else st.fail += 1;
+    if (ok) { st.ok += 1; st.streak = 0; } else { st.fail += 1; st.streak = (st.streak || 0) + 1; }
     st.last = Date.now();
     st.lastOk = ok;
     s.device.sourceStats[key] = st;
+    if (ok && siteId) s.device.lastGood[siteId] = key; // remember which server of this player worked last
   });
 }
+
+/** Settings > Servers: on/off and order for each player (by id). */
+export function setServerPref(id, patch) {
+  update((s) => { s.device.serverPrefs[id] = { ...(s.device.serverPrefs[id] || {}), ...patch }; });
+}
+export function setServerOrder(ids) {
+  update((s) => { ids.forEach((id, i) => { s.device.serverPrefs[id] = { ...(s.device.serverPrefs[id] || {}), order: i }; }); });
+}
+export function resetServerPrefs() { update((s) => { s.device.serverPrefs = {}; }); }
+
+/** Search: the last few searches of this profile. */
+export function addRecentSearch(q) {
+  const t = q.trim();
+  if (t.length < 2) return;
+  update((s) => {
+    const d = pdata(s); if (!d) return;
+    d.recentSearches = [t, ...(d.recentSearches || []).filter((x) => x.toLowerCase() !== t.toLowerCase())].slice(0, 8);
+  });
+}
+export function clearRecentSearches() { update((s) => { const d = pdata(s); if (d) d.recentSearches = []; }); }
 
 /** How a player actually did on this device: seconds until the video started, and seconds spent buffering. */
 export function recordPlayback(key, { startup, buffering }) {

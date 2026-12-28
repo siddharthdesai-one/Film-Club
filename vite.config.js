@@ -25,9 +25,30 @@ function rootSafeAssets() {
   };
 }
 
+// Test pages in public/test (used by ?demo&testembeds) load the same bridge the apps put into players.
+function testBridge() {
+  const file = new URL('./electron/frame-bridge.js', import.meta.url);
+  return {
+    name: 'test-bridge',
+    configureServer(server) {
+      server.middlewares.use('/test/frame-bridge.js', async (_req, res) => {
+        const fs = await import('node:fs');
+        res.setHeader('Content-Type', 'text/javascript');
+        res.end(fs.readFileSync(file));
+      });
+    },
+    async generateBundle() {
+      const fs = await import('node:fs');
+      this.emitFile({ type: 'asset', fileName: 'test/frame-bridge.js', source: fs.readFileSync(file, 'utf8') });
+    },
+  };
+}
+
 // base './' so the same build works from a web server, inside the desktop app and inside the TV app.
 export default defineConfig({
   base: './',
-  plugins: [react(), rootSafeAssets()],
-  build: { outDir: 'dist', target: 'es2019', chunkSizeWarningLimit: 800 },
+  plugins: [react(), rootSafeAssets(), testBridge()],
+  // chrome69: older Android TV WebViews (the build also rewrites newer CSS such as inset for them)
+  build: { outDir: 'dist', target: ['es2019', 'chrome69'], chunkSizeWarningLimit: 800 },
+  worker: { format: 'iife' },
 });

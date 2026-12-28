@@ -31,7 +31,8 @@ export default function Billboard({ items }) {
 
   useEffect(() => { setI(0); }, [items]);
   useEffect(() => {
-    if (paused || !inView || list.length < 2) return undefined;
+    // TV: the big picture never changes by itself (no surprise image loads while moving around)
+    if (paused || !inView || list.length < 2 || document.documentElement.classList.contains('tv')) return undefined;
     const t = setTimeout(() => setI((n) => (n + 1) % list.length), ROTATE_MS);
     return () => clearTimeout(t);
   }, [i, paused, inView, list.length]);

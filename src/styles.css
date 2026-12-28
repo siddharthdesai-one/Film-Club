@@ -641,3 +641,167 @@ html.tv .modal-body { padding: 0 calc(var(--pad) + 8px) 40px; }
 
 /* TV: room under the last row so every row can slide up to the same spot near the top */
 html.tv main.page { padding-bottom: 46vh; }
+
+/* ---------- virtualised rows and grids ---------- */
+.row-spacer { flex: none; height: 1px; }
+.grid-spacer { grid-column: 1 / -1; }
+img.card-img { width: 100%; height: 100%; object-fit: cover; background: #17181c; }
+.card-img-missing { display: flex; align-items: center; justify-content: center; padding: 10px; text-align: center; font-weight: 600; color: var(--muted); }
+.card-missing { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 10px; text-align: center; font-weight: 600; color: var(--muted); }
+/* older TV WebViews (before Chrome 88) have no aspect-ratio: keep the same card sizes with padding */
+@supports not (aspect-ratio: 1 / 1) {
+  .card::before { content: ''; display: block; padding-top: 150%; }
+  .card-wide::before { padding-top: 56.25%; }
+  .card-ranked::before { padding-top: 113.6%; }
+  .episode-thumb::before, .similar-img::before { content: ''; display: block; padding-top: 56.25%; }
+  .similar-img { display: block; }
+}
+
+/* ---------- search ---------- */
+.search-page .chip.ghost { background: transparent; color: var(--muted); }
+.search-page-bar { display: flex; gap: 10px; align-items: center; }
+.osk { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; max-width: 420px; }
+.osk-keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.osk-actions { display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 6px; }
+.osk-key { height: 44px; border-radius: 10px; background: rgba(255,255,255,.08); font-size: 18px; font-weight: 600; text-transform: uppercase; display: flex; align-items: center; justify-content: center; }
+.osk-key.wide { text-transform: none; font-size: 16px; }
+.osk-key:focus-visible { outline: none; background: #fff; color: #050b12; }
+.search-tv { display: grid; grid-template-columns: minmax(300px, 34%) minmax(0, 1fr); gap: 28px; align-items: start; }
+.search-tv .search-side { position: sticky; top: 5vh; }
+.search-tv .search-results .grid-title.small { margin-top: 0; }
+
+/* ---------- leave the app? ---------- */
+.confirm-backdrop { position: fixed; inset: 0; z-index: 300; background: rgba(3,5,8,.86); display: flex; align-items: center; justify-content: center; }
+.confirm { background: #16181c; border: 1px solid var(--line); border-radius: 18px; padding: 28px 32px; min-width: 340px; text-align: center; }
+.confirm h2 { margin: 0 0 22px; font-family: var(--serif); font-size: 26px; letter-spacing: .03em; }
+.confirm-actions { display: flex; gap: 12px; justify-content: center; }
+
+/* ---------- details: seasons and servers ---------- */
+.season-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.season-one { color: var(--muted); font-size: 14px; }
+.server-list { position: fixed; z-index: 120; }
+
+/* ---------- settings: servers ---------- */
+.server-rows { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; }
+.server-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 6px; border-top: 1px solid var(--line); border-radius: 10px; }
+.server-row.off .server-info { opacity: .5; }
+.server-pos { color: var(--dim); font-weight: 700; text-align: center; }
+.server-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.server-info small { color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.server-btns { display: flex; gap: 6px; }
+.server-btns .btn-grey.small { min-width: 40px; }
+.btn-grey.on { box-shadow: inset 0 0 0 2px var(--green); }
+.btn-grey:disabled { opacity: .35; }
+
+/* ---------- player: one player at a time ---------- */
+/* server player: the embed fills the screen; the loading notice sits underneath it, never on top */
+.player.mode-embed { display: flex; flex-direction: column; cursor: auto; }
+.player-strip { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; background: #0b0c0e; border-bottom: 1px solid var(--line); flex: none; }
+.electron.mac .player-strip { padding-top: 18px; height: 72px; }
+.player-strip .player-back { width: 38px; height: 38px; }
+.player-stage { position: relative; flex: 1; min-height: 0; }
+.player-stage:focus { outline: none; }
+.player-notice { position: absolute; inset: 0; z-index: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 32px; color: var(--text-2); }
+.player-notice p { margin: 0; font-size: 18px; color: #fff; }
+.player-notice small { color: var(--muted); max-width: 460px; line-height: 1.5; font-size: 14px; }
+.player.mode-embed .player-frame { z-index: 1; background: transparent; }
+.player.mode-embed .player-frame:focus { outline: none; }
+/* app player */
+.player-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.player-buffering { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; pointer-events: none; }
+.player-buffering p { margin: 0; font-size: 18px; text-shadow: 0 1px 6px #000; }
+/* nothing played */
+.player-failed { display: flex; align-items: center; justify-content: center; cursor: auto; }
+.player-failed-box { max-width: 620px; padding: 32px; text-align: center; }
+.player-failed-box h2 { margin: 0 0 12px; font-family: var(--serif); font-size: 30px; letter-spacing: .03em; }
+.player-failed-box p { color: var(--text-2); font-size: 18px; line-height: 1.5; margin: 0 0 10px; }
+.player-failed-actions { display: flex; gap: 12px; justify-content: center; margin-top: 22px; }
+
+/* ---------- TV: 10-foot polish ----------
+   5% safe margin on every edge, body text 18px+ and titles 24px+ (CSS px = Android dp in the TV app),
+   one consistent focus style (1.05x + bright outline, no layout shift), and nothing slow to draw. */
+html.tv { --safe-x: 5vw; --safe-y: 5vh; --pad: 5vw; --rail: calc(5vw + 48px); font-size: 18px; }
+@media (min-height: 700px) { html.tv { --pad: 5vw; --rail: calc(5vw + 56px); font-size: 20px; } }
+html.tv .rail { width: var(--rail); padding: var(--safe-y) 0 var(--safe-y) var(--safe-x); align-items: flex-start; }
+html.tv .rail:focus-within { width: calc(var(--safe-x) + 230px); padding-left: var(--safe-x); }
+html.tv .rail-tip { font-size: 18px; }
+html.tv .rail:focus-within .rail-tip { font-size: 18px; }
+html.tv .browse-body { padding-left: calc(var(--rail) + 16px); padding-right: var(--safe-x); }
+html.tv .grid-page, html.tv .settings-page { padding: var(--safe-y) var(--safe-x) 60px calc(var(--rail) + 16px); max-width: none; }
+html.tv .hero-info { bottom: calc(var(--safe-y) + 8%); }
+
+/* type */
+html.tv .row-title { font-size: 24px; }
+html.tv .hero-title { font-size: 40px; }
+html.tv .hero-meta, html.tv .hero-desc { font-size: 18px; }
+html.tv .grid-title, html.tv .settings-page h1 { font-size: 30px; }
+html.tv .grid-title.small { font-size: 24px; color: #fff; }
+html.tv .grid-empty { font-size: 18px; }
+html.tv .pill-btn, html.tv .btn-play, html.tv .btn-grey, html.tv .btn-white, html.tv .btn-outline { height: 46px; font-size: 18px; }
+html.tv .pill-btn.small, html.tv .btn-grey.small, html.tv .btn-white.small { height: 42px; font-size: 18px; }
+html.tv .chip { font-size: 18px; padding: 8px 18px; }
+html.tv .seg button { font-size: 16px; padding: 6px 14px; }
+html.tv .card-veil-name, html.tv .card-name { font-size: 16px; }
+html.tv .card-veil-meta, html.tv .card-rating, html.tv .card-ep { font-size: 14px; }
+html.tv .top10-text b, html.tv .upnext-text b { font-size: 18px; }
+html.tv .top10-text small, html.tv .upnext-text small { font-size: 15px; }
+html.tv .panel-head h3 { font-size: 24px; }
+html.tv .tabs-mini button { font-size: 16px; }
+html.tv .dropdown-item { font-size: 18px; }
+html.tv .dropdown-head b { font-size: 18px; }
+html.tv .modal-title { font-size: 40px; }
+html.tv .modal-desc, html.tv .meta-line { font-size: 18px; }
+html.tv .modal-side { font-size: 16px; }
+html.tv .episodes-head h3, html.tv .similar h3 { font-size: 24px; }
+html.tv .episode-title { font-size: 18px; }
+html.tv .episode-desc { font-size: 16px; }
+html.tv .similar-name { font-size: 18px; }
+html.tv .similar-desc { font-size: 15px; }
+html.tv .settings-card h2 { font-size: 24px; }
+html.tv .settings-p, html.tv .setting-text span { font-size: 18px; }
+html.tv .setting-text small, html.tv .server-info small { font-size: 15px; }
+html.tv .server-info b { font-size: 18px; }
+html.tv .season-select { font-size: 18px; }
+html.tv .sources-head h2 { font-size: 28px; }
+html.tv .sources-note { font-size: 16px; }
+html.tv .src-server-name, html.tv .src-name { font-size: 18px; }
+html.tv .src-server-meta { font-size: 15px; }
+html.tv .player-title strong { font-size: 24px; }
+html.tv .player-title span, html.tv .player-time { font-size: 16px; }
+html.tv .confirm h2 { font-size: 28px; }
+html.tv .osk-key { height: 46px; font-size: 20px; }
+
+/* one focus style everywhere: 1.05x and a bright outline. Transform/outline never move the layout. */
+html.tv .card-btn { transition: transform .12s ease-out; }
+html.tv .card-btn:focus { transform: scale(1.05); outline: 3px solid #fff; outline-offset: 2px; box-shadow: none; }
+html.tv .pill-btn:focus, html.tv .btn-play:focus, html.tv .btn-grey:focus, html.tv .btn-white:focus, html.tv .btn-outline:focus,
+html.tv .chip:focus, html.tv .osk-key:focus, html.tv .circle:focus, html.tv .pbtn:focus, html.tv .similar-card:focus, html.tv .profile-tile:focus .profile-tile-img {
+  transform: scale(1.05); outline: 3px solid #fff; outline-offset: 2px; box-shadow: none;
+}
+html.tv .pill-btn:focus, html.tv .btn-grey:focus, html.tv .chip:focus, html.tv .osk-key:focus, html.tv .circle:focus, html.tv .pbtn:focus { background: #fff; color: #050b12; }
+html.tv .episode:focus, html.tv .src-server:focus, html.tv .src-group-btn:focus, html.tv .top10-item:focus, html.tv .upnext-item:focus, html.tv .dropdown-item:focus, html.tv .server-row:focus-within {
+  outline: 3px solid #fff; outline-offset: -3px; box-shadow: none;
+}
+html.tv .player-progress:focus { outline: 3px solid #fff; outline-offset: 4px; }
+html.tv .player-frame:focus, html.tv .player-stage:focus { outline: none; }
+
+/* cheap to draw: no blur, no big shadows, no masks, short transitions */
+html.tv .hero-bg { transition: opacity .18s; }
+html.tv .hero-shade { background: linear-gradient(0deg, var(--bg) 0%, rgba(11,12,14,.55) 35%, rgba(11,12,14,.15) 70%); }
+html.tv .top10-item::before { mask-image: none; -webkit-mask-image: none; opacity: .45; }
+html.tv .card-btn, html.tv .hero-next-card, html.tv .modal, html.tv .dropdown, html.tv .profile-tile-img { box-shadow: none; }
+html.tv .card.skeleton, html.tv .hero-skeleton { animation: none; background: #15161a; }
+html.tv .sources, html.tv .modal-backdrop, html.tv .player-toast { animation: none; }
+html.tv .rail:focus-within { box-shadow: none; }
+
+/* player on TV: Film Club's own controls (app player only) keep inside the safe area */
+html.tv .player-top-row { padding: var(--safe-y) var(--safe-x) 0; }
+html.tv .player-bar { padding: 0 var(--safe-x) var(--safe-y); }
+html.tv .sources { width: min(520px, 60vw); }
+html.tv .server-list .sources-head { padding-top: var(--safe-y); }
+html.tv .player-failed-box p { font-size: 18px; }
+html.tv .modal-hero-info { right: 20%; }
+html.tv .modal-actions { flex-wrap: nowrap; }
+html.tv .circle { font-size: 20px; }
+html.tv .modal-awards { font-size: 16px; }
+html.tv .season-one { font-size: 18px; }

@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Test server</title>
+<style>html,body{margin:0;height:100%;background:#000}video{width:100%;height:100%;object-fit:contain}</style>
+<script src="frame-bridge.js"></script></head>
+<body><video muted playsinline></video>
+<script>
+// A video that plays anywhere (no codecs or network): a moving picture drawn on a canvas.
+var c = document.createElement('canvas'); c.width = 320; c.height = 180;
+var g = c.getContext('2d'), n = 0;
+setInterval(function () { n++; g.fillStyle = '#123'; g.fillRect(0, 0, 320, 180); g.fillStyle = '#f5b84e'; g.fillRect((n * 4) % 320, 70, 40, 40); g.fillStyle = '#fff'; g.font = '16px sans-serif'; g.fillText('Test server 2 playing ' + n, 10, 24); }, 40);
+var v = document.querySelector('video'); v.srcObject = c.captureStream(25);
+</script></body></html>

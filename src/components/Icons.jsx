@@ -46,3 +46,5 @@ export function Stars({ rating }) {
     </span>
   );
 }
+export const IconMic = (p) => <S {...p}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></S>;
+export const IconBackspace = (p) => <S {...p}><path d="M21 5H9l-6 7 6 7h12z" /><path d="m12 9 6 6M18 9l-6 6" /></S>;

@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { meta as loadMeta, seasonsOf, catalog, bigBackground } from '../lib/catalog.js';
-import { useProfileData, toggleMyList, rate } from '../lib/store.js';
+import { useProfileData, toggleMyList, rate, getState, useSettings } from '../lib/store.js';
+import { sourceGroups, rankedCandidates, reachState, isResting } from '../lib/sources.js';
+import { isElectron, tvModeEnabled } from '../lib/platform.js';
 import { useWatch, useOpenTitle, takeOpener } from '../lib/nav.js';
 import { restoreFocus } from '../lib/spatialNav.js';
 import { pushBack } from '../lib/spatialNav.js';
@@ -24,6 +26,9 @@ export default function DetailModal() {
   const data = useProfileData();
   const watch = useWatch();
   const open = useOpenTitle();
+  const settings = useSettings();
+  const [servers, setServers] = useState(false);
+  const serversBtn = useRef(null);
 
   const playRef = useRef(null);
   const box = useRef(null);
@@ -41,7 +46,11 @@ export default function DetailModal() {
     const bd = box.current?.parentElement;
     if (bd) bd.scrollTop = 0;
     playRef.current?.focus({ preventScroll: true });
-  }, [m]);
+    // came back from the player's "Change server": open the list straight away
+    try {
+      if (sessionStorage.getItem('fc-open-servers') === `${type}:${id}`) { sessionStorage.removeItem('fc-open-servers'); setServers(true); }
+    } catch {}
+  }, [m]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!id) return;
@@ -68,6 +77,7 @@ export default function DetailModal() {
 
   const seasons = useMemo(() => seasonsOf(m).filter(([s]) => s > 0), [m]);
   if (!id) return null;
+  const closeServers = () => { setServers(false); setTimeout(() => serversBtn.current?.focus({ preventScroll: true }), 0); };
   const prog = data?.progress?.[id];
   const inList = data?.myList?.some((x) => x.id === id);
   const liked = data?.ratings?.[id];
@@ -94,6 +104,7 @@ export default function DetailModal() {
                   <button className="circle big" title={inList ? 'Remove from My List' : 'Add to My List'} onClick={() => toggleMyList(m)}>{inList ? '✓' : '+'}</button>
                   <button className={`circle big ${liked === 1 ? 'on' : ''}`} title="I like this" onClick={() => rate(id, 1)}>👍</button>
                   <button className={`circle big ${liked === -1 ? 'on' : ''}`} title="Not for me" onClick={() => rate(id, -1)}>👎</button>
+                  <button className="btn-grey small" ref={serversBtn} onClick={() => setServers(true)}>Change server</button>
                   {m.trailers?.[0] && (
                     <a className="btn-grey small" href={`https://www.youtube.com/watch?v=${m.trailers[0].source}`} target="_blank" rel="noreferrer">Trailer</a>
                   )}
@@ -123,9 +134,16 @@ export default function DetailModal() {
                 <section className="episodes">
                   <div className="episodes-head">
                     <h3>Episodes</h3>
-                    <select className="season-select" value={season ?? ''} onChange={(e) => setSeason(Number(e.target.value))} aria-label="Season">
-                      {seasons.map(([s, eps]) => <option key={s} value={s}>Season {s} ({eps.length} episodes)</option>)}
-                    </select>
+                    {seasons.length > 1 && (
+                      <div className="season-tabs" role="tablist" aria-label="Seasons">
+                        {seasons.map(([s, eps]) => (
+                          <button key={s} role="tab" aria-selected={s === season} className={`chip ${s === season ? 'on' : ''}`} onClick={() => setSeason(s)} title={`${eps.length} episodes`}>
+                            Season {s}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    {seasons.length === 1 && <span className="season-one">Season {seasons[0][0]} · {seasons[0][1].length} episodes</span>}
                   </div>
                   <ol className="episode-list">
                     {episodes.map((v) => {
@@ -172,6 +190,72 @@ export default function DetailModal() {
           </>
         )}
       </div>
+      {servers && m && <ServerList m={m} prog={prog} settings={settings} onClose={closeServers} onPick={(key, ep) => { setServers(false); watch(m, ep, { src: key }); }} />}
     </div>
+  );
+}
+
+/** Change server: the title's servers in the order Film Club would try them. Picking one plays it. */
+function ServerList({ m, prog, settings, onClose, onPick }) {
+  const isTv = m.type === 'series';
+  const ep = isTv ? { season: prog?.season ?? 1, episode: prog?.episode ?? 1 } : null;
+  const groups = useMemo(() => sourceGroups(m, ep, settings, 0), [m]); // eslint-disable-line react-hooks/exhaustive-deps
+  const list = useMemo(() => rankedCandidates(groups, settings, isTv), [groups]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sites = tvModeEnabled() ? [] : groups.filter((g) => g.kind === 'site');
+  const [showSites, setShowSites] = useState(false);
+  const lastGood = getState().device.lastGood || {};
+  useEffect(() => {
+    setTimeout(() => document.querySelector('.server-list [data-autofocus]')?.focus({ preventScroll: true }), 0);
+    return pushBack(onClose);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const external = (url) => { if (window.filmclub?.openExternal) window.filmclub.openExternal(url); else window.open(url, '_blank', 'noopener'); };
+  return (
+    <aside className="sources server-list" data-nav-layer aria-label="Change server" onClick={(e) => e.stopPropagation()}>
+      <div className="sources-head">
+        <h2>Change server</h2>
+        <button className="circle" onClick={onClose} aria-label="Close">✕</button>
+      </div>
+      <p className="sources-note">
+        {ep ? `For S${ep.season}:E${ep.episode}. ` : ''}Film Club tries these in order and moves on by itself if one doesn’t start. Pick one to play it first.
+      </p>
+      <div className="sources-list">
+        {list.map((s, i) => {
+          const r = reachState(s.host);
+          const h = getState().device.sourceStats[s.key];
+          return (
+            <button key={s.key} className="src-server" data-autofocus={i === 0 || undefined} onClick={() => onPick(s.key, ep)}>
+              <span className={`dot ${r}`} aria-hidden="true" />
+              <span className="src-server-name">{s.label}{lastGood[s.siteId] === s.key && h?.lastOk ? ' · worked last time' : ''}</span>
+              <span className="src-server-meta">
+                {r === 'blocked' ? 'Not answering on this network' : r === 'ok' || r === 'seed-ok' ? 'Answers on this network' : 'Not checked yet'}
+                {isResting(s.key) ? ' · resting after failing' : ''}
+                {h?.startup != null ? ` · starts in ~${Math.max(1, Math.round(h.startup))} s` : ''}
+                {s.quality ? ` · ${s.quality}` : ''}{s.subtitles ? ' · subtitles' : ''}
+              </span>
+            </button>
+          );
+        })}
+        {list.length === 0 && <p className="sources-note">No servers are switched on. Turn some on in Settings › Servers.</p>}
+        {sites.length > 0 && (
+          <div className="sites-more">
+            <button className="src-group-btn" onClick={() => setShowSites((x) => !x)} aria-expanded={showSites}>
+              <span className="src-name">FMHY websites ({sites.length})</span>
+              <span className="src-server-meta">Full websites. They open in your {isElectron ? 'browser' : 'browser tab'}, not in the player.</span>
+            </button>
+            {showSites && sites.map((g) => {
+              const s = g.servers.find((x) => x.deep) || g.servers[0];
+              if (!s) return null;
+              return (
+                <button key={g.id} className="src-server" onClick={() => external(s.url)}>
+                  <span className={`dot ${reachState(s.host)}`} aria-hidden="true" />
+                  <span className="src-server-name">{g.star === 2 ? '★★ ' : g.star === 1 ? '★ ' : ''}{g.name} ↗</span>
+                  <span className="src-server-meta">{s.deep ? 'Opens on this title' : 'Opens its home page'}{g.features?.subtitles ? ' · subtitles' : ''}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </aside>
   );
 }

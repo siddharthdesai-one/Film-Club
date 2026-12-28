@@ -1,0 +1,107 @@
+{
+  "about": "Film Club's video servers: the one place to add, remove, re-order or switch them off. priority: lower plays first (Settings > Servers can re-order and switch them off per device). mode: 'embed' = the server's own player page, shown full screen with its own controls (Film Club draws nothing over it); 'app' = a direct video/HLS link played in Film Club's own player with Film Club's controls. Templates: {tmdb} {imdb} {s} {e} {t} start seconds, {lang} subtitle language. checked: what a lightweight availability check found on Jio (India) on 2026-12-28.",
+  "servers": [
+    {
+      "id": "vidlink", "name": "VidLink", "mode": "embed", "priority": 1, "enabled": true,
+      "quality": "1080p", "subtitles": true, "progressEvents": true, "remote": "video",
+      "urls": ["https://vidlink.pro"],
+      "movie": "/movie/{tmdb}?primaryColor=e50914&autoplay=true&startAt={t}",
+      "tv": "/tv/{tmdb}/{s}/{e}?primaryColor=e50914&autoplay=true&nextbutton=false&startAt={t}",
+      "checked": "answers in 1.2 s; reports playback progress; subtitles"
+    },
+    {
+      "id": "vidfast", "name": "VidFast", "mode": "embed", "priority": 2, "enabled": true,
+      "quality": "4K", "subtitles": true, "progressEvents": true, "remote": "video",
+      "urls": ["https://vidfast.vc", "https://vidfast.pro"],
+      "movie": "/movie/{tmdb}?autoPlay=true&theme=E50914&startAt={t}",
+      "tv": "/tv/{tmdb}/{s}/{e}?autoPlay=true&theme=E50914&nextButton=false&autoNext=false&startAt={t}",
+      "checked": "answers in 1.7 s (.pro forwards to .vc); reports playback progress; subtitles; up to 4K"
+    },
+    {
+      "id": "vidup", "name": "VidUp", "mode": "embed", "priority": 3, "enabled": true,
+      "quality": "1080p", "subtitles": true, "remote": "video",
+      "urls": ["https://vidup.to"],
+      "movie": "/movie/{tmdb}", "tv": "/tv/{tmdb}/{s}/{e}",
+      "checked": "answers in 1.2 s; subtitles"
+    },
+    {
+      "id": "111movies", "name": "111Movies", "mode": "embed", "priority": 4, "enabled": true,
+      "quality": "1080p", "subtitles": true, "remote": "video",
+      "urls": ["https://111movies.com"],
+      "movie": "/movie/{tmdb}", "tv": "/tv/{tmdb}/{s}/{e}",
+      "checked": "answers in 1.1 s; subtitles"
+    },
+    {
+      "id": "embedsu", "name": "EmbedSu", "mode": "embed", "priority": 5, "enabled": true,
+      "quality": "1080p", "subtitles": true, "remote": "video",
+      "urls": ["https://embed.su"],
+      "movie": "/embed/movie/{tmdb}", "tv": "/embed/tv/{tmdb}/{s}/{e}",
+      "checked": "answers in 1.1 s (was blocked on Jio in the earlier test); subtitles"
+    },
+    {
+      "id": "vidrock", "name": "VidRock", "mode": "embed", "priority": 6, "enabled": true,
+      "quality": "1080p", "subtitles": true, "remote": "video",
+      "urls": ["https://vidrock.net"],
+      "movie": "/movie/{tmdb}", "tv": "/tv/{tmdb}/{s}/{e}",
+      "checked": "answers, but slowly (4 s); subtitles"
+    },
+    {
+      "id": "filmu", "name": "Filmu", "mode": "embed", "priority": 7, "enabled": true,
+      "quality": "1080p", "subtitles": false, "remote": "video",
+      "urls": ["https://embed.filmu.fun"],
+      "movie": "/movie/{tmdb}", "tv": "/tv/{tmdb}/{s}/{e}",
+      "checked": "answers in 0.7 s; no subtitles, so it sits below the ones that have them"
+    },
+    {
+      "id": "2embed", "name": "2Embed", "mode": "embed", "priority": 8, "enabled": true,
+      "quality": "1080p", "subtitles": false, "remote": "video",
+      "urls": ["https://www.2embed.cc"],
+      "movie": "/embed/{imdb}", "tv": "/embedtv/{imdb}&s={s}&e={e}",
+      "checked": "refused the plain check (403, likely a bot check that a real browser passes); unconfirmed"
+    },
+    {
+      "id": "multiembed", "name": "MultiEmbed", "mode": "embed", "priority": 9, "enabled": true,
+      "quality": "1080p", "subtitles": false, "remote": "video",
+      "urls": ["https://multiembed.mov"],
+      "movie": "/?video_id={imdb}", "tv": "/?video_id={imdb}&s={s}&e={e}",
+      "checked": "refused the plain check (403); unconfirmed"
+    },
+    {
+      "id": "videasy", "name": "Videasy", "mode": "embed", "priority": 10, "enabled": true,
+      "quality": "4K", "subtitles": true, "progressEvents": true, "remote": "video",
+      "urls": ["https://player.videasy.net"],
+      "movie": "/movie/{tmdb}?color=E50914&progress={t}",
+      "tv": "/tv/{tmdb}/{s}/{e}?color=E50914&nextEpisode=false&episodeSelector=false&progress={t}",
+      "checked": "doesn't answer on Jio (moved to player.videasy.to, which is blocked)"
+    },
+    {
+      "id": "vidsrc", "name": "VidSrc", "mode": "embed", "priority": 11, "enabled": true,
+      "quality": "1080p", "subtitles": true, "remote": "video",
+      "urls": ["https://vidsrc.xyz", "https://vidsrc.net", "https://vidsrc.in", "https://vidsrc.pm"],
+      "movie": "/embed/movie?tmdb={tmdb}&ds_lang={lang}",
+      "tv": "/embed/tv?tmdb={tmdb}&season={s}&episode={e}&ds_lang={lang}",
+      "checked": "doesn't answer on Jio (.xyz/.net/.in) or returns 404 (.pm)"
+    },
+    {
+      "id": "vidsrc-cc", "name": "VidSrc CC", "mode": "embed", "priority": 12, "enabled": true,
+      "quality": "1080p", "subtitles": true, "remote": "video",
+      "urls": ["https://vidsrc.cc"],
+      "movie": "/v2/embed/movie/{tmdb}?autoPlay=true", "tv": "/v2/embed/tv/{tmdb}/{s}/{e}?autoPlay=true",
+      "checked": "doesn't answer on Jio"
+    },
+    {
+      "id": "vidsrc-wtf", "name": "VidSrc WTF", "mode": "embed", "priority": 13, "enabled": true,
+      "quality": "1080p", "subtitles": true, "remote": "video",
+      "urls": ["https://vidsrc.wtf/api/1", "https://vidsrc.wtf/api/2", "https://vidsrc.wtf/api/3"],
+      "movie": "/movie/?id={tmdb}", "tv": "/tv/?id={tmdb}&s={s}&e={e}",
+      "checked": "doesn't answer on Jio"
+    },
+    {
+      "id": "autoembed", "name": "AutoEmbed", "mode": "embed", "priority": 14, "enabled": true,
+      "quality": "1080p", "subtitles": true, "remote": "video",
+      "urls": ["https://player.autoembed.cc"],
+      "movie": "/embed/movie/{tmdb}", "tv": "/embed/tv/{tmdb}/{s}/{e}",
+      "checked": "doesn't answer on Jio"
+    }
+  ]
+}

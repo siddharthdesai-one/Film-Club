@@ -20,7 +20,7 @@ export function useOpenTitle() {
 /** Starts playback, resuming where this profile left off. */
 export function useWatch() {
   const nav = useNavigate();
-  return (m, ep) => {
+  return (m, ep, opts = {}) => {
     const s = getState();
     const prog = s.current ? s.data[s.current]?.progress?.[m.id] : null;
     let season = ep?.season;
@@ -31,6 +31,7 @@ export function useWatch() {
     }
     const q = new URLSearchParams();
     if (season != null) { q.set('s', season); q.set('e', episode); }
+    if (opts.src) q.set('src', opts.src); // a server the person chose (Change server)
     nav(`/watch/${m.type}/${m.id}${q.toString() ? '?' + q : ''}`);
   };
 }

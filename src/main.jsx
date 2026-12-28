@@ -37,6 +37,39 @@ if (/[?&]demo\b/.test(location.search)) {
   }, 80);
   document.addEventListener('focusin', hint);
   window.addEventListener('keyup', hint);
+
+  // previews: measure smoothness and weight while moving with the keys (written to the address as m=...)
+  const perf = { frames: 0, long: 0, max: 0, lost: 0, lastKey: 0, prev: 0, players: 0, seen: new Set() };
+  window.__fcPerf = perf;
+  const tick = (t) => {
+    if (perf.prev && t - perf.lastKey < 1000) {
+      const gap = t - perf.prev;
+      perf.frames++;
+      if (gap > 34) perf.long++;
+      if (gap > perf.max) perf.max = gap;
+    }
+    perf.prev = t;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  window.addEventListener('keydown', (e) => {
+    perf.lastKey = performance.now();
+    setTimeout(() => {
+      const a = document.activeElement;
+      if (!a || a === document.body) perf.lost++;
+      else perf.seen.add((a.getAttribute('aria-label') || a.textContent || '').trim().slice(0, 30));
+    }, 120);
+  }, true);
+  const report = () => {
+    const u = new URL(location.href);
+    const heap = performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : -1;
+    const players = document.querySelectorAll('iframe, video').length;
+    perf.players = Math.max(perf.players, players);
+    u.searchParams.set('m', `frames:${perf.frames} long:${perf.long} max:${Math.round(perf.max)} dom:${document.getElementsByTagName('*').length} img:${performance.getEntriesByType('resource').filter((r) => r.initiatorType === 'img' || r.initiatorType === 'css').length} heap:${heap} players:${players}/${perf.players} lost:${perf.lost} seen:${perf.seen.size}`);
+    history.replaceState(history.state, '', u);
+  };
+  window.addEventListener('keyup', () => setTimeout(report, 200));
+  setInterval(() => { const n = document.querySelectorAll('iframe, video').length; perf.players = Math.max(perf.players, n); }, 250);
 }
 
 applyPlatformClasses();

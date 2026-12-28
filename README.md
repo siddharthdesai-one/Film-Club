@@ -68,29 +68,40 @@ npm run tv:apk         # → android/app/build/outputs/apk/debug/app-debug.apk
 - `npm run sources` re-reads fmhy.net/video into `public/sources.json` (GitHub runs this daily).
 - `npm run reachability "India · Airtel"` tests every source from the network you run it on and writes
   `public/reachability.json`, the starting guess for new installs. It's optional: each device runs its own daily check.
-- Direct players and the deep-link rules for FMHY sites live in `src/data/registry.js`. Add a site there to let
-  Film Club open it straight on the right title.
+- **Video servers live in one file: `src/data/servers.json`** (name, addresses, `mode`, `priority`, `enabled`, link
+  templates). Lower `priority` plays first. On each device, **Settings › Servers** can re-order them, switch them
+  on/off and test them. Deep-link rules for FMHY sites live in `src/data/registry.js`.
 
-## How picking a source works
+## How picking a server works
 
-1. Film Club builds a list of the video players that can open the title (they play inside Film Club). A player
-   with several addresses appears once per address ("Server 1", "Server 2").
-2. It ranks them by how each player actually did on this device (how many seconds it took to start and how much
-   it buffered), subtitles (if your profile prefers them), 4K (only if you chose 4K), "no pop-ups", what worked or
-   failed before, and whether the source answers on your internet.
-3. It checks the top few at once and plays the best one that answers. If it doesn't load within 20 seconds, or no
-   video starts, Film Club moves on by itself. In the apps it also moves on if the video hasn't got going after 15
-   seconds, or buffers for 12 seconds in a row, and the next player carries on from the same moment. **Not working? Try another** and **Players** switch to another player
-   right inside the player. Full FMHY websites aren't loaded into the player (they'd show a whole website instead of
-   the video); on a computer they open in your browser from the Players list.
+1. Film Club starts from the order in `servers.json` (or your own order from Settings › Servers), then moves servers
+   up or down by what this device has seen: success rate, seconds to start, buffering, subtitles (if your profile
+   prefers them) and whether the server answers on your internet. The server of a player that worked last time gets a
+   small boost. A server that fails 3 times in a row rests for 6 hours (it moves to the back, it isn't removed).
+2. Before playing, it checks the top six with one small request each (never by playing a video). Servers that don't
+   answer move to the back.
+3. It plays the best one. If the page doesn't load within 12 seconds, or (in the apps) the video hasn't started 8
+   seconds after the page loaded, or it buffers for 12 seconds in a row, Film Club closes it completely and tries the
+   next one, from the same moment where possible. Each server is tried once per attempt, so it never loops. If none
+   work you get one message with **Retry** and **Back**. If Film Club can't read a player (a plain browser), it never
+   guesses that it failed; use **Change server**.
 
-## Player controls
+## One player at a time
 
-In the Windows, Mac and Android TV apps, Film Club shows its own controls over the video: play/pause, back/forward
-10 seconds, a progress bar, subtitles and next episode. They work by placing a small script inside the player frame
-(`electron/frame-bridge.js`) that drives the site's video. With the controls hidden, a remote's OK button
-plays/pauses, Left/Right skip 10 seconds and Up/Down bring the controls back; media keys work too. In a plain
-browser that isn't possible, so there you use the video's own controls.
+There are two kinds of player, and Film Club picks the kind before playback starts:
+
+- **Film Club player** (`mode: "app"`): for a direct video/HLS link. Film Club's own controls: OK shows them or
+  plays/pauses, Left/Right skip 10 seconds (faster when held), Back hides the controls and then leaves; subtitles,
+  audio tracks, quality, next episode and Change server. Controls hide after 4 seconds. The video is fully released
+  when you leave or switch.
+- **Server's own player** (`mode: "embed"`, all of today's servers): the server's page fills the screen with its own
+  controls, and Film Club draws nothing over it. Remote keys go straight into it (the apps add a small bridge,
+  `electron/frame-bridge.js`, so OK plays/pauses, Left/Right skip and Back always returns to the title's details).
+  **Change server** for these is on the details page, so nothing covers the video.
+
+The old player (its page, video, audio and network) is removed before the next one is created, and nothing is
+loaded in the background.
 
 Previews: add `?demo` to the address (e.g. `http://localhost:3000/?demo`) to open straight into a Guest profile, and
-`?demo&tv` for the TV layout.
+`?demo&tv` for the TV layout. Tests: `?demo&testembeds` (first server broken, second plays), `?demo&testswitch`
+(12 test servers for switching) and `?demo&testapp` (the Film Club player on a sample video).
