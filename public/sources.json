@@ -1,6 +1,6 @@
 {
  "source": "https://fmhy.net/video",
- "updatedAt": "2026-12-29T09:47:19.918Z",
+ "updatedAt": "2026-12-30T09:38:31.157Z",
  "sections": {
   "Stream Aggregators": 96,
   "P-Stream Forks": 6,
@@ -11,62 +11,6 @@
   "Drama Streaming": 17
  },
  "sites": [
-  {
-   "id": "sweetfox",
-   "name": "SweetFox",
-   "section": "aggregator",
-   "star": 2,
-   "features": {
-    "quality": "4K",
-    "dualAudio": true,
-    "subtitles": true,
-    "adToggle": true,
-    "popupFree": false,
-    "signup": false,
-    "sources": null,
-    "tags": [
-     "4K",
-     "Dual Audio",
-     "External Subs",
-     "Ad-Toggle"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "https://sweetfox.st/",
-     "host": "sweetfox.st"
-    }
-   ]
-  },
-  {
-   "id": "111flix",
-   "name": "111flix",
-   "section": "aggregator",
-   "star": 2,
-   "features": {
-    "quality": "4K",
-    "dualAudio": true,
-    "subtitles": true,
-    "adToggle": true,
-    "popupFree": false,
-    "signup": false,
-    "sources": null,
-    "tags": [
-     "4K",
-     "Dual Audio",
-     "External Subs",
-     "Ad-Toggle"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "https://111flix.net/",
-     "host": "111flix.net"
-    }
-   ]
-  },
   {
    "id": "flystream",
    "name": "FlyStream",
@@ -660,10 +604,10 @@
    ]
   },
   {
-   "id": "meowtv",
-   "name": "MeowTV",
+   "id": "sweetfox",
+   "name": "SweetFox",
    "section": "aggregator",
-   "star": 1,
+   "star": 2,
    "features": {
     "quality": "4K",
     "dualAudio": true,
@@ -682,16 +626,16 @@
    "servers": [
     {
      "label": "Server 1",
-     "url": "https://meowtv.ru/",
-     "host": "meowtv.ru"
+     "url": "https://sweetfox.st/",
+     "host": "sweetfox.st"
     }
    ]
   },
   {
-   "id": "flickystream",
-   "name": "FlickyStream",
+   "id": "111flix",
+   "name": "111flix",
    "section": "aggregator",
-   "star": 1,
+   "star": 2,
    "features": {
     "quality": "4K",
     "dualAudio": true,
@@ -710,8 +654,8 @@
    "servers": [
     {
      "label": "Server 1",
-     "url": "https://flickystream.mov/",
-     "host": "flickystream.mov"
+     "url": "https://111flix.net/",
+     "host": "111flix.net"
     }
    ]
   },
@@ -1243,6 +1187,62 @@
      "label": "Server 1",
      "url": "https://sleepy.lat/",
      "host": "sleepy.lat"
+    }
+   ]
+  },
+  {
+   "id": "meowtv",
+   "name": "MeowTV",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://meowtv.ru/",
+     "host": "meowtv.ru"
+    }
+   ]
+  },
+  {
+   "id": "flickystream",
+   "name": "FlickyStream",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://flickystream.mov/",
+     "host": "flickystream.mov"
     }
    ]
   },
