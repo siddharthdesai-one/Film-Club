@@ -1,6 +1,6 @@
 {
  "source": "https://fmhy.net/video",
- "updatedAt": "2026-12-30T09:38:31.157Z",
+ "updatedAt": "2026-12-31T09:38:34.394Z",
  "sections": {
   "Stream Aggregators": 96,
   "P-Stream Forks": 6,
@@ -11,34 +11,6 @@
   "Drama Streaming": 17
  },
  "sites": [
-  {
-   "id": "flystream",
-   "name": "FlyStream",
-   "section": "aggregator",
-   "star": 2,
-   "features": {
-    "quality": "4K",
-    "dualAudio": true,
-    "subtitles": true,
-    "adToggle": true,
-    "popupFree": false,
-    "signup": false,
-    "sources": null,
-    "tags": [
-     "4K",
-     "Dual Audio",
-     "External Subs",
-     "Ad-Toggle"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "https://flystream.net/",
-     "host": "flystream.net"
-    }
-   ]
-  },
   {
    "id": "cinelite",
    "name": "CineLite",
@@ -660,28 +632,30 @@
    ]
   },
   {
-   "id": "nexa",
-   "name": "Nexa",
+   "id": "flystream",
+   "name": "FlyStream",
    "section": "aggregator",
-   "star": 1,
+   "star": 2,
    "features": {
     "quality": "4K",
-    "dualAudio": false,
-    "subtitles": false,
-    "adToggle": false,
-    "popupFree": true,
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
     "signup": false,
     "sources": null,
     "tags": [
      "4K",
-     "Popup + Redirect Free"
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
     ]
    },
    "servers": [
     {
      "label": "Server 1",
-     "url": "https://nexa.mov/",
-     "host": "nexa.mov"
+     "url": "https://flystream.net/",
+     "host": "flystream.net"
     }
    ]
   },
@@ -1125,8 +1099,8 @@
    "servers": [
     {
      "label": "Server 1",
-     "url": "https://4movie.in/",
-     "host": "4movie.in"
+     "url": "https://4movie.sbs/",
+     "host": "4movie.sbs"
     }
    ]
   },
@@ -1160,6 +1134,11 @@
      "label": "Server 2",
      "url": "https://daoban.mom/",
      "host": "daoban.mom"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://daoban.live/",
+     "host": "daoban.live"
     }
    ]
   },
@@ -1243,6 +1222,32 @@
      "label": "Server 1",
      "url": "https://flickystream.mov/",
      "host": "flickystream.mov"
+    }
+   ]
+  },
+  {
+   "id": "nexa",
+   "name": "Nexa",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://nexa.mov/",
+     "host": "nexa.mov"
     }
    ]
   },
