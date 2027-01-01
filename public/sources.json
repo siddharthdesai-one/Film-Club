@@ -1,43 +1,16 @@
 {
  "source": "https://fmhy.net/video",
- "updatedAt": "2026-12-31T09:38:34.394Z",
+ "updatedAt": "2027-01-01T09:57:10.421Z",
  "sections": {
-  "Stream Aggregators": 96,
+  "Stream Aggregators": 97,
   "P-Stream Forks": 6,
-  "Dedicated-Server": 31,
+  "Dedicated-Server": 32,
   "Multi-Server": 39,
   "Anime Streaming": 80,
   "Cartoon Streaming": 9,
   "Drama Streaming": 17
  },
  "sites": [
-  {
-   "id": "cinelite",
-   "name": "CineLite",
-   "section": "aggregator",
-   "star": 2,
-   "features": {
-    "quality": "4K",
-    "dualAudio": true,
-    "subtitles": false,
-    "adToggle": true,
-    "popupFree": false,
-    "signup": false,
-    "sources": null,
-    "tags": [
-     "4K",
-     "Dual Audio",
-     "Ad-Toggle"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "https://cinelite.st/",
-     "host": "cinelite.st"
-    }
-   ]
-  },
   {
    "id": "vivarium",
    "name": "Vivarium",
@@ -660,39 +633,29 @@
    ]
   },
   {
-   "id": "spacedom",
-   "name": "Spacedom",
+   "id": "cinelite",
+   "name": "CineLite",
    "section": "aggregator",
-   "star": 1,
+   "star": 2,
    "features": {
     "quality": "4K",
     "dualAudio": true,
     "subtitles": false,
-    "adToggle": false,
-    "popupFree": true,
+    "adToggle": true,
+    "popupFree": false,
     "signup": false,
     "sources": null,
     "tags": [
      "4K",
      "Dual Audio",
-     "Popup + Redirect Free"
+     "Ad-Toggle"
     ]
    },
    "servers": [
     {
      "label": "Server 1",
-     "url": "https://spacedom.live/",
-     "host": "spacedom.live"
-    },
-    {
-     "label": "Server 2",
-     "url": "https://grand.spacedom.vip/",
-     "host": "grand.spacedom.vip"
-    },
-    {
-     "label": "Server 3",
-     "url": "https://spacedom.vip/",
-     "host": "spacedom.vip"
+     "url": "https://cinelite.st/",
+     "host": "cinelite.st"
     }
    ]
   },
@@ -1248,6 +1211,43 @@
      "label": "Server 1",
      "url": "https://nexa.mov/",
      "host": "nexa.mov"
+    }
+   ]
+  },
+  {
+   "id": "spacedom",
+   "name": "Spacedom",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "Popup + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://spacedom.live/",
+     "host": "spacedom.live"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://grand.spacedom.vip/",
+     "host": "grand.spacedom.vip"
+    },
+    {
+     "label": "Server 3",
+     "url": "https://spacedom.vip/",
+     "host": "spacedom.vip"
     }
    ]
   },
@@ -1933,6 +1933,34 @@
      "label": "Server 1",
      "url": "https://7stream.dpdns.org/",
      "host": "7stream.dpdns.org"
+    }
+   ]
+  },
+  {
+   "id": "watchly",
+   "name": "Watchly",
+   "section": "aggregator",
+   "star": 0,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subtitles",
+     "Pop up + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://watchly.bz/",
+     "host": "watchly.bz"
     }
    ]
   },
@@ -3031,6 +3059,33 @@
    ]
   },
   {
+   "id": "moovie",
+   "name": "Moovie",
+   "section": "dedicated",
+   "star": 1,
+   "features": {
+    "quality": null,
+    "dualAudio": true,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": true,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Dual Audio",
+     "External Subtitles",
+     "Pop up + Redirect Free"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://moovie.fun/",
+     "host": "moovie.fun"
+    }
+   ]
+  },
+  {
    "id": "bikiniflix",
    "name": "Bikiniflix",
    "section": "dedicated",
@@ -3886,87 +3941,6 @@
    ]
   },
   {
-   "id": "1waves",
-   "name": "1Waves",
-   "section": "multi",
-   "star": 1,
-   "features": {
-    "quality": "4K",
-    "dualAudio": false,
-    "subtitles": false,
-    "adToggle": false,
-    "popupFree": true,
-    "signup": false,
-    "sources": 8,
-    "tags": [
-     "8 Sources",
-     "Popup + Redirect Free",
-     "4K Note"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "http://1waves.gd/",
-     "host": "1waves.gd"
-    }
-   ]
-  },
-  {
-   "id": "1flow",
-   "name": "1Flow",
-   "section": "multi",
-   "star": 1,
-   "features": {
-    "quality": "4K",
-    "dualAudio": false,
-    "subtitles": false,
-    "adToggle": false,
-    "popupFree": true,
-    "signup": false,
-    "sources": 8,
-    "tags": [
-     "8 Sources",
-     "Popup + Redirect Free",
-     "4K Note"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "http://1flow.st",
-     "host": "1flow.st"
-    }
-   ]
-  },
-  {
-   "id": "1tube",
-   "name": "1Tube",
-   "section": "multi",
-   "star": 1,
-   "features": {
-    "quality": "4K",
-    "dualAudio": false,
-    "subtitles": false,
-    "adToggle": false,
-    "popupFree": true,
-    "signup": false,
-    "sources": 8,
-    "tags": [
-     "8 Sources",
-     "Popup + Redirect Free",
-     "4K Note"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "https://www.1tube.org/",
-     "host": "1tube.org"
-    }
-   ]
-  },
-  {
    "id": "anicine",
    "name": "AniCine",
    "section": "multi",
@@ -4148,6 +4122,84 @@
      "label": "Server 1",
      "url": "https://fireflix4.pages.dev/",
      "host": "fireflix4.pages.dev"
+    }
+   ]
+  },
+  {
+   "id": "1waves",
+   "name": "1Waves",
+   "section": "multi",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 8,
+    "tags": [
+     "8 Sources",
+     "4K Note"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "http://1waves.gd/",
+     "host": "1waves.gd"
+    }
+   ]
+  },
+  {
+   "id": "1flow",
+   "name": "1Flow",
+   "section": "multi",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 8,
+    "tags": [
+     "8 Sources",
+     "4K Note"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "http://1flow.st",
+     "host": "1flow.st"
+    }
+   ]
+  },
+  {
+   "id": "1tube",
+   "name": "1Tube",
+   "section": "multi",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": 8,
+    "tags": [
+     "8 Sources",
+     "4K Note"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://www.1tube.org/",
+     "host": "1tube.org"
     }
    ]
   },
