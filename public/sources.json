@@ -1,77 +1,16 @@
 {
  "source": "https://fmhy.net/video",
- "updatedAt": "2027-01-01T09:57:10.421Z",
+ "updatedAt": "2027-01-02T09:24:16.918Z",
  "sections": {
   "Stream Aggregators": 97,
   "P-Stream Forks": 6,
   "Dedicated-Server": 32,
   "Multi-Server": 39,
-  "Anime Streaming": 80,
+  "Anime Streaming": 81,
   "Cartoon Streaming": 9,
   "Drama Streaming": 17
  },
  "sites": [
-  {
-   "id": "vivarium",
-   "name": "Vivarium",
-   "section": "aggregator",
-   "star": 2,
-   "features": {
-    "quality": "4K",
-    "dualAudio": true,
-    "subtitles": true,
-    "adToggle": true,
-    "popupFree": false,
-    "signup": false,
-    "sources": null,
-    "tags": [
-     "4K",
-     "Dual Audio",
-     "External Subs",
-     "Ad-Toggle"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "https://vivarium.st/",
-     "host": "vivarium.st"
-    },
-    {
-     "label": "Server 2",
-     "url": "https://vivarium.cx/",
-     "host": "vivarium.cx"
-    }
-   ]
-  },
-  {
-   "id": "sinya",
-   "name": "Sinya",
-   "section": "aggregator",
-   "star": 2,
-   "features": {
-    "quality": "4K",
-    "dualAudio": true,
-    "subtitles": true,
-    "adToggle": true,
-    "popupFree": false,
-    "signup": false,
-    "sources": null,
-    "tags": [
-     "4K",
-     "Dual Audio",
-     "External Subs",
-     "Ad-Toggle"
-    ]
-   },
-   "servers": [
-    {
-     "label": "Server 1",
-     "url": "https://sinya.st/",
-     "host": "sinya.st"
-    }
-   ]
-  },
   {
    "id": "arrowtv",
    "name": "ArrowTV",
@@ -660,13 +599,13 @@
    ]
   },
   {
-   "id": "bingebang",
-   "name": "BingeBang",
+   "id": "vivarium",
+   "name": "Vivarium",
    "section": "aggregator",
-   "star": 1,
+   "star": 2,
    "features": {
     "quality": "4K",
-    "dualAudio": false,
+    "dualAudio": true,
     "subtitles": true,
     "adToggle": true,
     "popupFree": false,
@@ -674,6 +613,7 @@
     "sources": null,
     "tags": [
      "4K",
+     "Dual Audio",
      "External Subs",
      "Ad-Toggle"
     ]
@@ -681,8 +621,41 @@
    "servers": [
     {
      "label": "Server 1",
-     "url": "https://bingebang.sx/",
-     "host": "bingebang.sx"
+     "url": "https://vivarium.st/",
+     "host": "vivarium.st"
+    },
+    {
+     "label": "Server 2",
+     "url": "https://vivarium.cx/",
+     "host": "vivarium.cx"
+    }
+   ]
+  },
+  {
+   "id": "sinya",
+   "name": "Sinya",
+   "section": "aggregator",
+   "star": 2,
+   "features": {
+    "quality": "4K",
+    "dualAudio": true,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://sinya.st/",
+     "host": "sinya.st"
     }
    ]
   },
@@ -1076,15 +1049,15 @@
     "quality": "4K",
     "dualAudio": true,
     "subtitles": true,
-    "adToggle": false,
-    "popupFree": true,
+    "adToggle": true,
+    "popupFree": false,
     "signup": false,
     "sources": null,
     "tags": [
      "4K",
      "Dual Audio",
      "External Subs",
-     "Popup + Redirect Free"
+     "Ad-Toggle"
     ]
    },
    "servers": [
@@ -1248,6 +1221,33 @@
      "label": "Server 3",
      "url": "https://spacedom.vip/",
      "host": "spacedom.vip"
+    }
+   ]
+  },
+  {
+   "id": "bingebang",
+   "name": "BingeBang",
+   "section": "aggregator",
+   "star": 1,
+   "features": {
+    "quality": "4K",
+    "dualAudio": false,
+    "subtitles": true,
+    "adToggle": true,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "4K",
+     "External Subs",
+     "Ad-Toggle"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://bingebang.sx/",
+     "host": "bingebang.sx"
     }
    ]
   },
@@ -3080,8 +3080,8 @@
    "servers": [
     {
      "label": "Server 1",
-     "url": "https://moovie.fun/",
-     "host": "moovie.fun"
+     "url": "https://moovie.sbs/",
+     "host": "moovie.sbs"
     }
    ]
   },
@@ -6002,6 +6002,33 @@
    ]
   },
   {
+   "id": "dramahq",
+   "name": "DramaHQ",
+   "section": "anime",
+   "star": 0,
+   "features": {
+    "quality": null,
+    "dualAudio": false,
+    "subtitles": false,
+    "adToggle": false,
+    "popupFree": false,
+    "signup": false,
+    "sources": null,
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ]
+   },
+   "servers": [
+    {
+     "label": "Server 1",
+     "url": "https://dramahq.tv/anime",
+     "host": "dramahq.tv"
+    }
+   ]
+  },
+  {
    "id": "aniraku-2",
    "name": "Aniraku",
    "section": "anime",
@@ -7474,7 +7501,7 @@
    ]
   },
   {
-   "id": "dramahq",
+   "id": "dramahq-2",
    "name": "DramaHQ",
    "section": "drama",
    "star": 1,
